@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: le L de référence est horaire et garde six murs et un angle rentrant
+ok 1 - le L de référence est horaire et garde six murs et un angle rentrant
+  ---
+  duration_ms: 14.957016
+  type: 'test'
+  ...
+# Subtest: la boucle croisée et le contour trop ouvert suspendent la proposition
+ok 2 - la boucle croisée et le contour trop ouvert suspendent la proposition
+  ---
+  duration_ms: 1.531056
+  type: 'test'
+  ...
+# Subtest: un petit décroché simplifié reste signalé et récupérable
+ok 3 - un petit décroché simplifié reste signalé et récupérable
+  ---
+  duration_ms: 1.581421
+  type: 'test'
+  ...
+# Subtest: les contours en L droits ou tournés restent un L ou demandent une correction explicite
+ok 4 - les contours en L droits ou tournés restent un L ou demandent une correction explicite
+  ---
+  duration_ms: 34.171978
+  type: 'test'
+  ...
+# Subtest: scinder un mur conserve les deux parties et les angles du polygone
+ok 5 - scinder un mur conserve les deux parties et les angles du polygone
+  ---
+  duration_ms: 1.214578
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 248.327282

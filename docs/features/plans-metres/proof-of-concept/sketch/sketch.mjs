@@ -1,0 +1,510 @@
+import { analyseStroke, maxSamples, projectCorners } from '../src/sketch.mjs';
+
+const $ = id => document.getElementById(id);
+const svg = $('surface'), drawing = $('drawing');
+const svgNs = 'http://www.w3.org/2000/svg';
+const messages = {
+  open: 'Le tracé reste ouvert. Fermez-le ou recommencez.',
+  crossing: 'Le tracé se croise. Corrigez les sommets ou tracez à nouveau.',
+  ambiguous: 'Certains angles sont ambigus. Corrigez les sommets avant de continuer.',
+  'few-corners': 'Tracez au moins quatre coins.',
+  'too-many-corners': 'Le tracé comporte plus de 100 sommets. Simplifiez-le.',
+  'zero-edge': 'Deux sommets se confondent.',
+  flat: 'Le contour est aplati. Corrigez les sommets.',
+  fold: 'La projection replie un mur. Corrigez les sommets.'
+};
+const emptyPlan = () => ({ vertices: [], openings: [], calculations: [] });
+const camera = { scale: 1, x: 0, y: 0 };
+const touchPoints = new Map();
+const history = [], redo = [];
+let plan = emptyPlan(), draft = null, selected = null, mode = 'draw';
+let stroke = null, gesture = null, frame = 0, serial = 0, openingId = null, pendingPlan = null;
+const uid = () => String(++serial);
+const vertex = point => ({ id: uid(), point });
+const pointsOf = vertices => vertices.map(item => item.point);
+const liveVertices = () => draft?.vertices ?? plan.vertices;
+const currentWall = () => liveVertices().find(item => item.id === selected);
+const wallIndex = vertices => vertices.findIndex(item => item.id === selected);
+const message = text => { $('status').textContent = text; };
+
+function svgNode(name, attrs) {
+  const node = document.createElementNS(svgNs, name);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
+
+function screen([x, y]) {
+  return [x * camera.scale + camera.x, y * camera.scale + camera.y];
+}
+
+function paint() {
+  frame = 0;
+  const nodes = [], vertices = liveVertices();
+  const proposal = draft?.result;
+  const preview = proposal?.status === 'proposal' ? proposal.points : pointsOf(vertices);
+  const ids = proposal?.status === 'proposal' ? proposal.order.map(i => vertices[i].id) : vertices.map(v => v.id);
+  const trace = stroke?.points ?? draft?.raw;
+  const showOriginal = trace?.length && (stroke || draft);
+  for (const [i, point] of preview.entries()) {
+    const [x1, y1] = screen(point);
+    const [x2, y2] = screen(preview[(i + 1) % preview.length]);
+    const id = ids[i];
+    const attributes = { x1, y1, x2, y2, 'data-wall': id };
+    nodes.push(svgNode('line', { ...attributes, class: id === selected ? 'wall selected' : 'wall' }));
+    nodes.push(svgNode('line', { ...attributes, class: 'hit' }));
+    if (draft && !stroke) nodes.push(svgNode('circle', { cx: x1, cy: y1, r: 5, class: 'corner', 'data-corner': id }));
+    if (!draft && !stroke) {
+      for (const item of plan.openings.filter(o => o.wall === id)) {
+        const f = item.position / 100;
+        nodes.push(svgNode('circle', { cx: x1 + f * (x2 - x1), cy: y1 + f * (y2 - y1),
+          r: 6, class: 'opening', 'data-opening': item.id }));
+      }
+    }
+  }
+  if (showOriginal) {
+    nodes.push(svgNode('polyline', { points: trace.map(point => screen(point).join(',')).join(' '), class: 'trace' }));
+  }
+  drawing.replaceChildren(...nodes);
+}
+
+function schedulePaint() {
+  if (!frame) frame = requestAnimationFrame(paint);
+}
+
+function button(label, data = {}) {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.textContent = label;
+  Object.assign(element.dataset, data);
+  return element;
+}
+
+function render() {
+  const active = document.activeElement?.dataset;
+  const vertices = liveVertices();
+  const usable = draft?.result.status === 'proposal';
+  const review = Boolean(draft?.review);
+  const wall = currentWall();
+  const i = wallIndex(vertices);
+  $('review-label').hidden = !usable || !review;
+  $('review').checked = Boolean(draft?.reviewed);
+  $('accept').disabled = !usable || (review && !draft.reviewed);
+  $('undo').disabled = !draft && !history.length;
+  $('redo').disabled = Boolean(draft) || !redo.length;
+  $('close-stroke').hidden = draft?.result.reason !== 'open';
+  $('restore-detail').hidden = !review || !draft?.detail?.length || draft.detail.length > 100;
+  $('cancel-draft').hidden = !draft;
+  $('wall-detail').hidden = !wall;
+  $('draw').setAttribute('aria-pressed', String(mode === 'draw'));
+  $('pan').setAttribute('aria-pressed', String(mode === 'pan'));
+  svg.dataset.mode = mode;
+
+  const items = vertices.map((item, index) => {
+    const li = document.createElement('li');
+    const control = button('Mur ' + (index + 1), { choose: item.id });
+    control.setAttribute('aria-pressed', String(item.id === selected));
+    li.append(control);
+    return li;
+  });
+  $('walls').replaceChildren(...items);
+  if (active?.choose) $('walls').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+
+  if (wall) {
+    $('wall-title').textContent = 'Mur ' + (i + 1);
+    $('wall-state').textContent = 'Longueur inconnue · angles supposés';
+    $('calc-count').textContent = '';
+    $('openings').replaceChildren();
+    $('add-opening').disabled = Boolean(draft);
+    if (!draft) {
+      const count = plan.calculations.filter(item => item.wall === selected).length;
+      if (count) $('calc-count').textContent = count + (count === 1 ? ' calcul lié' : ' calculs liés');
+      for (const item of plan.openings.filter(o => o.wall === selected)) {
+        const li = document.createElement('li');
+        li.append(button(item.kind, { opening: item.id }));
+        $('openings').append(li);
+      }
+    }
+  }
+  schedulePaint();
+}
+
+function selectWall(id) {
+  selected = id;
+  $('corner-form').hidden = true;
+  render();
+}
+
+function setMode(next) {
+  mode = next;
+  render();
+}
+
+function fit() {
+  const points = draft?.raw?.length ? draft.raw : pointsOf(liveVertices());
+  if (!points.length) Object.assign(camera, { scale: 1, x: 0, y: 0 });
+  else {
+    const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+    const x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+    const scale = Math.max(0.1, Math.min(4, (svg.clientWidth - 36) / (w || 1), (svg.clientHeight - 36) / (h || 1)));
+    Object.assign(camera, { scale, x: (svg.clientWidth - scale * w) / 2 - x * scale,
+      y: (svg.clientHeight - scale * h) / 2 - y * scale });
+  }
+  schedulePaint();
+}
+
+function zoom(multiplier, center = [svg.clientWidth / 2, svg.clientHeight / 2]) {
+  const scale = Math.max(0.1, Math.min(8, camera.scale * multiplier));
+  const factor = scale / camera.scale;
+  camera.x = center[0] - (center[0] - camera.x) * factor;
+  camera.y = center[1] - (center[1] - camera.y) * factor;
+  camera.scale = scale;
+  schedulePaint();
+}
+
+function describeDraft() {
+  const { result, review } = draft;
+  if (result.status !== 'proposal') return message(messages[result.reason]);
+  const count = result.points.length;
+  const reflex = result.reflexCorners;
+  const outline = count + ' murs repérés · ' + reflex + (reflex === 1 ? ' angle rentrant.' : ' angles rentrants.');
+  message(review ? outline + ' Le trait a été simplifié. Vérifiez le décroché sur le tracé d’origine.' : outline);
+}
+
+function useStroke(points, forceClose = false, sampled = false, view = { scale: 1, x: 0, y: 0 }) {
+  // Les seuils de reconnaissance suivent les pixels CSS du geste, même après zoom.
+  const transform = points => points?.map(([x, y]) => [(x - view.x) / view.scale, (y - view.y) / view.scale]);
+  const result = analyseStroke(points.map(([x, y]) => [x * view.scale + view.x, y * view.scale + view.y]),
+    { close: forceClose });
+  result.points = transform(result.points);
+  result.corners = transform(result.corners);
+  draft = { result, raw: transform(result.raw), detail: transform(result.detail), sampled, view,
+    review: Boolean(result.review || sampled), vertices: (result.corners ?? []).map(vertex) };
+  selected = draft.vertices[0]?.id ?? null;
+  $('corner-form').hidden = true;
+  describeDraft();
+  setMode('inspect');
+}
+
+function editVertices(vertices) {
+  draft = { ...draft, vertices, result: projectCorners(pointsOf(vertices)), reviewed: false };
+  describeDraft();
+  setMode('inspect');
+}
+
+function put(next) {
+  history.push(plan);
+  redo.length = 0;
+  plan = next;
+  draft = null;
+  if (!plan.vertices.some(item => item.id === selected)) selected = plan.vertices[0]?.id ?? null;
+  $('corner-form').hidden = true;
+  setMode(plan.vertices.length ? 'inspect' : 'draw');
+}
+
+function affectedReferences(vertices) {
+  const edgeList = points => new Map(points.map((v, i) => [v.id, [v.point, points[(i + 1) % points.length].point]]));
+  const before = edgeList(plan.vertices), after = edgeList(vertices);
+  const lost = new Set([...before.keys()].filter(id => !after.has(id) ||
+    before.get(id).some(([x, y], i) => Math.hypot(x - after.get(id)[i][0], y - after.get(id)[i][1]) > 0.001)));
+  return { openings: plan.openings.filter(o => !lost.has(o.wall)),
+    calculations: plan.calculations.filter(c => !lost.has(c.wall)) };
+}
+
+$('accept').onclick = () => {
+  if ($('accept').disabled) return;
+  const { order, points } = draft.result;
+  const vertices = points.map((point, i) => ({ id: draft.vertices[order[i]].id, point }));
+  const references = affectedReferences(vertices);
+  const lost = plan.openings.length - references.openings.length;
+  const calculations = plan.calculations.length - references.calculations.length;
+  const next = { vertices, ...references };
+  if (lost || calculations) {
+    pendingPlan = next;
+    $('replace-effects').textContent =
+      'Cette modification retirera les références concernées : ' + lost + ' ouverture(s) et ' + calculations + ' calcul(s).';
+    $('replace-dialog').returnValue = '';
+    $('replace-dialog').showModal();
+    return;
+  }
+  put(next);
+  message('Contour accepté. Sélectionnez un mur dans le plan ou dans la liste.');
+};
+
+$('replace-dialog').onclose = () => {
+  if ($('replace-dialog').returnValue === 'apply' && pendingPlan) {
+    put(pendingPlan);
+    message('Contour corrigé. Les références concernées ont été retirées.');
+  }
+  pendingPlan = null;
+};
+
+function cancelDraft() {
+  draft = null;
+  if (!plan.vertices.some(item => item.id === selected)) selected = plan.vertices[0]?.id ?? null;
+  $('corner-form').hidden = true;
+  setMode(plan.vertices.length ? 'inspect' : 'draw');
+  message('Proposition abandonnée.');
+}
+
+$('cancel-draft').onclick = cancelDraft;
+$('undo').onclick = () => {
+  if (draft) return cancelDraft();
+  if (!history.length) return;
+  redo.push(plan);
+  plan = history.pop();
+  selected = plan.vertices[0]?.id ?? null;
+  $('corner-form').hidden = true;
+  setMode(plan.vertices.length ? 'inspect' : 'draw');
+  message('Modification annulée.');
+};
+$('redo').onclick = () => {
+  if (!redo.length) return;
+  history.push(plan);
+  plan = redo.pop();
+  selected = plan.vertices[0]?.id ?? null;
+  setMode(plan.vertices.length ? 'inspect' : 'draw');
+  message('Modification rétablie.');
+};
+
+$('review').onchange = event => {
+  draft.reviewed = event.currentTarget.checked;
+  render();
+};
+$('draw').onclick = () => {
+  setMode('draw');
+  message('Tracez un contour en un geste.');
+};
+$('pan').onclick = () => setMode(mode === 'pan' ? 'inspect' : 'pan');
+$('zoom-in').onclick = () => zoom(1.25);
+$('zoom-out').onclick = () => zoom(0.8);
+$('fit').onclick = fit;
+$('close-stroke').onclick = () => useStroke(draft.raw, true, draft.sampled, draft.view);
+$('restore-detail').onclick = () => {
+  const detail = draft.detail.map(vertex);
+  selected = detail[0].id;
+  editVertices(detail);
+};
+$('manual').onclick = () => {
+  const existing = liveVertices();
+  const vertices = existing.length ? existing : [[30, 30], [230, 30], [230, 180], [30, 180]].map(vertex);
+  selected = vertices[0].id;
+  editVertices(vertices);
+  fit();
+  editCurrent();
+};
+
+$('example').onclick = async () => {
+  try {
+    const response = await fetch('../datasets/DS-04.json');
+    if (!response.ok) throw new Error('DS-04');
+    const fixture = await response.json();
+    useStroke(fixture.cases.find(item => item.id === 'U-L').points_css);
+    fit();
+  } catch {
+    message('Impossible de charger l’exemple en L.');
+  }
+};
+
+$('load').onclick = () => {
+  const points = [[0, 0]];
+  for (let i = 0; i < 14; i++) points.push([(i + 1) * 28, i * 18], [(i + 1) * 28, (i + 1) * 18]);
+  points.push([0, 14 * 18]);
+  const vertices = points.map(vertex);
+  const openings = vertices.slice(0, 20).map(v => ({
+    id: uid(), wall: v.id, kind: 'Fenêtre', width: 1200, height: 1000, position: 50
+  }));
+  const calculations = vertices.slice(0, 20).map(v => ({ wall: v.id }));
+  selected = vertices[0].id;
+  put({ vertices, openings, calculations });
+  fit();
+  message('Pièce fictive chargée : 30 murs, 20 ouvertures et 20 calculs.');
+};
+
+$('walls').onclick = event => {
+  const option = event.target.closest('[data-choose]');
+  if (option) selectWall(option.dataset.choose);
+};
+
+function editCurrent() {
+  const wall = currentWall();
+  if (!wall) return;
+  const form = $('corner-form');
+  [form.elements.x.value, form.elements.y.value] = wall.point;
+  form.hidden = false;
+  form.elements.x.focus();
+}
+
+$('edit').onclick = editCurrent;
+$('corner-form').onsubmit = event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const point = [form.elements.x.valueAsNumber, form.elements.y.valueAsNumber];
+  editVertices(liveVertices().map(v => v.id === selected ? { ...v, point } : v));
+};
+
+$('split').onclick = () => {
+  const vertices = [...liveVertices()], i = wallIndex(vertices);
+  const a = vertices[i].point, b = vertices[(i + 1) % vertices.length].point;
+  const extra = vertex([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+  vertices.splice(i + 1, 0, extra);
+  selected = extra.id;
+  editVertices(vertices);
+};
+
+$('remove').onclick = () => {
+  const vertices = liveVertices().filter(v => v.id !== selected);
+  selected = vertices[0]?.id ?? null;
+  editVertices(vertices);
+};
+
+function openOpening(id, trigger) {
+  const item = plan.openings.find(o => o.id === id);
+  if (item) selectWall(item.wall);
+  openingId = item?.id ?? null;
+  const { elements } = $('opening-form');
+  elements.kind.value = item?.kind ?? 'Fenêtre';
+  elements.width.value = item?.width ?? '';
+  elements.height.value = item?.height ?? '';
+  elements.position.value = item?.position ?? 50;
+  $('opening-dialog').showModal();
+  $('opening-dialog').onclose = () => {
+    elements.width.value = '';
+    elements.height.value = '';
+    const fallback = trigger?.dataset.opening ? $('openings').querySelector('[data-opening="' + openingId + '"]') :
+      $('walls').querySelector('[aria-pressed="true"]');
+    (trigger?.isConnected && trigger instanceof HTMLButtonElement ? trigger : fallback)?.focus();
+  };
+}
+
+$('add-opening').onclick = event => openOpening(null, event.currentTarget);
+$('openings').onclick = event => {
+  const trigger = event.target.closest('[data-opening]');
+  if (trigger) openOpening(trigger.dataset.opening, trigger);
+};
+$('dismiss-opening').onclick = () => $('opening-dialog').close();
+$('opening-form').onsubmit = event => {
+  event.preventDefault();
+  const { elements } = event.currentTarget;
+  const item = { id: openingId ?? uid(), wall: selected, kind: elements.kind.value,
+    width: elements.width.valueAsNumber || null, height: elements.height.valueAsNumber || null,
+    position: elements.position.valueAsNumber };
+  put({ ...plan, openings: [...plan.openings.filter(o => o.id !== item.id), item] });
+  $('opening-dialog').close();
+  message(item.width && item.height ? 'Ouverture enregistrée.' : 'Ouverture enregistrée · dimensions incomplètes.');
+};
+$('theme').onchange = event => {
+  const value = event.currentTarget.value;
+  if (value) document.documentElement.dataset.theme = value;
+  else delete document.documentElement.dataset.theme;
+};
+
+function local(pointer) {
+  const box = svg.getBoundingClientRect();
+  return [pointer.clientX - box.left, pointer.clientY - box.top];
+}
+
+function world([x, y]) {
+  return [(x - camera.x) / camera.scale, (y - camera.y) / camera.scale];
+}
+
+function sample(pointer) {
+  const point = world(local(pointer));
+  if (stroke.points.length === maxSamples) {
+    stroke.points = stroke.points.filter((_, i) => i % 2 === 0 || i === maxSamples - 1);
+    stroke.sampled = true;
+  }
+  stroke.points.push(point);
+}
+
+function stopStroke(text) {
+  if (!stroke) return;
+  stroke = null;
+  message(text);
+  schedulePaint();
+}
+
+function gestureView() {
+  const [a, b] = touchPoints.values();
+  if (!a) return null;
+  if (!b) return { center: a, spread: 0 };
+  return { center: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], spread: Math.hypot(a[0] - b[0], a[1] - b[1]) };
+}
+
+// La navigation de Rivqo reconnaît le balayage avec des événements touch
+// en remontée. Les gestes commencés dans le plan appartiennent au plan.
+svg.addEventListener('touchstart', event => event.stopPropagation(), { passive: true });
+
+svg.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || mode === 'inspect') return;
+  svg.setPointerCapture(event.pointerId);
+  touchPoints.set(event.pointerId, local(event));
+  if (mode === 'pan') {
+    gesture = gestureView();
+    return;
+  }
+  if (touchPoints.size > 1) {
+    stopStroke('Tracé interrompu par un second doigt. Le contour précédent est conservé.');
+    return;
+  }
+  stroke = { id: event.pointerId, points: [], sampled: false, camera: { ...camera } };
+  sample(event);
+  schedulePaint();
+});
+
+svg.addEventListener('pointermove', event => {
+  if (!touchPoints.has(event.pointerId)) return;
+  touchPoints.set(event.pointerId, local(event));
+  if (mode === 'pan' && gesture) {
+    const next = gestureView();
+    if (gesture.spread && next.spread) zoom(next.spread / gesture.spread, gesture.center);
+    camera.x += next.center[0] - gesture.center[0];
+    camera.y += next.center[1] - gesture.center[1];
+    gesture = next;
+    schedulePaint();
+  }
+  if (stroke?.id !== event.pointerId) return;
+  const coalesced = event.getCoalescedEvents?.();
+  for (const point of coalesced?.length ? coalesced : [event]) sample(point);
+  schedulePaint();
+});
+
+svg.addEventListener('pointerup', event => {
+  touchPoints.delete(event.pointerId);
+  gesture = gestureView();
+  if (stroke?.id !== event.pointerId) return;
+  sample(event);
+  const completed = stroke;
+  stroke = null;
+  useStroke(completed.points, false, completed.sampled, completed.camera);
+});
+
+function interrupt(event) {
+  touchPoints.delete(event.pointerId);
+  gesture = gestureView();
+  if (stroke?.id === event.pointerId) stopStroke('Tracé interrompu. Le contour précédent est conservé.');
+}
+svg.addEventListener('pointercancel', interrupt);
+svg.addEventListener('lostpointercapture', interrupt);
+window.addEventListener('resize', () => {
+  stopStroke('Tracé interrompu par le changement de taille.');
+  touchPoints.clear();
+  gesture = null;
+  fit();
+});
+window.addEventListener('blur', () => {
+  stopStroke('Tracé interrompu. Le contour précédent est conservé.');
+  touchPoints.clear();
+  gesture = null;
+});
+svg.onclick = event => {
+  if (mode !== 'inspect') return;
+  const { wall, corner, opening } = event.target.dataset;
+  if (opening) openOpening(opening, event.target);
+  else if (corner) {
+    selectWall(corner);
+    editCurrent();
+  } else if (wall) selectWall(wall);
+};
+
+render();
+message('Tracez un contour ou ouvrez l’exemple en L.');

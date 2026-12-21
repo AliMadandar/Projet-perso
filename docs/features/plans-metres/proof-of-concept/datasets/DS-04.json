@@ -1,0 +1,112 @@
+{
+  "dataset_id": "DS-04",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Croquis et parcours mobile",
+  "origin": "Formes synthétiques CSS et recettes au doigt à collecter",
+  "format": "points SVG et checklist",
+  "cases": [
+    {
+      "id": "U-L",
+      "points_css": [
+        [
+          80,
+          20
+        ],
+        [
+          260,
+          20
+        ],
+        [
+          260,
+          200
+        ],
+        [
+          20,
+          200
+        ],
+        [
+          20,
+          80
+        ],
+        [
+          80,
+          80
+        ],
+        [
+          80,
+          20
+        ]
+      ],
+      "expected": "six arêtes et décroché"
+    },
+    {
+      "id": "U-noisy",
+      "base": "U-L",
+      "noise_px": [
+        0,
+        1,
+        3,
+        6,
+        12
+      ],
+      "rotation_deg": [
+        0,
+        10,
+        45,
+        90
+      ],
+      "expected": "si ambigu, demande correction; jamais supprimer décroché sans avis"
+    },
+    {
+      "id": "U-loop",
+      "points_css": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          0,
+          40
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": "croisement signalé"
+    },
+    {
+      "id": "U-interrupt",
+      "actions": [
+        "pointerdown",
+        "move",
+        "pointercancel",
+        "new pointer",
+        "undo",
+        "rotate viewport"
+      ],
+      "expected": "pas de polygone partiel validé, pas de swipe, pas de cible perdue"
+    },
+    {
+      "id": "U-rtl",
+      "actions": [
+        "RTL champs",
+        "clavier",
+        "zoom 200%",
+        "320px",
+        "dark/light",
+        "modale ouverture"
+      ],
+      "expected": "liste équivalente, focus, cibles 44×44, contrastes texte 4.5:1"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# EXP-004 · Résultats
+
+**PARTIAL PASS.** La géométrie de référence, la correction et les contrôles d’interaction ont été vérifiés sous Node 24.22.3 et Chromium 156 headless sous Linux. Les tests de la branche passent (187/187). L’essai ergonomique iPhone et la qualification Safari restent ouverts.
+
+Le réglage expérimental du TDD reconnaît les 32 traces L à 0 ou 1 px de bruit. Les 48 traces à 3, 6 ou 12 px demandent une correction. Aucune proposition ne retire silencieusement le décroché dans le corpus testé. Le test unitaire de la petite encoche vérifie qu’un décroché perdu dans la simplification reste signalé et récupérable à partir du trait détaillé. Les variantes sont descriptives. Le bruit ajouté point par point peut créer des boucles qui n’apparaîtraient pas avec un geste humain.
+
+Sous Chromium, 20 tracés nominaux sur 20 soumis avec des événements tactiles émulés donnent six murs. Annulation, second doigt et rotation conservent le contour antérieur. Le pincement fonctionne en mode Déplacer. Les gestes commencés dans le plan ne remontent pas au gestionnaire tactile parent. L’intégration du balayage dans l’atelier complet reste à vérifier. Au clavier, la liste permet la sélection et la correction, et Échap ferme la fiche d’ouverture puis restitue le focus. À 320 px avec texte à 200 % et direction RTL, les cibles de la liste contrôlées dépassent 44 px. Les contrastes mesurés pour le bouton sélectionné dépassent 4,5:1 en clair et sombre.
+
+Sur la pièce fictive 30/20/20, le délai clic → double requestAnimationFrame de sélection d’un mur atteint un p95 de 48,4 ms sur 100 gestes après 10 gestes d’échauffement. Ce proxy Chromium ne donne ni la latence du doigt à l’écran sur iPhone ni le temps de correction d’un tracé réel.
+
+Le prototype ne stocke que l’état de la page. Les références de calcul de la pièce d’essai servent à mesurer le rendu et à tester la confirmation des modifications. EXP-004 ne calcule pas de métré à partir des distances dessinées.
+
+[Pistes, cas et variantes](../../results/EXP-004/run-01/summary.json) · [Contrôles Chromium et latences](../../results/EXP-004/browser/browser-summary.json) · [Capture du croquis](../../results/EXP-004/browser/sketch-mobile.png) · [Parcours iPhone](iphone.md)

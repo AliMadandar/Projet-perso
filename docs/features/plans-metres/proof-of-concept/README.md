@@ -1,6 +1,6 @@
 # Plans et métrés · PoC de géométrie
 
-Cette branche exécute les expériences EXP-001 à EXP-003 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-03 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
+Cette branche exécute les expériences EXP-001 à EXP-004 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-04 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
 
 | Expérience | Résultat observé | Portée |
 | --- | --- | --- |
@@ -16,6 +16,20 @@ Pour le L de référence, l’oracle indépendant donne 4 × 3 − 1 × 1 = **11
 Deux méthodes de fermeture de contour ont été évaluées sur 2 800 contours de calibration et 2 800 contours de test, répartis entre quatre formes. Aucune des 32 combinaisons de méthode et de seuil ne respecte le critère surfacique en calibration. Le test indépendant confirme le problème à titre descriptif. Les deux méthodes demeurent expérimentales. [Décision et contre-exemple synthétique](evidence/EXP-003/decision.md)
 
 Les cotes saisies restent intactes. Le prototype lie la confirmation d’une estimation à la révision de la pièce et à l’empreinte du résultat, et le report interne simulé exige un second accord. Une différence de mesures ou de révision invalide l’accord précédent. [Protocole](evidence/EXP-003/protocol.md)
+
+## EXP-004 · Croquis tactile
+
+Tracer avec la souris ou le doigt, vérifier la proposition et utiliser le contour. Les murs et leurs sommets sont également accessibles depuis la liste. Une correction reste en aperçu jusqu’à sa confirmation. Les cotes d’ouverture restent visibles dans la fiche d’ouverture. La position des sommets est en pixels et le croquis ne crée aucune longueur mesurée.
+
+Depuis la racine du dépôt sous PowerShell :
+
+```powershell
+npx.cmd --yes --package=node@24 -- node docs/features/plans-metres/proof-of-concept/scripts/serve-poc.mjs --port 3401
+```
+
+Ouvrir [le croquis local](http://127.0.0.1:3401/sketch/). **Exemple en L** prépare un contour à six murs. **Pièce d’essai** charge le cas fictif avec 30 murs, 20 ouvertures et 20 références de calcul. Depuis le répertoire du PoC, `node --test tests/exp-004.test.mjs` exécute les tests Node. `node scripts/run-sketch-corpus.mjs ./rejeu-exp-004` rejoue les traces synthétiques. `python3 scripts/check-sketch-browser.py ./rejeu-navigateur-exp-004` exécute les contrôles d’interaction avec Playwright Python et Chromium installé.
+
+Le [protocole](evidence/EXP-004/protocol.md), le [bilan Chromium](results/EXP-004/browser/browser-summary.json) et la [fiche d’essai iPhone](evidence/EXP-004/iphone.md) décrivent la portée des vérifications. Le prototype fonctionne localement. Un essai iPhone nécessite une origine HTTPS de test accessible à l’appareil.
 
 ## Rejouer
 

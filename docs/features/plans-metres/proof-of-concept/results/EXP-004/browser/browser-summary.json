@@ -1,0 +1,40 @@
+{
+  "browser": "Chromium 156.0.8078.79",
+  "mode": "headless Linux, touch emulated",
+  "gestures": 20,
+  "interruptions": [
+    "annulation",
+    "deux doigts",
+    "rotation"
+  ],
+  "surfaceTouchStartsSeenByParent": 0,
+  "pinchOutsideDraw": true,
+  "accessibility": [
+    {
+      "theme": "light",
+      "minimumListTargetPx": 69.1875,
+      "listContrast": 8.344524389815584,
+      "rootFontPercent": 200,
+      "direction": "rtl"
+    },
+    {
+      "theme": "dark",
+      "minimumListTargetPx": 69.1875,
+      "listContrast": 11.402035813831112,
+      "rootFontPercent": 200,
+      "direction": "rtl"
+    }
+  ],
+  "keyboard": "list, Escape and focus restoration",
+  "opening": "dimensions on demand",
+  "warmups": 10,
+  "measurements": 100,
+  "load": {
+    "walls": 30,
+    "openings": 20,
+    "calculations": 20
+  },
+  "metric": "click to double requestAnimationFrame",
+  "p95Ms": 48.39999999990687,
+  "goalMetInTestBrowser": true
+}

@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light;
+  --bg: #ecf1ee;
+  --paper: #fff;
+  --ink: #172e28;
+  --muted: #38564d;
+  --line: #bfcdc6;
+  --accent: #145847;
+  --accent-text: #fff;
+  --surface: #f3f8f5;
+  --grid: #cad9d0;
+  --wall: #255a49;
+  --raw: #855034;
+  --selected: #703b16;
+  --focus: #6a3d8d;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12201c;
+    --paper: #1b2c26;
+    --ink: #ecf6f1;
+    --muted: #c3ddd0;
+    --line: #566d62;
+    --accent: #a4e7ca;
+    --accent-text: #10251c;
+    --surface: #15241f;
+    --grid: #364d42;
+    --wall: #a4e7ca;
+    --raw: #eab795;
+    --selected: #ffc98b;
+    --focus: #e4beff;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12201c;
+  --paper: #1b2c26;
+  --ink: #ecf6f1;
+  --muted: #c3ddd0;
+  --line: #566d62;
+  --accent: #a4e7ca;
+  --accent-text: #10251c;
+  --surface: #15241f;
+  --grid: #364d42;
+  --wall: #a4e7ca;
+  --raw: #eab795;
+  --selected: #ffc98b;
+  --focus: #e4beff;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink) }
+[hidden] { display: none !important }
+.masthead, main { max-width: 77rem; margin-inline: auto; padding: 1rem clamp(.75rem, 4vw, 2rem) }
+.masthead, .panel-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap }
+.masthead { border-block-end: 1px solid var(--line) }
+.brand, .feature { margin: 0 }
+.brand { font-size: 1.4rem; font-weight: 750; letter-spacing: -.05em }
+.feature, p { color: var(--muted) }
+h1 { margin: .25rem 0 1rem; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.12; letter-spacing: -.035em }
+h2 { font-size: 1.25rem; margin: 0 }
+h3 { font-size: 1.12rem; margin-block: .5rem 0 }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 1rem }
+.panel, dialog { color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .9rem; padding: clamp(.65rem, 2vw, 1.25rem) }
+button, select, input:not([type="checkbox"]) {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: .55rem;
+  font: inherit;
+  padding: .3em .65em;
+  overflow-wrap: anywhere;
+}
+button { cursor: pointer }
+button.primary, button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent) }
+button:disabled { opacity: .67; cursor: default }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+.tools, .mini-actions, .fields { display: flex; gap: .5rem; flex-wrap: wrap }
+.tools { margin-block: .75rem }
+.fields > label { flex: 1 1 7rem; min-inline-size: 0 }
+.fields input { display: block; inline-size: 100% }
+.theme { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap }
+#surface {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 42vh, 480px);
+  touch-action: none;
+  user-select: none;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: radial-gradient(circle, var(--grid) 1px, transparent 1px) 0 0 / 16px 16px var(--surface);
+}
+#surface[data-mode="draw"] { cursor: crosshair }
+#surface[data-mode="pan"] { cursor: grab }
+.wall, .trace { stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke }
+.trace { fill: none; stroke: var(--raw); stroke-width: 2; stroke-dasharray: 4 4; pointer-events: none }
+.wall { stroke: var(--wall); stroke-width: 3; cursor: pointer }
+.wall.selected { stroke: var(--selected); stroke-width: 6 }
+.hit { stroke: transparent; stroke-width: 30; vector-effect: non-scaling-stroke; cursor: pointer }
+.corner { stroke: var(--wall); fill: var(--paper); cursor: pointer }
+.opening { stroke: var(--wall); fill: var(--paper); cursor: pointer }
+#status { min-block-size: 1.5em }
+#review-label { display: flex; min-block-size: 44px; align-items: center; gap: .65rem }
+#review { inline-size: 1.2em; block-size: 1.2em; accent-color: var(--accent) }
+#walls, #openings { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem }
+#walls { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); max-block-size: 15rem; overflow: auto; padding: .3rem }
+#walls button, #openings button { width: 100%; text-align: start }
+#wall-detail { border-block-start: 1px solid var(--line); margin-block-start: .75rem }
+#corner-form { margin-block: .75rem }
+#corner-form button { margin-block-start: .5rem }
+dialog { width: min(94vw, 28rem); max-height: 90dvh; overflow: auto }
+dialog::backdrop { background: #10251ca8 }
+dialog .fields { margin-block-start: .75rem }
+@media (max-width: 53rem) { .workspace { grid-template-columns: minmax(0, 1fr) } }

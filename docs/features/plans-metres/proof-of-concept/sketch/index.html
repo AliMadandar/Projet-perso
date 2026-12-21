@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Rivqo · Croquis de pièce</title>
+  <link rel="stylesheet" href="./sketch.css">
+  <script type="module" src="./sketch.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><p class="brand">Rivqo</p><p class="feature">Plans et métrés</p></div>
+    <label class="theme">Apparence
+      <select id="theme"><option value="">Système</option><option value="light">Claire</option><option value="dark">Sombre</option></select>
+    </label>
+  </header>
+  <main>
+    <h1>Croquis de pièce</h1>
+    <div class="workspace">
+      <section class="panel board" aria-labelledby="plan-title">
+        <div class="panel-head"><h2 id="plan-title">Plan</h2>
+          <div class="mini-actions">
+            <button type="button" id="undo">Annuler</button>
+            <button type="button" id="redo">Rétablir</button>
+          </div>
+        </div>
+        <p id="instructions">Tracez le contour en un geste, puis vérifiez les angles et le décroché.</p>
+        <svg id="surface" role="img" aria-label="Plan de la pièce. Les mêmes actions sont disponibles dans la liste." data-no-page-swipe>
+          <g id="drawing"></g>
+        </svg>
+        <div class="tools" aria-label="Actions sur le plan">
+          <button type="button" id="draw" aria-pressed="true">Tracer</button>
+          <button type="button" id="pan" aria-pressed="false">Déplacer</button>
+          <button type="button" id="zoom-in" aria-label="Agrandir le plan">+</button>
+          <button type="button" id="zoom-out" aria-label="Réduire le plan">−</button>
+          <button type="button" id="fit">Recentrer</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div class="tools">
+          <button type="button" class="primary" id="accept">Utiliser ce contour</button>
+          <button type="button" id="close-stroke" hidden>Fermer le tracé</button>
+          <button type="button" id="restore-detail" hidden>Reprendre les détails du trait</button>
+          <button type="button" id="cancel-draft" hidden>Abandonner la proposition</button>
+        </div>
+        <label id="review-label" hidden><input type="checkbox" id="review"> J’ai vérifié le tracé et le décroché.</label>
+      </section>
+      <section class="panel inspector" aria-labelledby="list-title">
+        <div class="panel-head"><h2 id="list-title">Murs et sommets</h2></div>
+        <div class="tools">
+          <button type="button" id="manual">Saisir les sommets</button>
+          <button type="button" id="example">Exemple en L</button>
+          <button type="button" id="load">Pièce d’essai</button>
+        </div>
+        <ol id="walls" aria-label="Murs du contour"></ol>
+        <section id="wall-detail" aria-labelledby="wall-title" hidden>
+          <h3 id="wall-title" tabindex="-1"></h3>
+          <p id="wall-state"></p>
+          <p id="calc-count"></p>
+          <div class="tools">
+            <button type="button" id="edit">Corriger le sommet</button>
+            <button type="button" id="split">Scinder le mur</button>
+            <button type="button" id="remove">Retirer le sommet</button>
+            <button type="button" id="add-opening">Ajouter une ouverture</button>
+          </div>
+          <form id="corner-form" hidden>
+            <p>Position du sommet sur le dessin, en pixels.</p>
+            <div class="fields">
+              <label>Horizontal <input name="x" type="number" step="any" min="-10000" max="10000" required></label>
+              <label>Vertical <input name="y" type="number" step="any" min="-10000" max="10000" required></label>
+            </div>
+            <button type="submit">Prévisualiser le sommet</button>
+          </form>
+          <ul id="openings" aria-label="Ouvertures du mur"></ul>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="opening-dialog" aria-labelledby="opening-title">
+    <form id="opening-form">
+      <h2 id="opening-title">Ouverture</h2>
+      <label>Type <select name="kind"><option>Fenêtre</option><option>Porte</option></select></label>
+      <div class="fields">
+        <label>Largeur (mm) <input name="width" type="number" min="1" max="200000" step="1"></label>
+        <label>Hauteur (mm) <input name="height" type="number" min="1" max="200000" step="1"></label>
+        <label>Position sur le mur (%) <input name="position" type="number" min="1" max="99" required></label>
+      </div>
+      <p>La position en pourcentage est indicative.</p>
+      <div class="tools"><button class="primary" type="submit">Appliquer</button>
+        <button type="button" id="dismiss-opening">Fermer</button></div>
+    </form>
+  </dialog>
+  <dialog id="replace-dialog" aria-labelledby="replace-title">
+    <form method="dialog">
+      <h2 id="replace-title">Confirmer la modification</h2>
+      <p id="replace-effects"></p>
+      <div class="tools"><button value="cancel" autofocus>Annuler</button><button class="primary" value="apply">Confirmer</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

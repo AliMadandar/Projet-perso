@@ -1,0 +1,28 @@
+// Serveur local du PoC. Les fichiers de l’application et ses données sont hors périmètre.
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+
+const port = process.argv[2] === '--port' ? Number(process.argv[3]) : 3401;
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw new RangeError('Port invalide');
+const files = new Map([
+  ['/sketch/', ['sketch/index.html', 'text/html']],
+  ['/sketch/sketch.css', ['sketch/sketch.css', 'text/css']],
+  ['/sketch/sketch.mjs', ['sketch/sketch.mjs', 'text/javascript']],
+  ['/src/sketch.mjs', ['src/sketch.mjs', 'text/javascript']],
+  ['/datasets/DS-04.json', ['datasets/DS-04.json', 'application/json']]
+]);
+http.createServer(async (req, res) => {
+  const path = req.url.split('?')[0];
+  if (req.method !== 'GET' && req.method !== 'HEAD') return res.writeHead(405, { Allow: 'GET, HEAD' }).end();
+  if (path === '/' || path === '/sketch') return res.writeHead(302, { Location: '/sketch/' }).end();
+  const entry = files.get(path);
+  if (!entry) return res.writeHead(404).end();
+  try {
+    const [file, type] = entry;
+    const bytes = await readFile(new URL('../' + file, import.meta.url));
+    res.writeHead(200, { 'Content-Type': type + '; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(req.method === 'HEAD' ? undefined : bytes);
+  } catch {
+    res.writeHead(500).end();
+  }
+}).listen(port, '127.0.0.1', () => console.log('Croquis Rivqo · http://127.0.0.1:' + port + '/sketch/'));

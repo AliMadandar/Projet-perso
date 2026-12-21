@@ -1,0 +1,232 @@
+{
+  "dataset_id": "DS-02",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Plans exacts et topologies",
+  "origin": "SRS jeu L et constructions analytiques indépendantes",
+  "format": "Points mm ordonnés et longueurs",
+  "cases": [
+    {
+      "id": "G-L",
+      "points_mm": [
+        [
+          1000,
+          0
+        ],
+        [
+          4000,
+          0
+        ],
+        [
+          4000,
+          3000
+        ],
+        [
+          0,
+          3000
+        ],
+        [
+          0,
+          1000
+        ],
+        [
+          1000,
+          1000
+        ]
+      ],
+      "directions": [
+        "E",
+        "S",
+        "W",
+        "N",
+        "E",
+        "N"
+      ],
+      "lengths_mm": [
+        3000,
+        3000,
+        4000,
+        2000,
+        1000,
+        1000
+      ],
+      "expected_area_mm2": "11000000",
+      "expected_perimeter_mm": 14000,
+      "expected": "six arêtes, un angle rentrant, cohérent sous hypothèse"
+    },
+    {
+      "id": "G-R",
+      "points_mm": [
+        [
+          0,
+          0
+        ],
+        [
+          3000,
+          0
+        ],
+        [
+          3000,
+          4000
+        ],
+        [
+          0,
+          4000
+        ]
+      ],
+      "lengths_mm": [
+        3000,
+        4000,
+        3000,
+        4000
+      ],
+      "expected_area_mm2": "12000000",
+      "expected_perimeter_mm": 14000,
+      "diagonal_mm": 5000
+    },
+    {
+      "id": "G-R-1",
+      "directions": [
+        "E",
+        "S",
+        "W",
+        "N"
+      ],
+      "lengths_mm": [
+        3000,
+        4000,
+        null,
+        4000
+      ],
+      "expected": "W=3000 déduit, distinct de mesuré; aire 12 m² sous hypothèse si règle confirmée"
+    },
+    {
+      "id": "G-L-2",
+      "directions": [
+        "E",
+        "S",
+        "W",
+        "N",
+        "E",
+        "N"
+      ],
+      "lengths_mm": [
+        3000,
+        3000,
+        null,
+        2000,
+        null,
+        1000
+      ],
+      "expected": "deux inconnues même axe, indéterminé, aucun sol publiable"
+    },
+    {
+      "id": "G-R-negative",
+      "directions": [
+        "E",
+        "S",
+        "W",
+        "N",
+        "E",
+        "N"
+      ],
+      "lengths_mm": [
+        1000,
+        3000,
+        4000,
+        2000,
+        null,
+        1000
+      ],
+      "expected": "E déduit 3000 si positive; variante E=5000, W=4000 donne E2 négatif à refuser",
+      "variant_lengths_mm": [
+        5000,
+        3000,
+        4000,
+        2000,
+        null,
+        1000
+      ]
+    },
+    {
+      "id": "G-cross",
+      "points_mm": [
+        [
+          0,
+          0
+        ],
+        [
+          2000,
+          0
+        ],
+        [
+          2000,
+          2000
+        ],
+        [
+          1000,
+          2000
+        ],
+        [
+          1000,
+          -1000
+        ],
+        [
+          0,
+          -1000
+        ]
+      ],
+      "expected": "auto-intersection, aucun sol"
+    },
+    {
+      "id": "G-zero",
+      "points_mm": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2000,
+          0
+        ],
+        [
+          2000,
+          1000
+        ],
+        [
+          0,
+          1000
+        ]
+      ],
+      "expected": "arête nulle refusée/à corriger"
+    },
+    {
+      "id": "G-diag",
+      "a_mm": 3000,
+      "b_mm": 4000,
+      "valid_c_mm": 5000,
+      "invalid_c_mm": [
+        1000,
+        7000,
+        8000
+      ],
+      "expected": "90 degrés local, égalité triangle exclue, diagonale non globale"
+    },
+    {
+      "id": "G-oblique",
+      "sides_mm": [
+        3000,
+        4000,
+        3000,
+        4000
+      ],
+      "angle_deg": 60,
+      "reference_area_formula": "12*sin(pi/3) m²",
+      "expected": "fermeture orthogonale artificielle 12m²; vrai parallelogramme 10,392304845...m²; ne pas affirmer exactitude réelle"
+    }
+  ]
+}

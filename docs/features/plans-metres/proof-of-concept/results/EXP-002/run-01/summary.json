@@ -1,0 +1,14 @@
+{
+  "experiment": "EXP-002",
+  "date": "2026-12-21T12:40:08.391Z",
+  "source": "SYNTHETIC",
+  "seed": 20261221,
+  "node": "v24.22.3",
+  "os": "linux",
+  "arch": "x64",
+  "fixture": "28623e5b5460b9eff7ee2ea2d2aafef686e41411567a6eb64ae05bbd29e8cffb",
+  "geometrySha256": "1dad15dab197f2b616c48dc2897623ebd1abb8fd4543485c7840e1cacc8724d9",
+  "rawSha256": "f488181049182bc3caff185527cc520720633eb22d2097e88f684f022dccf691",
+  "cases": 127,
+  "failures": 0
+}

@@ -1,0 +1,11 @@
+{
+  "browser": "Chromium 156.0.8078.79",
+  "mode": "headless",
+  "os": "Linux",
+  "fixture": "DS-02",
+  "seed": 20261221,
+  "cases": 127,
+  "failures": 0,
+  "byteIdenticalToNode": true,
+  "rawSha256": "f488181049182bc3caff185527cc520720633eb22d2097e88f684f022dccf691"
+}

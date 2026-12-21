@@ -1,0 +1,772 @@
+TAP version 13
+# Subtest: G-L
+ok 1 - G-L
+  ---
+  duration_ms: 8.887733
+  type: 'test'
+  ...
+# Subtest: L-rentrant
+ok 2 - L-rentrant
+  ---
+  duration_ms: 0.253725
+  type: 'test'
+  ...
+# Subtest: G-R
+ok 3 - G-R
+  ---
+  duration_ms: 0.184232
+  type: 'test'
+  ...
+# Subtest: G-R-1
+ok 4 - G-R-1
+  ---
+  duration_ms: 0.699925
+  type: 'test'
+  ...
+# Subtest: G-R-negative
+ok 5 - G-R-negative
+  ---
+  duration_ms: 0.202078
+  type: 'test'
+  ...
+# Subtest: G-R-negative-variante
+ok 6 - G-R-negative-variante
+  ---
+  duration_ms: 0.114118
+  type: 'test'
+  ...
+# Subtest: G-L-2
+ok 7 - G-L-2
+  ---
+  duration_ms: 0.118245
+  type: 'test'
+  ...
+# Subtest: inconnue-par-axe
+ok 8 - inconnue-par-axe
+  ---
+  duration_ms: 0.207126
+  type: 'test'
+  ...
+# Subtest: G-cross
+ok 9 - G-cross
+  ---
+  duration_ms: 0.240335
+  type: 'test'
+  ...
+# Subtest: G-zero
+ok 10 - G-zero
+  ---
+  duration_ms: 0.420261
+  type: 'test'
+  ...
+# Subtest: fermeture-1-mm
+ok 11 - fermeture-1-mm
+  ---
+  duration_ms: 0.143202
+  type: 'test'
+  ...
+# Subtest: rebroussement
+ok 12 - rebroussement
+  ---
+  duration_ms: 0.133778
+  type: 'test'
+  ...
+# Subtest: contact-sans-croisement
+ok 13 - contact-sans-croisement
+  ---
+  duration_ms: 0.173656
+  type: 'test'
+  ...
+# Subtest: G-diag
+ok 14 - G-diag
+  ---
+  duration_ms: 0.369876
+  type: 'test'
+  ...
+# Subtest: triangle-1000
+ok 15 - triangle-1000
+  ---
+  duration_ms: 0.096112
+  type: 'test'
+  ...
+# Subtest: triangle-7000
+ok 16 - triangle-7000
+  ---
+  duration_ms: 0.08808
+  type: 'test'
+  ...
+# Subtest: triangle-8000
+ok 17 - triangle-8000
+  ---
+  duration_ms: 0.115962
+  type: 'test'
+  ...
+# Subtest: diagonale-exterieure
+ok 18 - diagonale-exterieure
+  ---
+  duration_ms: 0.313933
+  type: 'test'
+  ...
+# Subtest: diagonale-traverse-mur
+ok 19 - diagonale-traverse-mur
+  ---
+  duration_ms: 0.629841
+  type: 'test'
+  ...
+# Subtest: G-oblique
+ok 20 - G-oblique
+  ---
+  duration_ms: 0.151995
+  type: 'test'
+  ...
+# Subtest: longueur-0
+ok 21 - longueur-0
+  ---
+  duration_ms: 0.082222
+  type: 'test'
+  ...
+# Subtest: longueur--1
+ok 22 - longueur--1
+  ---
+  duration_ms: 0.172084
+  type: 'test'
+  ...
+# Subtest: longueur-0.1
+ok 23 - longueur-0.1
+  ---
+  duration_ms: 0.089422
+  type: 'test'
+  ...
+# Subtest: longueur-200001
+ok 24 - longueur-200001
+  ---
+  duration_ms: 0.068291
+  type: 'test'
+  ...
+# Subtest: longueur-NaN
+ok 25 - longueur-NaN
+  ---
+  duration_ms: 0.429525
+  type: 'test'
+  ...
+# Subtest: longueur-Infinity
+ok 26 - longueur-Infinity
+  ---
+  duration_ms: 0.131153
+  type: 'test'
+  ...
+# Subtest: longueur-3000
+ok 27 - longueur-3000
+  ---
+  duration_ms: 0.157333
+  type: 'test'
+  ...
+# Subtest: L-genere-0
+ok 28 - L-genere-0
+  ---
+  duration_ms: 1.253382
+  type: 'test'
+  ...
+# Subtest: L-genere-1
+ok 29 - L-genere-1
+  ---
+  duration_ms: 0.206114
+  type: 'test'
+  ...
+# Subtest: L-genere-2
+ok 30 - L-genere-2
+  ---
+  duration_ms: 1.463252
+  type: 'test'
+  ...
+# Subtest: L-genere-3
+ok 31 - L-genere-3
+  ---
+  duration_ms: 0.109973
+  type: 'test'
+  ...
+# Subtest: L-genere-4
+ok 32 - L-genere-4
+  ---
+  duration_ms: 0.079037
+  type: 'test'
+  ...
+# Subtest: L-genere-5
+ok 33 - L-genere-5
+  ---
+  duration_ms: 0.16213
+  type: 'test'
+  ...
+# Subtest: L-genere-6
+ok 34 - L-genere-6
+  ---
+  duration_ms: 0.112025
+  type: 'test'
+  ...
+# Subtest: L-genere-7
+ok 35 - L-genere-7
+  ---
+  duration_ms: 0.076283
+  type: 'test'
+  ...
+# Subtest: L-genere-8
+ok 36 - L-genere-8
+  ---
+  duration_ms: 0.082131
+  type: 'test'
+  ...
+# Subtest: L-genere-9
+ok 37 - L-genere-9
+  ---
+  duration_ms: 0.071485
+  type: 'test'
+  ...
+# Subtest: L-genere-10
+ok 38 - L-genere-10
+  ---
+  duration_ms: 0.068711
+  type: 'test'
+  ...
+# Subtest: L-genere-11
+ok 39 - L-genere-11
+  ---
+  duration_ms: 0.064645
+  type: 'test'
+  ...
+# Subtest: L-genere-12
+ok 40 - L-genere-12
+  ---
+  duration_ms: 0.069673
+  type: 'test'
+  ...
+# Subtest: L-genere-13
+ok 41 - L-genere-13
+  ---
+  duration_ms: 0.077555
+  type: 'test'
+  ...
+# Subtest: L-genere-14
+ok 42 - L-genere-14
+  ---
+  duration_ms: 0.320894
+  type: 'test'
+  ...
+# Subtest: L-genere-15
+ok 43 - L-genere-15
+  ---
+  duration_ms: 0.097845
+  type: 'test'
+  ...
+# Subtest: L-genere-16
+ok 44 - L-genere-16
+  ---
+  duration_ms: 0.107399
+  type: 'test'
+  ...
+# Subtest: L-genere-17
+ok 45 - L-genere-17
+  ---
+  duration_ms: 0.115991
+  type: 'test'
+  ...
+# Subtest: L-genere-18
+ok 46 - L-genere-18
+  ---
+  duration_ms: 0.076102
+  type: 'test'
+  ...
+# Subtest: L-genere-19
+ok 47 - L-genere-19
+  ---
+  duration_ms: 0.070585
+  type: 'test'
+  ...
+# Subtest: L-genere-20
+ok 48 - L-genere-20
+  ---
+  duration_ms: 0.068491
+  type: 'test'
+  ...
+# Subtest: L-genere-21
+ok 49 - L-genere-21
+  ---
+  duration_ms: 0.069813
+  type: 'test'
+  ...
+# Subtest: L-genere-22
+ok 50 - L-genere-22
+  ---
+  duration_ms: 0.069904
+  type: 'test'
+  ...
+# Subtest: L-genere-23
+ok 51 - L-genere-23
+  ---
+  duration_ms: 0.131985
+  type: 'test'
+  ...
+# Subtest: L-genere-24
+ok 52 - L-genere-24
+  ---
+  duration_ms: 0.145445
+  type: 'test'
+  ...
+# Subtest: L-genere-25
+ok 53 - L-genere-25
+  ---
+  duration_ms: 0.091825
+  type: 'test'
+  ...
+# Subtest: L-genere-26
+ok 54 - L-genere-26
+  ---
+  duration_ms: 0.070675
+  type: 'test'
+  ...
+# Subtest: L-genere-27
+ok 55 - L-genere-27
+  ---
+  duration_ms: 0.161018
+  type: 'test'
+  ...
+# Subtest: L-genere-28
+ok 56 - L-genere-28
+  ---
+  duration_ms: 0.147177
+  type: 'test'
+  ...
+# Subtest: L-genere-29
+ok 57 - L-genere-29
+  ---
+  duration_ms: 0.291731
+  type: 'test'
+  ...
+# Subtest: L-genere-30
+ok 58 - L-genere-30
+  ---
+  duration_ms: 0.124124
+  type: 'test'
+  ...
+# Subtest: L-genere-31
+ok 59 - L-genere-31
+  ---
+  duration_ms: 0.281846
+  type: 'test'
+  ...
+# Subtest: L-genere-32
+ok 60 - L-genere-32
+  ---
+  duration_ms: 0.088251
+  type: 'test'
+  ...
+# Subtest: L-genere-33
+ok 61 - L-genere-33
+  ---
+  duration_ms: 0.097123
+  type: 'test'
+  ...
+# Subtest: L-genere-34
+ok 62 - L-genere-34
+  ---
+  duration_ms: 0.349718
+  type: 'test'
+  ...
+# Subtest: L-genere-35
+ok 63 - L-genere-35
+  ---
+  duration_ms: 0.170542
+  type: 'test'
+  ...
+# Subtest: L-genere-36
+ok 64 - L-genere-36
+  ---
+  duration_ms: 1.424865
+  type: 'test'
+  ...
+# Subtest: L-genere-37
+ok 65 - L-genere-37
+  ---
+  duration_ms: 0.125536
+  type: 'test'
+  ...
+# Subtest: L-genere-38
+ok 66 - L-genere-38
+  ---
+  duration_ms: 2.667632
+  type: 'test'
+  ...
+# Subtest: L-genere-39
+ok 67 - L-genere-39
+  ---
+  duration_ms: 0.085666
+  type: 'test'
+  ...
+# Subtest: L-genere-40
+ok 68 - L-genere-40
+  ---
+  duration_ms: 0.08807
+  type: 'test'
+  ...
+# Subtest: L-genere-41
+ok 69 - L-genere-41
+  ---
+  duration_ms: 0.160637
+  type: 'test'
+  ...
+# Subtest: L-genere-42
+ok 70 - L-genere-42
+  ---
+  duration_ms: 0.070124
+  type: 'test'
+  ...
+# Subtest: L-genere-43
+ok 71 - L-genere-43
+  ---
+  duration_ms: 0.069954
+  type: 'test'
+  ...
+# Subtest: L-genere-44
+ok 72 - L-genere-44
+  ---
+  duration_ms: 0.073568
+  type: 'test'
+  ...
+# Subtest: L-genere-45
+ok 73 - L-genere-45
+  ---
+  duration_ms: 0.070755
+  type: 'test'
+  ...
+# Subtest: L-genere-46
+ok 74 - L-genere-46
+  ---
+  duration_ms: 0.063894
+  type: 'test'
+  ...
+# Subtest: L-genere-47
+ok 75 - L-genere-47
+  ---
+  duration_ms: 0.067149
+  type: 'test'
+  ...
+# Subtest: L-genere-48
+ok 76 - L-genere-48
+  ---
+  duration_ms: 0.064775
+  type: 'test'
+  ...
+# Subtest: L-genere-49
+ok 77 - L-genere-49
+  ---
+  duration_ms: 0.055322
+  type: 'test'
+  ...
+# Subtest: L-genere-50
+ok 78 - L-genere-50
+  ---
+  duration_ms: 2.733038
+  type: 'test'
+  ...
+# Subtest: L-genere-51
+ok 79 - L-genere-51
+  ---
+  duration_ms: 0.349026
+  type: 'test'
+  ...
+# Subtest: L-genere-52
+ok 80 - L-genere-52
+  ---
+  duration_ms: 0.108029
+  type: 'test'
+  ...
+# Subtest: L-genere-53
+ok 81 - L-genere-53
+  ---
+  duration_ms: 0.093409
+  type: 'test'
+  ...
+# Subtest: L-genere-54
+ok 82 - L-genere-54
+  ---
+  duration_ms: 1.0688
+  type: 'test'
+  ...
+# Subtest: L-genere-55
+ok 83 - L-genere-55
+  ---
+  duration_ms: 1.930242
+  type: 'test'
+  ...
+# Subtest: L-genere-56
+ok 84 - L-genere-56
+  ---
+  duration_ms: 1.131712
+  type: 'test'
+  ...
+# Subtest: L-genere-57
+ok 85 - L-genere-57
+  ---
+  duration_ms: 0.078566
+  type: 'test'
+  ...
+# Subtest: L-genere-58
+ok 86 - L-genere-58
+  ---
+  duration_ms: 0.039648
+  type: 'test'
+  ...
+# Subtest: L-genere-59
+ok 87 - L-genere-59
+  ---
+  duration_ms: 0.027241
+  type: 'test'
+  ...
+# Subtest: L-genere-60
+ok 88 - L-genere-60
+  ---
+  duration_ms: 0.023334
+  type: 'test'
+  ...
+# Subtest: L-genere-61
+ok 89 - L-genere-61
+  ---
+  duration_ms: 0.050604
+  type: 'test'
+  ...
+# Subtest: L-genere-62
+ok 90 - L-genere-62
+  ---
+  duration_ms: 0.055622
+  type: 'test'
+  ...
+# Subtest: L-genere-63
+ok 91 - L-genere-63
+  ---
+  duration_ms: 0.029493
+  type: 'test'
+  ...
+# Subtest: L-genere-64
+ok 92 - L-genere-64
+  ---
+  duration_ms: 0.023915
+  type: 'test'
+  ...
+# Subtest: L-genere-65
+ok 93 - L-genere-65
+  ---
+  duration_ms: 0.022183
+  type: 'test'
+  ...
+# Subtest: L-genere-66
+ok 94 - L-genere-66
+  ---
+  duration_ms: 0.019569
+  type: 'test'
+  ...
+# Subtest: L-genere-67
+ok 95 - L-genere-67
+  ---
+  duration_ms: 0.021822
+  type: 'test'
+  ...
+# Subtest: L-genere-68
+ok 96 - L-genere-68
+  ---
+  duration_ms: 0.018617
+  type: 'test'
+  ...
+# Subtest: L-genere-69
+ok 97 - L-genere-69
+  ---
+  duration_ms: 0.107609
+  type: 'test'
+  ...
+# Subtest: L-genere-70
+ok 98 - L-genere-70
+  ---
+  duration_ms: 0.064956
+  type: 'test'
+  ...
+# Subtest: L-genere-71
+ok 99 - L-genere-71
+  ---
+  duration_ms: 0.056714
+  type: 'test'
+  ...
+# Subtest: L-genere-72
+ok 100 - L-genere-72
+  ---
+  duration_ms: 0.049583
+  type: 'test'
+  ...
+# Subtest: L-genere-73
+ok 101 - L-genere-73
+  ---
+  duration_ms: 0.056734
+  type: 'test'
+  ...
+# Subtest: L-genere-74
+ok 102 - L-genere-74
+  ---
+  duration_ms: 0.049043
+  type: 'test'
+  ...
+# Subtest: L-genere-75
+ok 103 - L-genere-75
+  ---
+  duration_ms: 0.045387
+  type: 'test'
+  ...
+# Subtest: L-genere-76
+ok 104 - L-genere-76
+  ---
+  duration_ms: 0.046278
+  type: 'test'
+  ...
+# Subtest: L-genere-77
+ok 105 - L-genere-77
+  ---
+  duration_ms: 0.087369
+  type: 'test'
+  ...
+# Subtest: L-genere-78
+ok 106 - L-genere-78
+  ---
+  duration_ms: 0.125956
+  type: 'test'
+  ...
+# Subtest: L-genere-79
+ok 107 - L-genere-79
+  ---
+  duration_ms: 0.582851
+  type: 'test'
+  ...
+# Subtest: L-genere-80
+ok 108 - L-genere-80
+  ---
+  duration_ms: 0.328546
+  type: 'test'
+  ...
+# Subtest: L-genere-81
+ok 109 - L-genere-81
+  ---
+  duration_ms: 0.046168
+  type: 'test'
+  ...
+# Subtest: L-genere-82
+ok 110 - L-genere-82
+  ---
+  duration_ms: 0.025347
+  type: 'test'
+  ...
+# Subtest: L-genere-83
+ok 111 - L-genere-83
+  ---
+  duration_ms: 0.021191
+  type: 'test'
+  ...
+# Subtest: L-genere-84
+ok 112 - L-genere-84
+  ---
+  duration_ms: 0.02051
+  type: 'test'
+  ...
+# Subtest: L-genere-85
+ok 113 - L-genere-85
+  ---
+  duration_ms: 0.033049
+  type: 'test'
+  ...
+# Subtest: L-genere-86
+ok 114 - L-genere-86
+  ---
+  duration_ms: 0.059898
+  type: 'test'
+  ...
+# Subtest: L-genere-87
+ok 115 - L-genere-87
+  ---
+  duration_ms: 0.026169
+  type: 'test'
+  ...
+# Subtest: L-genere-88
+ok 116 - L-genere-88
+  ---
+  duration_ms: 0.018657
+  type: 'test'
+  ...
+# Subtest: L-genere-89
+ok 117 - L-genere-89
+  ---
+  duration_ms: 0.021152
+  type: 'test'
+  ...
+# Subtest: L-genere-90
+ok 118 - L-genere-90
+  ---
+  duration_ms: 0.023014
+  type: 'test'
+  ...
+# Subtest: L-genere-91
+ok 119 - L-genere-91
+  ---
+  duration_ms: 0.02034
+  type: 'test'
+  ...
+# Subtest: L-genere-92
+ok 120 - L-genere-92
+  ---
+  duration_ms: 0.018838
+  type: 'test'
+  ...
+# Subtest: L-genere-93
+ok 121 - L-genere-93
+  ---
+  duration_ms: 0.018056
+  type: 'test'
+  ...
+# Subtest: L-genere-94
+ok 122 - L-genere-94
+  ---
+  duration_ms: 0.021531
+  type: 'test'
+  ...
+# Subtest: L-genere-95
+ok 123 - L-genere-95
+  ---
+  duration_ms: 0.018197
+  type: 'test'
+  ...
+# Subtest: L-genere-96
+ok 124 - L-genere-96
+  ---
+  duration_ms: 0.065217
+  type: 'test'
+  ...
+# Subtest: L-genere-97
+ok 125 - L-genere-97
+  ---
+  duration_ms: 0.071766
+  type: 'test'
+  ...
+# Subtest: L-genere-98
+ok 126 - L-genere-98
+  ---
+  duration_ms: 0.028001
+  type: 'test'
+  ...
+# Subtest: L-genere-99
+ok 127 - L-genere-99
+  ---
+  duration_ms: 0.020911
+  type: 'test'
+  ...
+1..127
+# tests 127
+# suites 0
+# pass 127
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 569.651817

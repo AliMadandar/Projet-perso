@@ -1,0 +1,26 @@
+{
+  "number": "DEV-00001",
+  "unitPriceCents": 4099,
+  "quantityHundredths": 125,
+  "totalCents": 5636,
+  "versions": [
+    {
+      "version": 1,
+      "status": "Brouillon"
+    },
+    {
+      "version": 2,
+      "status": "Validé"
+    },
+    {
+      "version": 3,
+      "status": "Envoyé"
+    },
+    {
+      "version": 4,
+      "status": "Accepté"
+    }
+  ],
+  "portalVersion": 3,
+  "signedSnapshotMatches": true
+}

@@ -1,0 +1,541 @@
+[
+  {
+    "argv": [
+      "node",
+      "--test",
+      "--test-reporter=tap"
+    ],
+    "exit": 0,
+    "duration_ms": 2863.6
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/backup.js"
+    ],
+    "exit": 0,
+    "duration_ms": 44.7
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/build-preview.js"
+    ],
+    "exit": 0,
+    "duration_ms": 33.7
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/demo-runtime.js"
+    ],
+    "exit": 0,
+    "duration_ms": 56.7
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/auth.js"
+    ],
+    "exit": 0,
+    "duration_ms": 34.2
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/billing.js"
+    ],
+    "exit": 0,
+    "duration_ms": 32.1
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/catalog.js"
+    ],
+    "exit": 0,
+    "duration_ms": 37.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/correspondance.js"
+    ],
+    "exit": 0,
+    "duration_ms": 58.5
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/domain.js"
+    ],
+    "exit": 0,
+    "duration_ms": 32.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/exportpdf.js"
+    ],
+    "exit": 0,
+    "duration_ms": 32.3
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/extensions.js"
+    ],
+    "exit": 0,
+    "duration_ms": 58.1
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/gemini-api.js"
+    ],
+    "exit": 0,
+    "duration_ms": 35.0
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/gemini.js"
+    ],
+    "exit": 0,
+    "duration_ms": 36.0
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/nilo-actions.js"
+    ],
+    "exit": 0,
+    "duration_ms": 31.3
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/nilo-local.js"
+    ],
+    "exit": 0,
+    "duration_ms": 35.2
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/nilo-tiling.js"
+    ],
+    "exit": 0,
+    "duration_ms": 36.7
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/nilo.js"
+    ],
+    "exit": 0,
+    "duration_ms": 32.6
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/notifications.js"
+    ],
+    "exit": 0,
+    "duration_ms": 29.2
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/portal.js"
+    ],
+    "exit": 0,
+    "duration_ms": 36.6
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/rewrite.js"
+    ],
+    "exit": 0,
+    "duration_ms": 45.2
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/server.js"
+    ],
+    "exit": 0,
+    "duration_ms": 65.4
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/store.js"
+    ],
+    "exit": 0,
+    "duration_ms": 32.8
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "src/workspace.js"
+    ],
+    "exit": 0,
+    "duration_ms": 81.0
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/backup.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 32.4
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/correspondance.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 42.7
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/cycle.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 55.6
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/edition.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 68.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/gemini.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 31.7
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/http.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 32.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/nilo-tiling.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 98.5
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/nilo.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 65.0
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/notifications.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 41.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/preview.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 63.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/pricing.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 90.5
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/quotes.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 85.1
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "tests/workspace.test.js"
+    ],
+    "exit": 0,
+    "duration_ms": 48.4
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/app.js"
+    ],
+    "exit": 0,
+    "duration_ms": 39.5
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/assistant.js"
+    ],
+    "exit": 0,
+    "duration_ms": 36.4
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/billing.js"
+    ],
+    "exit": 0,
+    "duration_ms": 68.7
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/brief.js"
+    ],
+    "exit": 0,
+    "duration_ms": 47.5
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/client.js"
+    ],
+    "exit": 0,
+    "duration_ms": 57.6
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/courrier.js"
+    ],
+    "exit": 0,
+    "duration_ms": 65.3
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/edition.js"
+    ],
+    "exit": 0,
+    "duration_ms": 76.8
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/editor.js"
+    ],
+    "exit": 0,
+    "duration_ms": 93.0
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/mobile.js"
+    ],
+    "exit": 0,
+    "duration_ms": 49.1
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/money.js"
+    ],
+    "exit": 0,
+    "duration_ms": 92.0
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/nilo.js"
+    ],
+    "exit": 0,
+    "duration_ms": 81.0
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/photos.js"
+    ],
+    "exit": 0,
+    "duration_ms": 97.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/pricing.js"
+    ],
+    "exit": 0,
+    "duration_ms": 91.8
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/references.js"
+    ],
+    "exit": 0,
+    "duration_ms": 69.6
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/sheet.js"
+    ],
+    "exit": 0,
+    "duration_ms": 54.7
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/signature.js"
+    ],
+    "exit": 0,
+    "duration_ms": 47.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/sw.js"
+    ],
+    "exit": 0,
+    "duration_ms": 49.1
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/terrain.js"
+    ],
+    "exit": 0,
+    "duration_ms": 102.6
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/theme.js"
+    ],
+    "exit": 0,
+    "duration_ms": 80.1
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/ui.js"
+    ],
+    "exit": 0,
+    "duration_ms": 58.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/vitrine.js"
+    ],
+    "exit": 0,
+    "duration_ms": 108.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/voice.js"
+    ],
+    "exit": 0,
+    "duration_ms": 76.9
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "web/writer.js"
+    ],
+    "exit": 0,
+    "duration_ms": 125.7
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/build-preview.js"
+    ],
+    "exit": 0,
+    "duration_ms": 96.3
+  }
+]

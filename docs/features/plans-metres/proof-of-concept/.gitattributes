@@ -1,0 +1,5 @@
+# Conserver les octets de l'archive et les empreintes des preuves sur Windows.
+datasets/DS-*.json -text whitespace=cr-at-eol
+*.jsonl text eol=lf
+*.mjs text eol=lf
+commercial-witness.json text eol=lf

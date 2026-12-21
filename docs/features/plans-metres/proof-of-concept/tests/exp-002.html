@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>EXP-002 · Géométrie Rivqo</title>
+<h1>Contrôle du solveur dans le navigateur</h1><p id="status">Exécution en cours…</p>
+<pre id="results"></pre>
+<script type="module">
+import { cases } from './topology-cases.mjs';
+const dataset = await (await fetch('../datasets/DS-02.json')).json();
+const rows = Array.from(cases(dataset), row => ({
+  ...row, pass: JSON.stringify(row.actual) === JSON.stringify(row.expected)
+}));
+document.querySelector('#results').textContent = rows.map(row => JSON.stringify(row)).join('\n') + '\n';
+document.querySelector('#status').textContent =
+  rows.filter(row => row.pass).length + ' cas conformes sur ' + rows.length;
+</script></html>

@@ -1,0 +1,18 @@
+{
+  "dataset_id": "DS-01",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Témoins code, runtime, régression",
+  "origin": "HEAD & suite tests existants, données fictives de tests",
+  "format": "Manifeste attendu",
+  "cases": [
+    {
+      "id": "BASE-01",
+      "expected": "47 tests historiques Node24, 58 checks historiques; éventuel changement à expliquer, pas présumé réussi"
+    },
+    {
+      "id": "BASE-02",
+      "expected": "commit ref, aucun tracked diff et fichier non suivi préservé"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "commit": "890156e264a21f5fb2480cc4578f6efa0ac4a0b2",
+  "node": "v24.22.3",
+  "sqlite": "3.54.1",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "git": "git version 2.56.1",
+  "archive": "git archive HEAD",
+  "fixtures": 39,
+  "seed": null
+}

@@ -1,0 +1,16 @@
+experiment,title,hypotheses,status,executions,actual_result,proof,reason,decision
+EXP-001,Reproduction du socle et témoins commerciaux,H-001,PARTIAL PASS,1,47/47 ; 58/58 ; aperçu et témoin conformes,EXP-001/commercial-witness.json ; ../logs/EXP-001/baseline.tap,Linux Node 24.22.3. Référence historique Windows 24.24.0.,Socle accepté pour le solveur pur sur ce runtime
+EXP-002,Solveur orthogonal exact et contrôle diagonal,"H-002,H-004",PASS,2,127/127 Node et 127/127 Chromium,EXP-002/run-01/summary.json ; ../evidence/EXP-002/chromium.json,DS-02 et oracles analytiques synthétiques,Géométrie stricte expérimentale uniquement
+EXP-003,Ajustement approximatif et politique de seuils,H-003,NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-004,"Croquis tactile, correction et accessibilité","H-005,H-006,H-018",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-005,"Parseur, calculs et exactitude partagée","H-007,H-008",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-006,"Stockage local, visite ouverte et cloisonnement","H-009,H-010,H-022",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-007,"Synchronisation, retries, concurrence et reçu",H-011,NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-008,Provenance privée et report atomique,"H-012,H-023",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-009,"Cycle commercial, rôles, preuve et anti-fuite","H-010,H-013,H-014,H-023",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-010,Contrat acquisition et événements simulés,H-015,NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-011,Qualification réelle du premier télémètre,"H-016,H-018",BLOCKED,0,,,"Aucun télémètre, iPhone uniquement; droits/profil exact à obtenir",Aucune conclusion technique
+EXP-012,Seconde marque et interopérabilité réelle,"H-017,H-018",BLOCKED,0,,,"Aucun télémètre, iPhone uniquement; droits/profil exact à obtenir",Aucune conclusion technique
+EXP-013,"Charge SQLite, snapshots et consommation","H-019,H-022",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-014,"Migration test, sauvegarde et restauration","H-020,H-022",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-015,Démonstration verticale manuelle sur iPhone et gates,"H-006,H-021",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique

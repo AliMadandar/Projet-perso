@@ -1,0 +1,29 @@
+{
+  "experiment": "EXP-003",
+  "date": "2026-12-21T13:01:37.969Z",
+  "source": "SYNTHETIC",
+  "node": "v24.22.3",
+  "os": "linux",
+  "arch": "x64",
+  "corpus": [
+    {
+      "name": "calibration",
+      "seed": 20261221,
+      "count": 2800,
+      "sha256": "ddc6271ec6a4b859081e97113e1697c4991ab088b18df990116d94e8543cce7c"
+    },
+    {
+      "name": "test",
+      "seed": 20261222,
+      "count": 2800,
+      "sha256": "4fd62ec1d62fdca19f89252a977fcacd6d236b00be8bab53533643e64b4f1e0e"
+    }
+  ],
+  "policy": null,
+  "evaluation": null,
+  "syntheticCriterionMet": false,
+  "rawSha256": "4f561c4144f4c3c9e2d45859f1e014e2b47beb22ef6d62aa1fbf3a068bb16607",
+  "estimationSha256": "e332be5d55edda91c938e2dd79584631448624e82cf654fbfed823b431d2cc3e",
+  "geometrySha256": "1dad15dab197f2b616c48dc2897623ebd1abb8fd4543485c7840e1cacc8724d9",
+  "protocolSha256": "a05474784b715a49e44d4b6d8091a8603ce1323c866417e23586abafc6f85d99"
+}

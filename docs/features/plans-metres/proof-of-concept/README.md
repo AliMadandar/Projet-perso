@@ -1,6 +1,6 @@
-# Plans et métrés · Premier lot du PoC
+# Plans et métrés · PoC de géométrie
 
-Cette branche exécute les expériences EXP-001 et EXP-002 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 et DS-02 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
+Cette branche exécute les expériences EXP-001 à EXP-003 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-03 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
 
 | Expérience | Résultat observé | Portée |
 | --- | --- | --- |
@@ -10,6 +10,12 @@ Cette branche exécute les expériences EXP-001 et EXP-002 du dossier « Rivqo �
 Le [solveur](src/geometry.mjs) reçoit une liste ordonnée de murs avec identifiant, direction E/S/W/N et longueur en millimètres entiers. Une cote absente vaut `null`. La fermeture permet de déduire une seule inconnue par axe et de la restituer séparément des mesures. Une indétermination, un écart de fermeture ou un contour invalide suspend le calcul du sol. L’aire est exprimée en mm² sous forme de chaîne entière et le périmètre en mm.
 
 Pour le L de référence, l’oracle indépendant donne 4 × 3 − 1 × 1 = **11 m²** et **14 ml**. Les mêmes côtés de 3 et 4 m peuvent délimiter un rectangle de 12 m² ou un parallélogramme à 60° d’environ 10,39 m². La fermeture seule ne suffit donc pas à établir l’aire réelle d’une pièce.
+
+## EXP-003 · Ajustement des cotes
+
+Deux méthodes de fermeture de contour ont été évaluées sur 2 800 contours de calibration et 2 800 contours de test, répartis entre quatre formes. Aucune des 32 combinaisons de méthode et de seuil ne respecte le critère surfacique en calibration. Le test indépendant confirme le problème à titre descriptif. Les deux méthodes demeurent expérimentales. [Décision et contre-exemple synthétique](evidence/EXP-003/decision.md)
+
+Les cotes saisies restent intactes. Le prototype lie la confirmation d’une estimation à la révision de la pièce et à l’empreinte du résultat, et le report interne simulé exige un second accord. Une différence de mesures ou de révision invalide l’accord précédent. [Protocole](evidence/EXP-003/protocol.md)
 
 ## Rejouer
 
@@ -25,4 +31,13 @@ Pour rejouer dans un navigateur, servir ce dossier avec `python3 -m http.server 
 
 Les [commandes du socle](logs/EXP-001/commands.json), le [témoin commercial](results/EXP-001/commercial-witness.json), le [résumé Node](results/EXP-002/run-01/summary.json), les [observations attendues et obtenues](results/EXP-002/run-01/topology-cases.jsonl) et la [comparaison Chromium](evidence/EXP-002/chromium.json) permettent de vérifier chaque résultat. Le [registre](results/experiment-status.csv) conserve l’avancement des 15 expériences.
 
-Le prochain lot géométrique est EXP-003, qui évalue les écarts de mesure et les conditions d’une estimation. Les essais tactiles, hors ligne et Bluetooth demandent leurs propres preuves. La décision de passage au produit reste ouverte.
+Pour EXP-003 sous PowerShell, depuis ce dossier :
+
+```powershell
+npx.cmd --yes --package=node@24 -- node --test tests/exp-003.test.mjs
+npx.cmd --yes --package=node@24 -- node scripts/run-exp.mjs EXP-003 ./rejeu-exp-003
+```
+
+Le runner écrit les observations avant de renvoyer le code 1 si le critère synthétique échoue, comme dans le run archivé. Le [résumé](results/EXP-003/run-02/summary.json), la [grille](results/EXP-003/run-02/grid-results.csv) et les fichiers compressés du run conservent les entrées, la comparaison et les distributions par forme, résidu, échelle et profil de bruit. La [preuve Chromium](evidence/EXP-003/chromium.json) se reproduit avec `python3 scripts/check-estimation-browser.py results/EXP-003/run-02` et Playwright pour Python avec Chromium installé.
+
+Les contours physiques de référence et les essais tactiles, hors ligne et Bluetooth restent à réaliser. La décision de passage au produit reste ouverte.

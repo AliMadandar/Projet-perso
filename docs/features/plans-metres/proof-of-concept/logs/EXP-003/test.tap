@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: A-002 conserve les cotes et sépare le modèle estimé
+ok 1 - A-002 conserve les cotes et sépare le modèle estimé
+  ---
+  duration_ms: 11.912798
+  type: 'test'
+  ...
+# Subtest: la quantification ferme un résidu impair sur les deux axes
+ok 2 - la quantification ferme un résidu impair sur les deux axes
+  ---
+  duration_ms: 1.346083
+  type: 'test'
+  ...
+# Subtest: la pondération relative répartit davantage la correction vers les murs longs
+ok 3 - la pondération relative répartit davantage la correction vers les murs longs
+  ---
+  duration_ms: 11.725841
+  type: 'test'
+  ...
+# Subtest: A-100 et A-shrink dépassent la grille dans les deux méthodes
+ok 4 - A-100 et A-shrink dépassent la grille dans les deux méthodes
+  ---
+  duration_ms: 4.017178
+  type: 'test'
+  ...
+# Subtest: une cote manquante, une topologie invalide et une cote hors domaine bloquent
+ok 5 - une cote manquante, une topologie invalide et une cote hors domaine bloquent
+  ---
+  duration_ms: 1.096374
+  type: 'test'
+  ...
+# Subtest: une diagonale incompatible empêche de masquer un angle oblique
+ok 6 - une diagonale incompatible empêche de masquer un angle oblique
+  ---
+  duration_ms: 2.167769
+  type: 'test'
+  ...
+# Subtest: accorder une estimation puis un report exige deux confirmations liées au modèle courant
+ok 7 - accorder une estimation puis un report exige deux confirmations liées au modèle courant
+  ---
+  duration_ms: 62.535455
+  type: 'test'
+  ...
+# Subtest: un biais commun sur de longs murs peut dépasser le seuil surfacique malgré une faible correction
+ok 8 - un biais commun sur de longs murs peut dépasser le seuil surfacique malgré une faible correction
+  ---
+  duration_ms: 2.865336
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 329.819259

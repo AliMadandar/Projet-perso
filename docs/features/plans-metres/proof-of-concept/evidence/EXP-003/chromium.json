@@ -1,0 +1,12 @@
+{
+  "browser": "Chromium 156.0.8078.79",
+  "mode": "headless",
+  "observations": 11200,
+  "identicalToNode": true,
+  "confirmedReport": {
+    "status": "estimated-report",
+    "fingerprint": "b81f0520932fac859af181ae0f659f2770111e6cee1b9fa32369d9ec87548c20",
+    "areaMm2": "12004000"
+  },
+  "afterSourceChange": "confirmation-required"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "calibration",
+    "seed": 20261221,
+    "count": 2800,
+    "sha256": "ddc6271ec6a4b859081e97113e1697c4991ab088b18df990116d94e8543cce7c"
+  },
+  {
+    "name": "test",
+    "seed": 20261222,
+    "count": 2800,
+    "sha256": "4fd62ec1d62fdca19f89252a977fcacd6d236b00be8bab53533643e64b4f1e0e"
+  }
+]

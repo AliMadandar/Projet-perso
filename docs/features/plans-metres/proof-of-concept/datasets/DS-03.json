@@ -1,0 +1,95 @@
+{
+  "dataset_id": "DS-03",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Ajustement et corpus de bruit",
+  "origin": "Rectangles/L théoriques, perturbations prédéfinies; références terrain à collecter en B",
+  "format": "Longueurs mm, grille et oracle formule",
+  "cases": [
+    {
+      "id": "A-002",
+      "directions": [
+        "E",
+        "S",
+        "W",
+        "N"
+      ],
+      "raw_mm": [
+        3000,
+        4000,
+        3002,
+        4000
+      ],
+      "residual_x_mm": -2,
+      "reference_truth_area_m2": "12",
+      "uniform_L2_candidate_adjusted_mm": [
+        3001,
+        4000,
+        3001,
+        4000
+      ],
+      "uniform_area_m2": "12.004",
+      "expected": "aucun report sans accord et seuil expérimental; cotes intactes"
+    },
+    {
+      "id": "A-100",
+      "raw_mm": [
+        3000,
+        4000,
+        3100,
+        4000
+      ],
+      "residual_x_mm": -100,
+      "uniform_L2_candidate_adjusted_mm": [
+        3050,
+        4000,
+        3050,
+        4000
+      ],
+      "expected": "correction 50 mm > toute grille candidate; remesurer"
+    },
+    {
+      "id": "A-shrink",
+      "raw_mm": [
+        1,
+        4000,
+        21,
+        4000
+      ],
+      "expected": "corriger proportion énorme, règle relative/refus et pas de topologie dégénérée"
+    },
+    {
+      "id": "A-grid",
+      "residual_bins_mm": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        20,
+        100
+      ],
+      "absolute_correction_grid_mm": [
+        2,
+        5,
+        10,
+        20
+      ],
+      "relative_correction_grid_pct": [
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "area_candidate_absolute_m2": "0.05",
+      "area_candidate_relative_pct": 1,
+      "seed": 20261221,
+      "generated_trials_per_bin_per_shape": 100,
+      "expected": "évaluer chaque candidat en aveugle sur jeu test; pas d'auto-validation de seuil"
+    },
+    {
+      "id": "A-field",
+      "expected": "20 contours physiques minimum (cible), avec cotes et diagonales de référence; si indisponible, partial pass seulement pour synthétique"
+    }
+  ]
+}

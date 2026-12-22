@@ -1,0 +1,12 @@
+diff --git a/src/workspace.js b/src/workspace.js
+--- a/src/workspace.js
++++ b/src/workspace.js
+@@ -114,6 +114,8 @@ export function workspace(db) {
+     get = (sql, ...v) => db.prepare(sql).get(...v),
+     all = (sql, ...v) => db.prepare(sql).all(...v);
+   const atomic = fn => {
++    // PoC seulement : l'appelant possède la transaction du report privé.
++    if (db.isTransaction) return fn();
+     db.exec('BEGIN IMMEDIATE');
+     try {
+       const result = fn();

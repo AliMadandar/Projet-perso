@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: le métré lié à deux devis est confirmé séparément et reste privé
+ok 1 - le métré lié à deux devis est confirmé séparément et reste privé
+  ---
+  duration_ms: 59.124343
+  type: 'test'
+  ...
+# Subtest: les clés survivent à la permutation et la copie se fait sans provenance
+ok 2 - les clés survivent à la permutation et la copie se fait sans provenance
+  ---
+  duration_ms: 41.247908
+  type: 'test'
+  ...
+# Subtest: les trois éditeurs peuvent délier après confirmation et Lecture ne peut que lire
+ok 3 - les trois éditeurs peuvent délier après confirmation et Lecture ne peut que lire
+  ---
+  duration_ms: 28.118301
+  type: 'test'
+  ...
+# Subtest: le serveur vérifie la source, le prix, les unités, les droits et les versions
+ok 4 - le serveur vérifie la source, le prix, les unités, les droits et les versions
+  ---
+  duration_ms: 27.728386
+  type: 'test'
+  ...
+# Subtest: quatre points de panne annulent intégralement le report et le reçu
+ok 5 - quatre points de panne annulent intégralement le report et le reçu
+  ---
+  duration_ms: 28.846859
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 372.329733

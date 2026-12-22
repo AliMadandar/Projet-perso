@@ -1,6 +1,6 @@
 # Plans et métrés · PoC de géométrie
 
-Cette branche exécute les expériences EXP-001 à EXP-007 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-07 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
+Cette branche exécute les expériences EXP-001 à EXP-008 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-08 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
 
 | Expérience | Résultat observé | Portée |
 | --- | --- | --- |
@@ -48,6 +48,12 @@ Pour reprendre après une fermeture, se reconnecter sous A quand le réseau revi
 Lancer le serveur habituel, ouvrir [la visite fictive](http://127.0.0.1:3401/offline/) et préparer les deux pièces sous A. Enregistrer une cote pendant la coupure puis rétablir le réseau. L’envoi reprend automatiquement après contrôle de la session. Le bouton **Synchroniser** permet une relance manuelle. Le compteur baisse à réception d’un accusé. En cas de conflit, **Comparer** affiche la cote locale et celle du serveur avant export ou réapplication explicite.
 
 Depuis ce dossier, `node --test tests/exp-007.test.mjs` exécute les contrôles Node et SQLite. `node scripts/run-exp.mjs EXP-007 ./rejeu-exp-007` archive les métriques serveur. `python3 scripts/check-replay-browser.py ./rejeu-chromium-exp-007` rejoue les parcours Chromium avec Playwright Python. [Résultats détaillés](evidence/EXP-007/results.md)
+
+## EXP-008 · Report privé sur un devis
+
+Le prototype rattache une source de métré à une ligne et à une révision du devis sur une copie de Rivqo. Une même visite peut alimenter deux brouillons. La confirmation d’un nouveau métré s’applique au devis choisi et conserve le tarif. Le protocole couvre aussi la permutation des lignes, la rupture confirmée du rattachement et la reprise après une erreur de transaction. Les références de provenance sont stockées dans le schéma privé 009 de la copie.
+
+Depuis ce dossier, lancer `node --test tests/exp-008.test.mjs` ou `node scripts/run-exp.mjs EXP-008 ./rejeu-exp-008` avec Node 24, Git et tar. Le runner reconstruit le socle depuis Git et applique le patch dans un répertoire temporaire. [Résultats détaillés](evidence/EXP-008/results.md)
 
 ## Rejouer
 

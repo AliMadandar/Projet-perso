@@ -1,0 +1,85 @@
+{
+  "experiment": "EXP-008",
+  "source": "SYNTHETIC",
+  "node": "v24.22.3",
+  "os": "linux",
+  "sqlite": "3.54.1",
+  "commercialCommit": "890156e264a21f5fb2480cc4578f6efa0ac4a0b2",
+  "commercialTestsPassed": 47,
+  "fixtureHash": "11bc1796dbeb64b35e91e3873ed126f817fcae24e186b5768a770698019869f0",
+  "cases": [
+    {
+      "scenario": "independentDrafts",
+      "quantityA": 1100,
+      "quantityB": 990,
+      "totalA": 54450,
+      "totalB": 49005,
+      "price": 4500,
+      "staleValidationBlocked": true,
+      "legacySnapshotsIntact": true,
+      "privateMarkersInCommercialJson": 0,
+      "elapsedMs": 47.261169000000336
+    },
+    {
+      "scenario": "identicalLines",
+      "stableReorderedKeys": 2,
+      "copyLinks": 0,
+      "duplicatedLineHasNoLink": true,
+      "detachedQuantity": 990,
+      "detachedPrice": 4500,
+      "legacyWithoutMappingRejected": true,
+      "elapsedMs": 21.21168299999954
+    },
+    {
+      "scenario": "unlinkRoles",
+      "authorized": [
+        "Administrateur",
+        "Bureau",
+        "Terrain"
+      ],
+      "denied": [
+        "Lecture"
+      ],
+      "commercialLinesUnchanged": true,
+      "elapsedMs": 36.24172699999963
+    },
+    {
+      "scenario": "sourceAndTerms",
+      "archivedSourceBlocked": true,
+      "restoredSourceCompared": true,
+      "concurrentWrites": 1,
+      "competingWritesRejected": 1,
+      "elapsedMs": 28.57827399999951,
+      "estimationBlocked": true
+    },
+    {
+      "scenario": "atomicFailures",
+      "rollbacks": 4,
+      "correctRetry": true,
+      "foreignKeyViolations": 0,
+      "triggered": [
+        {
+          "stage": "after document",
+          "before": "4eee7464f94b2e5a47618a6de4292699d17534362de840b0aa81137f59a39984",
+          "after": "4eee7464f94b2e5a47618a6de4292699d17534362de840b0aa81137f59a39984"
+        },
+        {
+          "stage": "after revision trigger",
+          "before": "4eee7464f94b2e5a47618a6de4292699d17534362de840b0aa81137f59a39984",
+          "after": "4eee7464f94b2e5a47618a6de4292699d17534362de840b0aa81137f59a39984"
+        },
+        {
+          "stage": "after link",
+          "before": "4eee7464f94b2e5a47618a6de4292699d17534362de840b0aa81137f59a39984",
+          "after": "4eee7464f94b2e5a47618a6de4292699d17534362de840b0aa81137f59a39984"
+        },
+        {
+          "stage": "after receipt",
+          "before": "4eee7464f94b2e5a47618a6de4292699d17534362de840b0aa81137f59a39984",
+          "after": "4eee7464f94b2e5a47618a6de4292699d17534362de840b0aa81137f59a39984"
+        }
+      ],
+      "elapsedMs": 34.322008000000096
+    }
+  ]
+}

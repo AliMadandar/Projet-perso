@@ -1,0 +1,7 @@
+# EXP-008 · Provenance privée et report atomique
+
+Rejouer les cas de DS-08 avec Node 24, une archive Git du socle commercial `890156e` et une base SQLite fictive. Appliquer le patch expérimental et le SQL 009 uniquement sur la copie. Le patch permet au véritable workspace de participer à la transaction de report. Son calcul des totaux et ses déclencheurs de révision conservent leur chemin habituel. Remplacer la société de référence par des coordonnées fictives avant le premier devis d’essai.
+
+Préparer une visite et deux devis indépendants par l’API du prototype. Utiliser le calcul exact d’EXP-005 et confirmer chaque report par identifiant de calcul, version de pièce et empreinte. Préparer l’évaluation hors transaction, puis vérifier les références et l’instantané sous verrou avant d’écrire. Utiliser une transaction pour le devis, sa révision, le lien et le reçu. Les rôles proviennent de la base fictive. La répétition du même identifiant rend son reçu et un autre corps est refusé.
+
+Rejouer le rattachement, les changements de version, la permutation de lignes identiques, la copie sans provenance, la suppression, le détachement et la rupture de rattachement confirmée. Injecter une faute après l’écriture du document, à la révision, après le lien et après le reçu. Comparer les tables avant/après et mesurer le temps de report. Garder les références et cotations hors du JSON commercial. Le scénario d’estimation reste bloqué par le résultat EXP-003. Les sorties commerciales et le cycle complet relèvent d’EXP-009.

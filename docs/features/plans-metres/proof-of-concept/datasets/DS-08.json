@@ -1,0 +1,70 @@
+{
+  "dataset_id": "DS-08",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Rattachement et provenance privée",
+  "origin": "SRS FR-020/021, TDD et amendement Q08/Q16",
+  "format": "données fictives, identités stables et événements",
+  "cases": [
+    {
+      "id": "L-AB",
+      "visit": "V1",
+      "drafts": [
+        "A",
+        "B"
+      ],
+      "old_quantity_cent": 990,
+      "new_quantity_cent": 1100,
+      "price_cent": 4500,
+      "tax_bp": 1000,
+      "expected_old_total_cent": 49005,
+      "expected_updated_A_total_cent": 54450,
+      "expected": "A change après confirmation, B reste 990 et alerte; validation B refusée tant que source attachée obsolète"
+    },
+    {
+      "id": "L-lines",
+      "lines": [
+        {
+          "line_key": "k1",
+          "quantity": 990,
+          "service": "s9"
+        },
+        {
+          "line_key": "k2",
+          "quantity": 990,
+          "service": "s9"
+        }
+      ],
+      "actions": [
+        "swap",
+        "remove",
+        "duplicate",
+        "keep",
+        "apply",
+        "detach",
+        "legacy omit map"
+      ],
+      "expected": "identités non confondues; copie sans lien; omission 409, pas de perte"
+    },
+    {
+      "id": "L-fault",
+      "fault_points": [
+        "after document",
+        "after revision trigger",
+        "after link",
+        "after receipt"
+      ],
+      "expected": "rollback complet documents/links/revisions/events/receipts"
+    },
+    {
+      "id": "L-unlink",
+      "actor_roles": [
+        "Administrateur",
+        "Bureau",
+        "Terrain",
+        "Lecture"
+      ],
+      "expected": "trois éditeurs avec confirmation; Lecture refusée; quantités/prix inchangés et anciennes révisions conservées"
+    }
+  ]
+}

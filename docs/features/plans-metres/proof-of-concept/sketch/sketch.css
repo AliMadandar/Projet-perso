@@ -160,3 +160,14 @@ dialog .fields { margin-block-start: .75rem }
 #measured-overview { font-size: .94rem; font-weight: 650 }
 .wall.measured { stroke-width: 4 }
 .wall.measured.selected { stroke-width: 6 }
+.example-distance { margin-block-start: .45rem }
+#closure-details {
+  margin: -.25rem 0 .75rem;
+  padding: .6rem .7rem .6rem 1.8rem;
+  background: var(--surface);
+  color: var(--ink);
+  border-inline-start: 3px solid var(--selected);
+  border-radius: .35rem;
+  font-size: .92rem;
+}
+#closure-details li + li { margin-block-start: .35rem }

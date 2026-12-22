@@ -6,6 +6,11 @@
   "manualReplacementConfirmed": true,
   "inconsistentLengthsFlagged": true,
   "undoRestoresArea": true,
+  "reportedClosureGapsMm": [
+    300,
+    500
+  ],
+  "exampleRestoredWithConfirmation": true,
   "areaM2": 11,
   "perimeterM": 14
 }

@@ -22,6 +22,7 @@ export function setupCapture(onCommit) {
     $('manual-capture').disabled = Boolean(armed || replacement);
     input.disabled = shotTimer !== null || Boolean(replacement);
     unit.disabled = input.disabled;
+    $('example-distance').disabled = input.disabled;
   }
 
   function cancel(text = '') {
@@ -42,6 +43,9 @@ export function setupCapture(onCommit) {
       unit.value = next?.measure?.unit ?? 'mm';
     }
     context = next;
+    const preset = $('example-distance');
+    preset.hidden = next?.preset == null;
+    if (!preset.hidden) preset.textContent = 'Charger la cote d’exemple · ' + displayLength(next.preset);
     if (!next) return;
     $('capture-title').textContent = 'Mesurer le mur ' + next.index;
     $('capture-current').textContent = next.measure ? displayLength(next.measure.mm) +
@@ -85,6 +89,14 @@ export function setupCapture(onCommit) {
     if (!context || armed || replacement) return;
     const value = candidate();
     if (value) apply(context.id, { ...value, source: 'manual' });
+  };
+
+  $('example-distance').onclick = () => {
+    if (context?.preset == null || input.disabled) return;
+    input.value = String(context.preset);
+    unit.value = 'mm';
+    status(armed ? 'Cote d’exemple chargée. Lancez le tir simulé.' :
+      'Cote d’exemple chargée. Enregistrez-la à la main ou lancez un tir simulé.');
   };
 
   $('arm-capture').onclick = () => {

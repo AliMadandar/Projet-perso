@@ -35,8 +35,34 @@ const capture = setupCapture((target, measure) => {
   return true;
 });
 
+function showClosureDetails(walls, residuals) {
+  const axes = [
+    { label: 'Axe du mur 1', directions: ['E', 'W'] },
+    { label: 'Axe perpendiculaire', directions: ['S', 'N'] }
+  ];
+  const entries = axes.flatMap(({ label, directions }, axis) => {
+    const gap = Math.abs(residuals[axis]);
+    if (gap === 0) return [];
+    const sides = directions.map(direction => {
+      const group = walls.map((wall, index) => ({ ...wall, number: index + 1 })).filter(wall => wall.dir === direction);
+      const total = group.reduce((sum, wall) => sum + wall.mm, 0);
+      const numbers = group.map(wall => wall.number).join(', ');
+      return group.length ? (group.length > 1 ? 'murs ' : 'mur ') + numbers + ' à ' + displayLength(total) :
+        'aucun mur dans ce sens';
+    });
+    const displayGap = gap < 1000 ? gap + ' mm' : displayLength(gap);
+    const item = document.createElement('li');
+    item.textContent = label + ' · écart de ' + displayGap + ' (' + sides.join(' contre ') + ').';
+    return [item];
+  });
+  const details = $('closure-details');
+  details.replaceChildren(...entries);
+  details.hidden = !entries.length;
+}
+
 function measureOverview() {
   const overview = $('measured-overview');
+  $('closure-details').hidden = true;
   overview.hidden = Boolean(draft) || !plan.vertices.length || mode !== 'inspect';
   if (overview.hidden) return;
   const list = plan.vertices.map(vertex => plan.measurements[vertex.id]?.mm ?? null);
@@ -51,12 +77,14 @@ function measureOverview() {
     return Math.atan2(ny - y, nx - x);
   });
   const compass = ['E', 'S', 'W', 'N'];
-  const model = solve(angles.map((angle, i) => ({
+  const walls = angles.map((angle, i) => ({
     id: plan.vertices[i].id, mm: list[i], dir: compass[(Math.round((angle - angles[0]) / (Math.PI / 2)) + 4) % 4]
-  })));
+  }));
+  const model = solve(walls);
   if (model.status !== 'exact-hypothesis') {
     overview.textContent = prefix + (model.reason === 'closure'
       ? ' · Le contour ne ferme pas avec ces cotes.' : ' · Le contour est incohérent avec ces cotes.');
+    if (model.reason === 'closure') showClosureDetails(walls, model.residualMm);
     return;
   }
   const simulated = Object.values(plan.measurements).some(measure => measure.source === 'simulated');

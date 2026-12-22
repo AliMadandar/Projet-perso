@@ -56,6 +56,7 @@
                 <select id="capture-unit" name="unit"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option></select>
               </div>
             </div>
+            <button type="button" class="example-distance" id="example-distance" hidden>Charger la cote d’exemple</button>
             <div class="tools">
               <button type="submit" id="manual-capture">Enregistrer à la main</button>
               <button type="button" class="primary" id="arm-capture">Armer le tir simulé</button>
@@ -67,6 +68,7 @@
           <p id="capture-feedback" role="status" aria-live="polite"></p>
         </section>
         <p id="measured-overview" role="status" hidden></p>
+        <ul id="closure-details" aria-label="Détail des écarts de fermeture" hidden></ul>
         <div class="tools view-tools" aria-label="Vue du plan">
           <button type="button" id="pan" aria-pressed="false">Déplacer</button>
           <button type="button" id="zoom-in" aria-label="Agrandir le plan">+</button>

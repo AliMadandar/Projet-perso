@@ -1,18 +1,23 @@
 // IndexedDB expérimental. Les identités proviennent de la session en mémoire.
 export const localDatabase = 'rivqo-poc-offline-v1';
 const publicRoom = ({ id, version, mm, calculation }) => ({ id, version, mm, calculation });
+const leaseMs = 15000;
+export const retryDelaysMs = Object.freeze([2000, 5000, 15000, 30000, 60000]);
 const validValue = value => Number.isInteger(value) && value >= 1 && value <= 200000;
 export const localError = code => Object.assign(new Error(code), { code });
 
 function openDatabase() {
-  const request = indexedDB.open(localDatabase, 1);
+  const request = indexedDB.open(localDatabase, 2);
   return new Promise((resolve, reject) => {
-    request.onupgradeneeded = () => {
+    request.onupgradeneeded = event => {
       const db = request.result;
-      db.createObjectStore('rooms', { keyPath: ['owner', 'installation', 'visitId', 'id'] })
-        .createIndex('byVisit', ['owner', 'installation', 'visitId']);
-      db.createObjectStore('journal', { keyPath: ['owner', 'installation', 'visitId', 'requestId'] })
-        .createIndex('byVisit', ['owner', 'installation', 'visitId']);
+      if (event.oldVersion === 0) {
+        db.createObjectStore('rooms', { keyPath: ['owner', 'installation', 'visitId', 'id'] })
+          .createIndex('byVisit', ['owner', 'installation', 'visitId']);
+        db.createObjectStore('journal', { keyPath: ['owner', 'installation', 'visitId', 'requestId'] })
+          .createIndex('byVisit', ['owner', 'installation', 'visitId']);
+      }
+      db.createObjectStore('leases', { keyPath: ['owner', 'installation', 'visitId'] });
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
@@ -106,7 +111,8 @@ export async function openLocalVisit({ owner, installation, visitId }) {
       read(tx.objectStore('journal').index('byVisit').count(key))
     ]);
     assertActive();
-    return { rooms: rooms.map(publicRoom), journalCount };
+    return { rooms: rooms.map(publicRoom), journalCount,
+      blocked: rooms.filter(room => room.blocked).map(room => ({ roomId: room.id, ...room.blocked })) };
   }
 
   function prepare(rooms) {
@@ -154,5 +160,174 @@ export async function openLocalVisit({ owner, installation, visitId }) {
     });
   }
 
-  return { prepare, snapshot, save, close };
+  function watch(request, fail, action) {
+    request.onsuccess = () => {
+      try { action(request.result); } catch (error) { fail(error); }
+    };
+  }
+
+  function scopedItems(tx, name) {
+    return tx.objectStore(name).index('byVisit').getAll(IDBKeyRange.only(scope));
+  }
+
+  function acquireLease() {
+    return write(['leases'], (tx, done, fail) => {
+      const leases = tx.objectStore('leases');
+      watch(leases.get(scope), fail, occupied => {
+        if (occupied?.expiresAt > Date.now()) {
+          done({ retryAt: occupied.expiresAt });
+          return;
+        }
+        const token = crypto.randomUUID();
+        leases.put({ ...scoped, token, expiresAt: Date.now() + leaseMs });
+        done({ token });
+      });
+    });
+  }
+
+  function releaseLease(token) {
+    return write(['leases'], (tx, _, fail) => {
+      const leases = tx.objectStore('leases');
+      watch(leases.get(scope), fail, lease => {
+        if (lease?.token === token) leases.delete(scope);
+      });
+    });
+  }
+
+  function queueWrite(token, operation) {
+    return write(['leases', 'rooms', 'journal'], (tx, done, fail) => {
+      const leases = tx.objectStore('leases');
+      watch(leases.get(scope), fail, lease => {
+        if (!lease || lease.token !== token || lease.expiresAt <= Date.now()) throw localError('lease-lost');
+        leases.put({ ...lease, expiresAt: Date.now() + leaseMs });
+        operation(tx, done, fail);
+      });
+    });
+  }
+
+  function nextCommand(token) {
+    return queueWrite(token, (tx, done, fail) => {
+      watch(scopedItems(tx, 'rooms'), fail, rooms => {
+        watch(scopedItems(tx, 'journal'), fail, rows => {
+          let retryAt;
+          for (const room of rooms) {
+            if (room.blocked) continue;
+            if (room.dispatch) {
+              if (room.dispatch.retryAt <= Date.now()) {
+                done({ command: room.dispatch.command });
+                return;
+              }
+              retryAt = Math.min(retryAt ?? Infinity, room.dispatch.retryAt);
+              continue;
+            }
+            const edits = rows.filter(row => row.roomId === room.id).sort((a, b) => a.localRevision - b.localRevision);
+            if (!edits.length) continue;
+            const changes = Object.fromEntries(edits.map(row => [row.field, row.value]));
+            const command = {
+              requestId: crypto.randomUUID(), installation, visitId, roomId: room.id,
+              baseVersion: room.version, changes
+            };
+            const dispatch = { command, through: edits.at(-1).localRevision, attempts: 0, retryAt: 0 };
+            // La commande est persistée avant le premier envoi. Un rejeu reprend les mêmes octets.
+            tx.objectStore('rooms').put({ ...room, dispatch });
+            done({ command });
+            return;
+          }
+          done({ retryAt });
+        });
+      });
+    });
+  }
+
+  function settle(token, command, action) {
+    return queueWrite(token, (tx, done, fail) => {
+      const store = tx.objectStore('rooms');
+      watch(store.get([...scope, command.roomId]), fail, room => {
+        if (room?.dispatch?.command.requestId !== command.requestId) throw localError('dispatch-changed');
+        action(tx, store, room, done, fail);
+      });
+    });
+  }
+
+  function acknowledge(token, command, receipt) {
+    if (receipt?.requestId !== command.requestId || receipt.roomId !== command.roomId ||
+        receipt.version !== command.baseVersion + 1 || !/^[a-f0-9]{64}$/.test(receipt.hash))
+      throw localError('receipt');
+    return settle(token, command, (tx, store, room, done, fail) => {
+      watch(scopedItems(tx, 'journal'), fail, rows => {
+        const journal = tx.objectStore('journal');
+        for (const row of rows) {
+          if (row.roomId === room.id && row.localRevision <= room.dispatch.through) {
+            journal.delete([...scope, row.requestId]);
+          }
+        }
+        // Un accusé ancien met à jour la version distante, jamais la saisie plus récente.
+        const { dispatch, blocked, ...state } = room;
+        store.put({ ...state, version: receipt.version });
+        done(receipt.version);
+      });
+    });
+  }
+
+  function suspend(token, command, issue) {
+    return settle(token, command, (_tx, store, room) => store.put({ ...room, blocked: issue }));
+  }
+
+  function defer(token, command) {
+    return settle(token, command, (_tx, store, room, done) => {
+      const attempts = room.dispatch.attempts + 1;
+      const delay = retryDelaysMs[attempts - 1];
+      if (delay === undefined) {
+        store.put({ ...room, blocked: { code: 'RETRY_LIMIT' } });
+        return;
+      }
+      const retryAt = Date.now() + delay;
+      store.put({ ...room, dispatch: { ...room.dispatch, attempts, retryAt } });
+      done(retryAt);
+    });
+  }
+
+  function restartRetries() {
+    return write(['rooms'], (tx, _, fail) => {
+      watch(scopedItems(tx, 'rooms'), fail, rooms => {
+        for (const room of rooms) {
+          if (room.blocked?.code !== 'RETRY_LIMIT') continue;
+          const { blocked, ...state } = room;
+          tx.objectStore('rooms').put({ ...state, dispatch: { ...state.dispatch, attempts: 0, retryAt: 0 } });
+        }
+      });
+    });
+  }
+
+  function rebase(remote) {
+    return write(['rooms', 'journal'], (tx, _, fail) => {
+      const store = tx.objectStore('rooms');
+      watch(store.get([...scope, remote.id]), fail, room => {
+        if (room?.blocked?.code !== 'ROOM_VERSION' || !Number.isSafeInteger(remote.version) ||
+            remote.version < room.blocked.currentVersion) throw localError('conflict');
+        watch(scopedItems(tx, 'journal'), fail, rows => {
+          const pendingFields = new Set(rows.filter(row => row.roomId === room.id).map(row => row.field));
+          const { blocked, dispatch, ...state } = room;
+          store.put({ ...state, version: remote.version,
+            mm: pendingFields.has('mm') ? state.mm : remote.mm,
+            calculation: pendingFields.has('calculation') ? state.calculation : remote.calculation });
+        });
+      });
+    });
+  }
+
+  function repair(roomId) {
+    return write(['rooms'], (tx, _, fail) => {
+      const store = tx.objectStore('rooms');
+      watch(store.get([...scope, roomId]), fail, room => {
+        if (room?.blocked?.code !== 'INVALID_COMMAND' || room.localRevision <= room.dispatch.through)
+          throw localError('correction');
+        const { blocked, dispatch, ...state } = room;
+        store.put(state);
+      });
+    });
+  }
+
+  return { prepare, snapshot, save, close, acquireLease, releaseLease, nextCommand,
+    acknowledge, suspend, defer, restartRetries, rebase, repair };
 }

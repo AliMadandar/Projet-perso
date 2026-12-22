@@ -10,3 +10,8 @@
 #network { margin: 0 }
 #storage, #local-state { margin: .55rem 0 }
 #local-state { font-weight: 650 }
+#sync-panel { padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface) }
+#sync-state { margin: .55rem 0 0 }
+#sync-state:empty, #sync-issues:empty { display: none }
+#sync-issues { display: grid; gap: .45rem; list-style: none; padding: 0; margin: .65rem 0 0 }
+#sync-issues li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; justify-content: space-between }

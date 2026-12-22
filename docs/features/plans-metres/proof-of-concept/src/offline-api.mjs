@@ -1,8 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { syncInstallation as installation, syncVisit as visitId } from './sync-store.mjs';
 
 // Installation fictive distincte de l'atelier. A possède la visite, B n'y a pas accès.
-const installation = 'rivqo-poc-fiction';
-const visitId = 'visite-essai';
 const ttlMs = 30 * 60 * 1000;
 const cookieName = 'rivqo_poc_offline';
 const rooms = [
@@ -36,8 +35,9 @@ function replyCookie(value, maxAge) {
   return cookieName + '=' + value + '; Path=/offline/; HttpOnly; SameSite=Strict; Max-Age=' + maxAge;
 }
 
-export function offlineApi() {
+export function offlineApi({ store, shareFixture = false, fault } = {}) {
   const sessions = new Map();
+  const canVisit = owner => owner === 'A' || (shareFixture && owner === 'B');
 
   return async (req, res, path) => {
     if (!path.startsWith('/offline/api/')) return false;
@@ -59,7 +59,7 @@ export function offlineApi() {
       sessions.delete(cookie(req));
       const key = randomUUID(), proof = randomUUID(), expiresAt = now + ttlMs;
       sessions.set(key, { owner, proof, expiresAt });
-      json(res, 200, { owner, proof, expiresAt, installation, ...(owner === 'A' && { visitId }) },
+      json(res, 200, { owner, proof, expiresAt, installation, ...(canVisit(owner) && { visitId, syncEnabled: Boolean(store) }) },
         { 'Set-Cookie': replyCookie(key, ttlMs / 1000) });
       return true;
     }
@@ -78,12 +78,29 @@ export function offlineApi() {
       json(res, 200, { owner: session.owner, expiresAt: session.expiresAt });
       return true;
     }
-    if (session.owner !== 'A') {
+    if (!canVisit(session.owner)) {
       json(res, 403, { code: 'visit' });
       return true;
     }
-    if (route === 'prepared' && req.method === 'GET') {
-      json(res, 200, { visitId, rooms: rooms.slice(0, 2), unprepared: ['P3'] });
+    if (store && route === 'rooms' && req.method === 'POST') {
+      let command;
+      try { command = await body(req); } catch { json(res, 422, { code: 'INVALID_COMMAND' }); return true; }
+      // La session peut avoir changé pendant la lecture du corps.
+      if (sessions.get(key) !== session || session.expiresAt <= Date.now()) {
+        json(res, 401, { code: 'session' });
+        return true;
+      }
+      if (fault?.('before', command?.requestId) === 'unavailable') {
+        json(res, 503, { code: 'INJECTED_UNAVAILABLE' });
+        return true;
+      }
+      const result = store.save(session.owner, command);
+      if (result.committed && fault?.('after', command?.requestId) === 'drop') res.destroy();
+      else json(res, result.status, result.body);
+    } else if (store && /^rooms\/P[12]$/.test(route) && req.method === 'GET') {
+      json(res, 200, { room: store.getRoom(route.split('/')[1]) });
+    } else if (route === 'prepared' && req.method === 'GET') {
+      json(res, 200, { visitId, rooms: store ? store.listPrepared() : rooms.slice(0, 2), unprepared: ['P3'] });
     } else if (route === 'p3' && req.method === 'GET') {
       json(res, 200, { room: rooms[2] });
     } else {

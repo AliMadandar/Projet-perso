@@ -35,6 +35,11 @@
       <div class="panel-head"><h2 id="visit-title">Visite d’essai</h2><span id="pending" class="counter"></span></div>
       <div class="tools"><button class="primary" id="prepare" type="button">Préparer P1 et P2</button>
         <button id="verify" type="button">Vérifier la session</button></div>
+      <section id="sync-panel" aria-label="Synchronisation" hidden>
+        <button id="synchronize" type="button">Synchroniser</button>
+        <p id="sync-state" role="status"></p>
+        <ul id="sync-issues"></ul>
+      </section>
       <p id="storage"></p>
       <p id="local-state" role="status"></p>
       <div class="offline-rooms">
@@ -59,6 +64,18 @@
       <p id="p3-state">P3 n’est pas préparée. La création de pièce est indisponible dans cet essai.</p>
     </section>
   </main>
+  <dialog id="conflict-dialog" aria-labelledby="conflict-title">
+    <form method="dialog">
+      <h2 id="conflict-title">Comparer les versions</h2>
+      <p id="conflict-local"></p>
+      <p id="conflict-remote"></p>
+      <div class="tools">
+        <button value="close" autofocus>Fermer</button>
+        <button type="button" id="download-local">Exporter le brouillon local</button>
+        <button value="rebase" class="primary">Appliquer mes saisies sur la version serveur</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="logout-dialog" aria-labelledby="logout-title">
     <form method="dialog">
       <h2 id="logout-title">Modifications à synchroniser</h2>

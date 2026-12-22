@@ -1,6 +1,6 @@
 # Plans et métrés · PoC de géométrie
 
-Cette branche exécute les expériences EXP-001 à EXP-006 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-06 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
+Cette branche exécute les expériences EXP-001 à EXP-007 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-07 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
 
 | Expérience | Résultat observé | Portée |
 | --- | --- | --- |
@@ -41,7 +41,13 @@ Depuis ce dossier, lancer `node --test tests/exp-005.test.mjs`, puis `node scrip
 
 Démarrer le serveur du PoC sur le port 3401 comme pour le croquis, puis ouvrir [la visite fictive](http://127.0.0.1:3401/offline/). Se connecter avec le compte **A** et le code **test-A**, préparer P1 et P2, puis passer le navigateur hors connexion en gardant la visite ouverte. Les cotes et le calcul fictif sont stockés sur l’appareil avec un journal local. P3 reste en lecture en ligne et P4 est indisponible.
 
-Pour reprendre après une fermeture, se reconnecter sous A quand le réseau revient. Le compte **B** et le code **test-B** reproduisent le cas sans accès. EXP-006 conserve le journal. EXP-007 couvrira son envoi et les accusés serveur. Pour rejouer les contrôles, exécuter `node --test tests/exp-006.test.mjs` puis `python3 scripts/check-offline-browser.py ./rejeu-exp-006` depuis ce dossier. Le second script requiert Playwright Python et Chromium. [Protocole](evidence/EXP-006/protocol.md) · [Résultats](evidence/EXP-006/results.md)
+Pour reprendre après une fermeture, se reconnecter sous A quand le réseau revient. Le compte **B** et le code **test-B** reproduisent le cas sans accès. EXP-006 conserve le journal. Le mode normal du prototype inclut désormais le rejeu d’EXP-007. Le serveur lancé avec `--local-only` reproduit le test de stockage isolé. Pour rejouer les contrôles, exécuter `node --test tests/exp-006.test.mjs` puis `python3 scripts/check-offline-browser.py ./rejeu-exp-006` depuis ce dossier. Le second script requiert Playwright Python et Chromium. [Protocole](evidence/EXP-006/protocol.md) · [Résultats](evidence/EXP-006/results.md)
+
+## EXP-007 · Synchronisation de la visite
+
+Lancer le serveur habituel, ouvrir [la visite fictive](http://127.0.0.1:3401/offline/) et préparer les deux pièces sous A. Enregistrer une cote pendant la coupure puis rétablir le réseau. L’envoi reprend automatiquement après contrôle de la session. Le bouton **Synchroniser** permet une relance manuelle. Le compteur baisse à réception d’un accusé. En cas de conflit, **Comparer** affiche la cote locale et celle du serveur avant export ou réapplication explicite.
+
+Depuis ce dossier, `node --test tests/exp-007.test.mjs` exécute les contrôles Node et SQLite. `node scripts/run-exp.mjs EXP-007 ./rejeu-exp-007` archive les métriques serveur. `python3 scripts/check-replay-browser.py ./rejeu-chromium-exp-007` rejoue les parcours Chromium avec Playwright Python. [Résultats détaillés](evidence/EXP-007/results.md)
 
 ## Rejouer
 

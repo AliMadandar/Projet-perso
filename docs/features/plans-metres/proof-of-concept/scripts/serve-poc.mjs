@@ -1,7 +1,9 @@
 // Serveur local du PoC. Les fichiers de l’application et ses données sont hors périmètre.
 import http from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { offlineApi } from '../src/offline-api.mjs';
+import { openSyncStore } from '../src/sync-store.mjs';
+import { fileURLToPath } from 'node:url';
 
 const port = process.argv[2] === '--port' ? Number(process.argv[3]) : 3401;
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new RangeError('Port invalide');
@@ -15,12 +17,25 @@ const files = new Map([
   ['/offline/offline.mjs', ['offline/offline.mjs', 'text/javascript']],
   ['/offline/offline.css', ['offline/offline.css', 'text/css']],
   ['/offline/sw.js', ['src/poc-sw.js', 'text/javascript']],
-  ['/src/local-session.mjs', ['src/local-session.mjs', 'text/javascript']]
+  ['/src/local-session.mjs', ['src/local-session.mjs', 'text/javascript']],
+  ['/src/replay.mjs', ['src/replay.mjs', 'text/javascript']],
+  ['/src/sync-contract.mjs', ['src/sync-contract.mjs', 'text/javascript']]
 ]);
-const handleOfflineApi = offlineApi();
+let store;
+if (!process.argv.includes('--local-only')) {
+  const stateDir = new URL('../.poc-data/', import.meta.url);
+  await mkdir(stateDir, { recursive: true });
+  store = openSyncStore(fileURLToPath(new URL('sync.sqlite', stateDir)));
+}
+const handleOfflineApi = offlineApi({ store });
 http.createServer(async (req, res) => {
   const path = req.url.split('?')[0];
-  if (await handleOfflineApi(req, res, path)) return;
+  try {
+    if (await handleOfflineApi(req, res, path)) return;
+  } catch {
+    if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify({ code: 'fixture-error' }));
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.writeHead(405, { Allow: 'GET, HEAD' }).end();
   if (path === '/offline') return res.writeHead(302, { Location: '/offline/' }).end();
   if (path === '/' || path === '/sketch') return res.writeHead(302, { Location: '/sketch/' }).end();

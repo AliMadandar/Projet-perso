@@ -126,15 +126,15 @@ def faults(page, actions):
 
 def worker_update(page, worker):
     source = worker.read_text(encoding="utf-8")
-    assert "shellPrefix + 'v1'" in source
-    worker.write_text(source.replace("shellPrefix + 'v1'", "shellPrefix + 'v2'"), encoding="utf-8")
+    assert "shellPrefix + 'v2'" in source
+    worker.write_text(source.replace("shellPrefix + 'v2'", "shellPrefix + 'v3'"), encoding="utf-8")
     page.evaluate("async () => { const reg = await navigator.serviceWorker.getRegistration(); await reg.update(); }")
     page.evaluate("""
       async () => {
         const deadline = performance.now() + 10000;
         while (performance.now() < deadline) {
           const keys = await caches.keys();
-          if (keys.some(name => name.endsWith('v2')) && !keys.some(name => name.endsWith('v1'))) return;
+          if (keys.some(name => name.endsWith('v3')) && !keys.some(name => name.endsWith('v2'))) return;
           await new Promise(resolve => setTimeout(resolve, 50));
         }
         throw Error('activation du worker non observée');
@@ -227,9 +227,10 @@ def run(browser, url, worker):
     inventory = cache_inventory(page)
     assert len(inventory) == 1, inventory
     assert {row["path"] for row in inventory[0]["entries"]} == {
-        "/offline/", "/offline/offline.mjs", "/offline/offline.css", "/sketch/sketch.css", "/src/local-session.mjs"
+        "/offline/", "/offline/offline.mjs", "/offline/offline.css", "/sketch/sketch.css", "/src/local-session.mjs",
+        "/src/replay.mjs", "/src/sync-contract.mjs"
     }
-    actions.append(("cache", "mise à jour v1 → v2", "coque statique seule, 3 intentions préservées"))
+    actions.append(("cache", "mise à jour v2 → v3", "coque statique seule, 3 intentions préservées"))
 
     # Nouvelle session B dans un deuxième onglet. Le premier se verrouille via BroadcastChannel.
     second = context.new_page()
@@ -305,7 +306,7 @@ if __name__ == "__main__":
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
-        with subprocess.Popen(["node", str(clone / "scripts/serve-poc.mjs"), "--port", str(port)],
+        with subprocess.Popen(["node", str(clone / "scripts/serve-poc.mjs"), "--port", str(port), "--local-only"],
                               stdout=subprocess.PIPE, text=True, encoding="utf-8") as server:
             try:
                 assert server.stdout.readline().strip().endswith("/sketch/")

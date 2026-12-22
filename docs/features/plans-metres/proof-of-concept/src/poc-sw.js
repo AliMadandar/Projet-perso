@@ -1,8 +1,8 @@
 const shellPrefix = 'rivqo-poc-offline-shell-';
-const cacheName = shellPrefix + 'v1';
+const cacheName = shellPrefix + 'v2';
 const shell = new Set([
   '/offline/', '/offline/offline.mjs', '/offline/offline.css',
-  '/sketch/sketch.css', '/src/local-session.mjs'
+  '/sketch/sketch.css', '/src/local-session.mjs', '/src/replay.mjs', '/src/sync-contract.mjs'
 ]);
 
 self.addEventListener('install', event => {

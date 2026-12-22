@@ -1,0 +1,28 @@
+{
+  "experiment": "EXP-007",
+  "node": "v24.22.3",
+  "os": "linux",
+  "sqlite": "3.54.1",
+  "sameCommandRetries": 100,
+  "distinctCommands": 100,
+  "responsesLostAfterCommit": 51,
+  "unavailableBeforeCommit": 50,
+  "repeatedVersion": {
+    "history": 1,
+    "events": 1,
+    "receipts": 1,
+    "version": 4
+  },
+  "distinctVersions": {
+    "history": 100,
+    "events": 100,
+    "receipts": 100,
+    "version": 103
+  },
+  "duplicateWrites": 0,
+  "acknowledgedWritesLost": 0,
+  "restartReceiptIdentical": true,
+  "conflictAtVersion": 4,
+  "integrity": "ok",
+  "records": 308
+}

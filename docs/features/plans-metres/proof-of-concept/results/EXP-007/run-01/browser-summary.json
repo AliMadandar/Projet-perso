@@ -1,0 +1,28 @@
+{
+  "browser": "Chromium 156.0.8078.79",
+  "mode": "headless Linux, fautes inject\u00e9es",
+  "lateAckPreservedRecentEdit": true,
+  "conflictKeptDraft": true,
+  "downloadedDraft": true,
+  "retryRequestIdentical": true,
+  "retryMeasuredSeconds": [
+    2.091,
+    5.074
+  ],
+  "401BlockedTransmission": true,
+  "403Locked": true,
+  "422RequiresCorrection": true,
+  "otherAccountDidNotSend": true,
+  "exp006JournalMigrated": true,
+  "skippedBySecondTab": true,
+  "expiredLeaseRecovered": true,
+  "oldAckRejected": true,
+  "backoffMs": [
+    2000,
+    5000,
+    15000,
+    30000,
+    60000
+  ],
+  "manualRetrySameCommand": true
+}

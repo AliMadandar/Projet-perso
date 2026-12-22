@@ -25,25 +25,33 @@
             <button type="button" id="redo">Rétablir</button>
           </div>
         </div>
-        <p id="instructions">Tracez le contour en un geste, puis vérifiez les angles et le décroché.</p>
-        <svg id="surface" role="img" aria-label="Plan de la pièce. Les mêmes actions sont disponibles dans la liste." data-no-page-swipe>
-          <g id="drawing"></g>
-        </svg>
-        <div class="tools" aria-label="Actions sur le plan">
-          <button type="button" id="draw" aria-pressed="true">Tracer</button>
+        <div class="tools plan-modes" aria-label="Mode de dessin">
+          <button type="button" id="draw" aria-pressed="true">À main levée</button>
+          <button type="button" id="corner-mode" aria-pressed="false">Coin par coin</button>
+        </div>
+        <p id="instructions">Tracez les murs en un geste. Revenez dans le cercle de départ et relâchez.</p>
+        <div id="canvas-wrap">
+          <svg id="surface" role="img" aria-label="Plan de la pièce. Les mêmes actions sont disponibles dans la liste." data-no-page-swipe>
+            <g id="drawing"></g>
+          </svg>
+          <span id="gesture-hint" hidden></span>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+        <label id="review-label" hidden><input type="checkbox" id="review"> J’ai vérifié le tracé et le décroché.</label>
+        <div class="tools">
+          <button type="button" class="primary" id="accept" hidden>Utiliser ce contour</button>
+          <button type="button" id="close-stroke" class="primary" hidden>Relier le dernier point au départ</button>
+          <button type="button" id="finish-corners" class="primary" hidden>Fermer le contour</button>
+          <button type="button" id="retry-stroke" hidden>Recommencer</button>
+          <button type="button" id="restore-detail" hidden>Reprendre les détails du trait</button>
+          <button type="button" id="cancel-draft" hidden>Abandonner la proposition</button>
+        </div>
+        <div class="tools view-tools" aria-label="Vue du plan">
           <button type="button" id="pan" aria-pressed="false">Déplacer</button>
           <button type="button" id="zoom-in" aria-label="Agrandir le plan">+</button>
           <button type="button" id="zoom-out" aria-label="Réduire le plan">−</button>
           <button type="button" id="fit">Recentrer</button>
         </div>
-        <p id="status" role="status" aria-live="polite"></p>
-        <div class="tools">
-          <button type="button" class="primary" id="accept">Utiliser ce contour</button>
-          <button type="button" id="close-stroke" hidden>Fermer le tracé</button>
-          <button type="button" id="restore-detail" hidden>Reprendre les détails du trait</button>
-          <button type="button" id="cancel-draft" hidden>Abandonner la proposition</button>
-        </div>
-        <label id="review-label" hidden><input type="checkbox" id="review"> J’ai vérifié le tracé et le décroché.</label>
       </section>
       <section class="panel inspector" aria-labelledby="list-title">
         <div class="panel-head"><h2 id="list-title">Murs et sommets</h2></div>

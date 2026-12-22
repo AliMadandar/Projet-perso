@@ -67,6 +67,79 @@ def sample_timing(page):
     return page.evaluate("window.durations.slice(10)")
 
 
+def check_draw_feedback(page, cdp, url):
+    page.goto(url)
+    surface = page.locator("#surface")
+    surface.scroll_into_view_if_needed()
+    box = surface.bounding_box()
+
+    def screen(x, y):
+        return box["x"] + x, box["y"] + y
+
+    # Revenir près du départ pendant un vrai geste Chromium.
+    path = [(62, 40), (250, 40), (250, 179), (21, 179), (21, 95), (62, 95), (67, 45)]
+    touch(cdp, "touchStart", [screen(*path[0])])
+    for point in path[1:]:
+        touch(cdp, "touchMove", [screen(*point)])
+    expect(page.locator("#gesture-hint")).to_have_text("Relâchez pour fermer")
+    expect(page.locator(".start-ring.ready")).to_have_count(1)
+    page.screenshot(path=str(OUT / "fermeture-pendant-geste.png"))
+    touch(cdp, "touchMove", [screen(68, 35)])
+    touch(cdp, "touchEnd")
+    expect(page.locator("#walls button")).to_have_count(6)
+    expect(page.locator("#status")).to_contain_text("extrémités ont été rapprochées")
+    expect(page.locator("#accept")).to_be_disabled()
+    page.locator("#review").check()
+    page.locator("#accept").click()
+
+    render_trace(page, cdp, [(62,36),(245,36),(245,170),(24,170),(24,92),(62,92),(63,60)])
+    expect(page.locator(".closure-link")).to_have_count(1)
+    expect(page.locator("#accept")).to_be_hidden()
+    expect(page.locator("#close-stroke")).to_be_visible()
+    page.locator("#status").scroll_into_view_if_needed()
+    page.screenshot(path=str(OUT / "raccord-propose.png"))
+    page.locator("#close-stroke").click()
+    expect(page.locator("#walls button")).to_have_count(6)
+    expect(page.locator("#accept")).to_be_disabled()
+
+    render_trace(page, cdp, [(54,45),(245,175),(44,175),(242,47),(54,45)])
+    expect(page.locator("#status")).to_contain_text("repère rouge")
+    expect(page.locator(".crossing-marker")).to_have_count(1)
+    expect(page.locator("#accept")).to_be_hidden()
+    page.locator("#status").scroll_into_view_if_needed()
+    page.screenshot(path=str(OUT / "croisement-localise.png"))
+
+    # Poser le contour par touches, rejeter une diagonale qui coupe la ligne
+    # déjà tracée, annuler un coin puis fermer avec le bouton sans viser le départ.
+    page.locator("#corner-mode").click()
+
+    def tap_coin(point):
+        surface.scroll_into_view_if_needed()
+        current = surface.bounding_box()
+        page.touchscreen.tap(current["x"] + point[0], current["y"] + point[1])
+
+    hint = page.locator("#gesture-hint")
+    for count, point in enumerate([(65, 40), (243, 40), (243, 173), (22, 173)], 1):
+        tap_coin(point)
+        expect(hint).to_contain_text(str(count) + " coin")
+    tap_coin((91, 23))
+    expect(page.locator("#status")).to_contain_text("croiserait")
+    expect(page.locator(".crossing-marker")).to_have_count(1)
+    expect(hint).to_have_text("4 coins posés")
+    for count, point in [(5, (22, 91)), (6, (60, 91))]:
+        tap_coin(point)
+        expect(hint).to_have_text(str(count) + " coins posés")
+    page.locator("#undo").click()
+    expect(hint).to_have_text("5 coins posés")
+    tap_coin((65, 91))
+    expect(hint).to_have_text("6 coins posés")
+    page.locator("#finish-corners").click()
+    expect(page.locator("#status")).to_contain_text("6 murs repérés")
+    page.locator("#accept").click()
+
+    return ["repère de départ", "léger dépassement", "raccord explicite", "croisement localisé", "tracé coin par coin"]
+
+
 def run(browser, url):
     context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
     page = context.new_page()
@@ -206,12 +279,13 @@ def run(browser, url):
     page.locator("#theme").select_option("light")
     page.screenshot(path=str(OUT / "sketch-mobile.png"), full_page=True)
     times = sample_timing(page)
+    feedback = check_draw_feedback(page, cdp, url)
     assert len(times) == 100
     assert not errors, errors
     p95 = sorted(times)[math.ceil(.95 * len(times)) - 1]
     result = {"browser": f"Chromium {browser.version}", "mode": "headless Linux, touch emulated",
               "gestures": len(gestures), "interruptions": cancellations, "surfaceTouchStartsSeenByParent": 0,
-              "pinchOutsideDraw": True, "nearClosureRequiresReview": True, "accessibility": variants,
+              "pinchOutsideDraw": True, "drawFeedback": feedback, "nearClosureRequiresReview": True, "accessibility": variants,
               "keyboard": "list, Escape and focus restoration", "opening": "dimensions on demand",
               "warmups": 10, "measurements": len(times), "load": {"walls": 30, "openings": 20, "calculations": 20},
               "metric": "click to double requestAnimationFrame", "p95Ms": p95,

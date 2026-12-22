@@ -1,11 +1,11 @@
-import { analyseStroke, maxSamples, projectCorners } from '../src/sketch.mjs';
+import { analyseStroke, distance, firstCrossing, maxSamples, projectCorners, strokeClosingRadius } from '../src/sketch.mjs';
 
 const $ = id => document.getElementById(id);
 const svg = $('surface'), drawing = $('drawing');
 const svgNs = 'http://www.w3.org/2000/svg';
 const messages = {
-  open: 'Le tracé reste ouvert. Fermez-le ou recommencez.',
-  crossing: 'Le tracé se croise. Corrigez les sommets ou tracez à nouveau.',
+  open: 'Le tracé reste ouvert. Vérifiez le raccord en pointillé avant de relier les deux points.',
+  crossing: 'Le trait se croise au repère rouge. Corrigez un sommet ou reprenez en mode Coin par coin.',
   ambiguous: 'Certains angles sont ambigus. Corrigez les sommets avant de continuer.',
   'few-corners': 'Tracez au moins quatre coins.',
   'too-many-corners': 'Le tracé comporte plus de 100 sommets. Simplifiez-le.',
@@ -18,6 +18,7 @@ const camera = { scale: 1, x: 0, y: 0 };
 const touchPoints = new Map();
 const history = [], redo = [];
 let plan = emptyPlan(), draft = null, selected = null, mode = 'draw';
+let cornerPath = [], cornerIssue = null, cornerPointer = null;
 let stroke = null, gesture = null, frame = 0, serial = 0, openingId = null, pendingPlan = null;
 const uid = () => String(++serial);
 const vertex = point => ({ id: uid(), point });
@@ -43,15 +44,18 @@ function paint() {
   const proposal = draft?.result;
   const preview = proposal?.status === 'proposal' ? proposal.points : pointsOf(vertices);
   const ids = proposal?.status === 'proposal' ? proposal.order.map(i => vertices[i].id) : vertices.map(v => v.id);
-  const trace = stroke?.points ?? draft?.raw;
-  const showOriginal = trace?.length && (stroke || draft);
-  for (const [i, point] of preview.entries()) {
+  const placing = mode === 'corners';
+  const trace = stroke?.points ?? (placing ? cornerPath : draft?.raw);
+  const drawRawOnly = ['open', 'crossing'].includes(proposal?.reason) && draft?.raw?.length;
+  for (const [i, point] of (placing || stroke ? [] : preview).entries()) {
     const [x1, y1] = screen(point);
     const [x2, y2] = screen(preview[(i + 1) % preview.length]);
     const id = ids[i];
     const attributes = { x1, y1, x2, y2, 'data-wall': id };
-    nodes.push(svgNode('line', { ...attributes, class: id === selected ? 'wall selected' : 'wall' }));
-    nodes.push(svgNode('line', { ...attributes, class: 'hit' }));
+    if (!drawRawOnly) {
+      nodes.push(svgNode('line', { ...attributes, class: id === selected ? 'wall selected' : 'wall' }));
+      nodes.push(svgNode('line', { ...attributes, class: 'hit' }));
+    }
     if (draft && !stroke) nodes.push(svgNode('circle', { cx: x1, cy: y1, r: 5, class: 'corner', 'data-corner': id }));
     if (!draft && !stroke) {
       for (const item of plan.openings.filter(o => o.wall === id)) {
@@ -61,8 +65,42 @@ function paint() {
       }
     }
   }
-  if (showOriginal) {
-    nodes.push(svgNode('polyline', { points: trace.map(point => screen(point).join(',')).join(' '), class: 'trace' }));
+  const hint = $('gesture-hint');
+  hint.hidden = true;
+  if (trace?.length) {
+    const visible = trace.map(screen);
+    nodes.push(svgNode('polyline', { points: visible.map(point => point.join(',')).join(' '),
+      class: 'trace' + (stroke || placing ? ' live' : '') }));
+    const first = visible[0], last = visible.at(-1);
+    const radius = placing ? 22 : strokeClosingRadius(visible);
+    const ready = trace.length >= 4 && distance(first, last) <= radius;
+    const showGap = proposal?.reason === 'open' && !stroke && !placing;
+    if (stroke || placing || showGap) {
+      if (visible.length > 1) {
+        nodes.push(svgNode('line', { x1: last[0], y1: last[1], x2: first[0], y2: first[1],
+          class: 'closure-link' + (ready ? ' ready' : '') }));
+      }
+      nodes.push(svgNode('circle', { cx: first[0], cy: first[1], r: radius,
+        class: 'start-ring' + (ready ? ' ready' : '') }));
+      nodes.push(svgNode('circle', { cx: first[0], cy: first[1], r: 4, class: 'start-dot' }));
+      if (visible.length > 1 && !ready) {
+        nodes.push(svgNode('circle', { cx: last[0], cy: last[1], r: 4, class: 'end-dot' }));
+      }
+      if (placing) {
+        for (const [cx, cy] of visible.slice(1)) nodes.push(svgNode('circle', { cx, cy, r: 4, class: 'placed-corner' }));
+      }
+      hint.hidden = false;
+      hint.dataset.ready = String(ready);
+      hint.textContent = placing ? visible.length + (visible.length === 1 ? ' coin posé' : ' coins posés') :
+        showGap ? 'Raccord à vérifier' : ready ? 'Relâchez pour fermer' : 'Revenez au point de départ';
+    }
+  }
+  const crossing = placing ? cornerIssue : proposal?.crossing;
+  if (crossing && !stroke) {
+    const [x, y] = screen(crossing);
+    nodes.push(svgNode('circle', { cx: x, cy: y, r: 11, class: 'crossing-marker' }));
+    nodes.push(svgNode('path', { d: 'M' + (x-4) + ',' + (y-4) + 'L' + (x+4) + ',' + (y+4) +
+      'M' + (x+4) + ',' + (y-4) + 'L' + (x-4) + ',' + (y+4), class: 'crossing-icon' }));
   }
   drawing.replaceChildren(...nodes);
 }
@@ -88,14 +126,25 @@ function render() {
   const i = wallIndex(vertices);
   $('review-label').hidden = !usable || !review;
   $('review').checked = Boolean(draft?.reviewed);
+  $('accept').hidden = !usable;
   $('accept').disabled = !usable || (review && !draft.reviewed);
-  $('undo').disabled = !draft && !history.length;
+  $('undo').disabled = !draft && !history.length && !cornerPath.length;
+  $('finish-corners').hidden = mode !== 'corners';
+  $('finish-corners').disabled = cornerPath.length < 4;
+  $('retry-stroke').hidden = !draft || usable;
   $('redo').disabled = Boolean(draft) || !redo.length;
   $('close-stroke').hidden = draft?.result.reason !== 'open';
   $('restore-detail').hidden = !review || !draft?.detail?.length || draft.detail.length > 100;
   $('cancel-draft').hidden = !draft;
   $('wall-detail').hidden = !wall;
   $('draw').setAttribute('aria-pressed', String(mode === 'draw'));
+  $('corner-mode').setAttribute('aria-pressed', String(mode === 'corners'));
+  $('instructions').textContent = ({
+    draw: 'Tracez les murs en un geste. Revenez dans le cercle de départ et relâchez.',
+    corners: 'Touchez les coins dans l’ordre des murs. Utilisez Fermer le contour pour relier le dernier au premier.',
+    pan: 'Glissez pour déplacer le plan ou pincez pour zoomer.',
+    inspect: 'Sélectionnez un sommet sur le plan, ou un mur dans la liste pour le corriger.'
+  })[mode];
   $('pan').setAttribute('aria-pressed', String(mode === 'pan'));
   svg.dataset.mode = mode;
 
@@ -135,12 +184,17 @@ function selectWall(id) {
 }
 
 function setMode(next) {
+  if (mode === 'corners' && next !== 'corners') {
+    cornerPath = [];
+    cornerIssue = null;
+    cornerPointer = null;
+  }
   mode = next;
   render();
 }
 
 function fit() {
-  const points = draft?.raw?.length ? draft.raw : pointsOf(liveVertices());
+  const points = mode === 'corners' ? cornerPath : draft?.raw?.length ? draft.raw : pointsOf(liveVertices());
   if (!points.length) Object.assign(camera, { scale: 1, x: 0, y: 0 });
   else {
     const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
@@ -180,6 +234,7 @@ function useStroke(points, forceClose = false, sampled = false, view = { scale: 
     { close: forceClose });
   result.points = transform(result.points);
   result.corners = transform(result.corners);
+  if (result.crossing) result.crossing = transform([result.crossing])[0];
   draft = { result, raw: transform(result.raw), detail: transform(result.detail), sampled, view,
     review: Boolean(result.review || sampled), vertices: (result.corners ?? []).map(vertex) };
   selected = draft.vertices[0]?.id ?? null;
@@ -189,7 +244,10 @@ function useStroke(points, forceClose = false, sampled = false, view = { scale: 
 }
 
 function editVertices(vertices) {
-  draft = { ...draft, vertices, result: projectCorners(pointsOf(vertices)), reviewed: false };
+  const points = pointsOf(vertices);
+  const result = projectCorners(points);
+  if (result.reason === 'crossing') result.crossing = firstCrossing(points)?.point;
+  draft = { ...draft, vertices, result, reviewed: false };
   describeDraft();
   setMode('inspect');
 }
@@ -251,6 +309,13 @@ function cancelDraft() {
 
 $('cancel-draft').onclick = cancelDraft;
 $('undo').onclick = () => {
+  if (mode === 'corners' && cornerPath.length) {
+    cornerPath.pop();
+    cornerIssue = null;
+    render();
+    message('Dernier coin retiré.');
+    return;
+  }
   if (draft) return cancelDraft();
   if (!history.length) return;
   redo.push(plan);
@@ -273,9 +338,25 @@ $('review').onchange = event => {
   draft.reviewed = event.currentTarget.checked;
   render();
 };
-$('draw').onclick = () => {
+function startDrawing() {
   setMode('draw');
-  message('Tracez un contour en un geste.');
+  message('Posez le doigt ou la souris sur un coin pour commencer.');
+}
+$('draw').onclick = startDrawing;
+$('retry-stroke').onclick = () => {
+  cancelDraft();
+  startDrawing();
+};
+$('corner-mode').onclick = () => {
+  draft = null;
+  $('corner-form').hidden = true;
+  setMode('corners');
+  message('Touchez le premier coin du contour.');
+};
+$('finish-corners').onclick = () => {
+  const vertices = cornerPath.map(vertex);
+  selected = vertices[0].id;
+  editVertices(vertices);
 };
 $('pan').onclick = () => setMode(mode === 'pan' ? 'inspect' : 'pan');
 $('zoom-in').onclick = () => zoom(1.25);
@@ -440,7 +521,12 @@ svg.addEventListener('touchstart', event => event.stopPropagation(), { passive: 
 svg.addEventListener('pointerdown', event => {
   if (event.button !== 0 || mode === 'inspect') return;
   svg.setPointerCapture(event.pointerId);
-  touchPoints.set(event.pointerId, local(event));
+  const position = local(event);
+  touchPoints.set(event.pointerId, position);
+  if (mode === 'corners') {
+    cornerPointer = touchPoints.size === 1 ? { id: event.pointerId, position } : null;
+    return;
+  }
   if (mode === 'pan') {
     gesture = gestureView();
     return;
@@ -450,13 +536,18 @@ svg.addEventListener('pointerdown', event => {
     return;
   }
   stroke = { id: event.pointerId, points: [], sampled: false, camera: { ...camera } };
+  message('');
   sample(event);
   schedulePaint();
 });
 
 svg.addEventListener('pointermove', event => {
   if (!touchPoints.has(event.pointerId)) return;
-  touchPoints.set(event.pointerId, local(event));
+  const position = local(event);
+  touchPoints.set(event.pointerId, position);
+  if (cornerPointer?.id === event.pointerId && distance(cornerPointer.position, position) > 9) {
+    cornerPointer = null;
+  }
   if (mode === 'pan' && gesture) {
     const next = gestureView();
     if (gesture.spread && next.spread) zoom(next.spread / gesture.spread, gesture.center);
@@ -474,6 +565,13 @@ svg.addEventListener('pointermove', event => {
 svg.addEventListener('pointerup', event => {
   touchPoints.delete(event.pointerId);
   gesture = gestureView();
+  if (mode === 'corners' && cornerPointer?.id === event.pointerId) {
+    const position = local(event);
+    const start = cornerPointer.position;
+    cornerPointer = null;
+    if (distance(start, position) <= 9) placeCorner(world(position));
+    return;
+  }
   if (stroke?.id !== event.pointerId) return;
   sample(event);
   const completed = stroke;
@@ -482,6 +580,7 @@ svg.addEventListener('pointerup', event => {
 });
 
 function interrupt(event) {
+  if (cornerPointer?.id === event.pointerId) cornerPointer = null;
   touchPoints.delete(event.pointerId);
   gesture = gestureView();
   if (stroke?.id === event.pointerId) stopStroke('Tracé interrompu. Le contour précédent est conservé.');
@@ -491,14 +590,38 @@ svg.addEventListener('lostpointercapture', interrupt);
 window.addEventListener('resize', () => {
   stopStroke('Tracé interrompu par le changement de taille.');
   touchPoints.clear();
+  cornerPointer = null;
   gesture = null;
   fit();
 });
 window.addEventListener('blur', () => {
   stopStroke('Tracé interrompu. Le contour précédent est conservé.');
   touchPoints.clear();
+  cornerPointer = null;
   gesture = null;
 });
+function placeCorner(point) {
+  const previous = cornerPath.at(-1);
+  if (previous && distance(screen(previous), screen(point)) < 6) return;
+  if (cornerPath.length >= 4 && distance(screen(cornerPath[0]), screen(point)) <= 22) {
+    $('finish-corners').click();
+    return;
+  }
+  if (cornerPath.length >= 100) return message('Le contour contient déjà 100 coins.');
+  const next = [...cornerPath, point];
+  const crossing = firstCrossing(next, false);
+  if (crossing) {
+    cornerIssue = crossing.point;
+    schedulePaint();
+    message('Ce segment croiserait le contour au repère rouge. Touchez un autre point.');
+    return;
+  }
+  cornerPath = next;
+  cornerIssue = null;
+  render();
+  message(cornerPath.length < 4 ? 'Touchez le coin suivant.' : 'Ajoutez un coin ou fermez le contour.');
+}
+
 svg.onclick = event => {
   if (mode !== 'inspect') return;
   const { wall, corner, opening } = event.target.dataset;

@@ -117,3 +117,34 @@ dialog { width: min(94vw, 28rem); max-height: 90dvh; overflow: auto }
 dialog::backdrop { background: #10251ca8 }
 dialog .fields { margin-block-start: .75rem }
 @media (max-width: 53rem) { .workspace { grid-template-columns: minmax(0, 1fr) } }
+
+#canvas-wrap { position: relative }
+.plan-modes { margin-block-end: .5rem }
+#instructions { margin-block: .5rem .75rem }
+#surface[data-mode="corners"] { cursor: crosshair }
+#gesture-hint {
+  position: absolute;
+  inset-block-end: .55rem;
+  inset-inline: .55rem;
+  justify-self: center;
+  width: fit-content;
+  max-width: calc(100% - 1.1rem);
+  border-radius: .45rem;
+  padding: .2rem .55rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: .875rem;
+  pointer-events: none;
+}
+#gesture-hint[data-ready="true"] { color: var(--accent-text); background: var(--accent) }
+.trace.live { stroke: var(--wall); stroke-width: 3; stroke-dasharray: none }
+.start-ring, .start-dot, .end-dot, .placed-corner, .closure-link, .crossing-marker, .crossing-icon { pointer-events: none }
+.start-ring { fill: var(--paper); fill-opacity: .65; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 3 }
+.start-ring.ready { stroke-width: 3; stroke-dasharray: none }
+.start-dot, .placed-corner { fill: var(--accent) }
+.end-dot { fill: var(--raw) }
+.closure-link { stroke: var(--raw); stroke-width: 2; stroke-dasharray: 4 5; opacity: .8 }
+.closure-link.ready { stroke: var(--accent); opacity: 1 }
+.crossing-marker { fill: #a62836; stroke: #fff; stroke-width: 2 }
+.crossing-icon { stroke: #fff; stroke-width: 2; fill: none; stroke-linecap: round }

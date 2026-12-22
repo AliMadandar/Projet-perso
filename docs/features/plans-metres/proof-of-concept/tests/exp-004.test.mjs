@@ -68,3 +68,41 @@ test('scinder un mur conserve les deux parties et les angles du polygone', () =>
   assert.deepEqual(result.points, vertices);
   assert.equal(result.reflexCorners, 1);
 });
+
+test('un dépassement au point de départ se ferme après vérification', () => {
+  const trace = [[62,40],[250,40],[250,179],[21,179],[21,95],[62,95],[68,47],[68,35]];
+  const result = analyseStroke(trace);
+  assert.equal(result.status, 'proposal');
+  assert.equal(result.points.length, 6);
+  assert.equal(result.reflexCorners, 1);
+  assert.equal(result.closureAdjusted, true);
+  assert.equal(result.review, true);
+  assert.deepEqual(result.raw, trace);
+});
+
+test('un vrai croisement reste localisé et laisse des sommets corrigibles', () => {
+  const result = analyseStroke([[0,0],[40,40],[0,40],[40,0],[0,0]]);
+  assert.equal(result.reason, 'crossing');
+  assert.deepEqual(result.crossing, [20, 20]);
+  assert.equal(result.corners.length, 4);
+  assert.equal(result.review, true);
+});
+
+test('les ondulations alignées ne deviennent pas des murs supplémentaires en main levée', () => {
+  const trace = [[62,38],[120,35],[183,39],[244,36],[248,94],[244,174],
+    [162,179],[101,173],[23,176],[20,121],[24,89],[61,92],[60,66],[64,44]];
+  const result = analyseStroke(trace);
+  assert.equal(result.status, 'proposal');
+  assert.equal(result.points.length, 6);
+  assert.equal(result.reflexCorners, 1);
+  assert.equal(result.review, true);
+});
+
+test('un tracé trop court reste ouvert jusqu’au choix explicite de relier ses extrémités', () => {
+  const trace = [[62,36],[245,36],[245,170],[24,170],[24,92],[62,92],[63,60]];
+  assert.equal(analyseStroke(trace).reason, 'open');
+  const closed = analyseStroke(trace, { close: true });
+  assert.equal(closed.points.length, 6);
+  assert.equal(closed.status, 'proposal');
+  assert.equal(closed.review, true);
+});

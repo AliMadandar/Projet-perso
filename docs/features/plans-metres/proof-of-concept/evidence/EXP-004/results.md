@@ -15,3 +15,11 @@ Le prototype ne stocke que l’état de la page. Les références de calcul de l
 ## Rejeu de la fermeture près du départ
 
 Un tracé en L terminé à environ 7 à 11 pixels du départ créait parfois un septième mur oblique, malgré une distance de fermeture admissible. Quand le contour complet est ambigu, le prototype peut maintenant proposer un raccord direct au départ. Le tracé d’origine reste affiché et la confirmation de cette proposition exige une vérification explicite. Une extrémité hors du seuil reste ouverte. Le rejeu Chromium couvre cette vérification et les 80 traces du corpus donnent les mêmes résultats sur les 21 réglages.
+
+## Rejeu visuel du dessin et des croisements
+
+Sur un écran de 390 × 844 CSS px, Playwright a reproduit trois difficultés avant correction. Un léger dépassement du point de départ bloquait le L entier, un vrai croisement n’était pas repéré sur le plan, et les ondulations d’un tracé manuel donnaient 10 murs pour un L de 6 murs. Après correction, le cercle indique quand relâcher, les extrémités éloignées affichent le raccord proposé et un vrai croisement est marqué en rouge. Un dépassement de fermeture réparé exige une vérification du tracé brut. La fusion des portions alignées est limitée au tracé à main levée, ce qui conserve une scission manuelle.
+
+Le scénario Chromium rejoue le mode coin par coin, vérifie le refus d’un segment croisé et ferme un L de 6 murs avec le bouton. Le réglage du TDD conserve 32 L reconnus, 48 cas à corriger et zéro modification silencieuse sur les 80 traces de DS-04. Les entrées tactiles restent émulées.
+
+[Repère de fermeture en cours de geste](../../results/EXP-004/browser/fermeture-pendant-geste.png) · [Croisement marqué sur le plan](../../results/EXP-004/browser/croisement-localise.png)

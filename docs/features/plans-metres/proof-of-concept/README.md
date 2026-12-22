@@ -19,7 +19,7 @@ Les cotes saisies restent intactes. Le prototype lie la confirmation d’une est
 
 ## EXP-004 · Croquis tactile
 
-Tracer avec la souris ou le doigt, vérifier la proposition et utiliser le contour. Les murs et leurs sommets sont également accessibles depuis la liste. Une correction reste en aperçu jusqu’à sa confirmation. Les cotes d’ouverture restent visibles dans la fiche d’ouverture. La position des sommets est en pixels et le croquis ne crée aucune longueur mesurée.
+En mode **À main levée**, revenez dans le cercle du départ et relâchez quand la page l’indique. Si le trait reste ouvert, vérifiez le pointillé puis choisissez **Relier le dernier point au départ**. Un repère rouge signale où les lignes se coupent. En mode **Coin par coin**, touchez chaque coin dans l’ordre des murs, puis cliquez sur **Fermer le contour**. **Annuler** retire le dernier coin posé. Les murs et leurs sommets sont également accessibles depuis la liste. Une correction reste en aperçu jusqu’à sa confirmation. Les cotes d’ouverture restent visibles dans la fiche d’ouverture. La position des sommets est en pixels et le croquis ne crée aucune longueur mesurée.
 
 Depuis la racine du dépôt sous PowerShell :
 

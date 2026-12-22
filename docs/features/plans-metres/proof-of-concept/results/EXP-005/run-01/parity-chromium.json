@@ -1,0 +1,16 @@
+{
+  "browser": "Chromium 156.0.8078.79",
+  "mode": "headless Linux",
+  "compared": 1055,
+  "sourceHashesCompared": 518,
+  "differences": 0,
+  "staleResultBlocked": true,
+  "renamedResultRetained": true,
+  "unitPricePreserved": true,
+  "inputHash": "d306f35c86821834e4824726d136bbb3fd4e544d9b3f3009c88ce3590d95f1f3",
+  "benchmark": {
+    "p95Ms": 0.19999999972060323,
+    "samples": 100,
+    "warmups": 10
+  }
+}

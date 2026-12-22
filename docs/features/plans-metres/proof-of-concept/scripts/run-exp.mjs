@@ -5,10 +5,11 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { cases, generatedContours } from '../tests/topology-cases.mjs';
 import { runEstimation } from './estimation-experiment.mjs';
+import { runQuantities } from './quantity-experiment.mjs';
 
 const [id, output] = process.argv.slice(2);
-if (!['EXP-002', 'EXP-003'].includes(id) || !output || process.versions.node.split('.')[0] !== '24') {
-  throw new Error('Node 24 requis. Usage : node scripts/run-exp.mjs EXP-002|EXP-003 <nouveau-dossier>');
+if (!['EXP-002', 'EXP-003', 'EXP-005'].includes(id) || !output || process.versions.node.split('.')[0] !== '24') {
+  throw new Error('Node 24 requis. Usage : node scripts/run-exp.mjs EXP-002|EXP-003|EXP-005 <nouveau-dossier>');
 }
 const dir = resolve(output);
 mkdirSync(dir);
@@ -16,6 +17,10 @@ if (id === 'EXP-003') {
   const summary = runEstimation(dir);
   console.log(JSON.stringify(summary));
   if (!summary.syntheticCriterionMet) process.exitCode = 1;
+} else if (id === 'EXP-005') {
+  const summary = await runQuantities(dir);
+  console.log(JSON.stringify(summary));
+  if (summary.failures) process.exitCode = 1;
 } else {
   runTopology();
 }

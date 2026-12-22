@@ -1,6 +1,6 @@
 # Plans et métrés · PoC de géométrie
 
-Cette branche exécute les expériences EXP-001 à EXP-004 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-04 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
+Cette branche exécute les expériences EXP-001 à EXP-005 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-05 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
 
 | Expérience | Résultat observé | Portée |
 | --- | --- | --- |
@@ -30,6 +30,12 @@ npx.cmd --yes --package=node@24 -- node docs/features/plans-metres/proof-of-conc
 Ouvrir [le croquis local](http://127.0.0.1:3401/sketch/). **Exemple en L** prépare un contour à six murs. **Pièce d’essai** charge le cas fictif avec 30 murs, 20 ouvertures et 20 références de calcul. Depuis le répertoire du PoC, `node --test tests/exp-004.test.mjs` exécute les tests Node. `node scripts/run-sketch-corpus.mjs ./rejeu-exp-004` rejoue les traces synthétiques. `python3 scripts/check-sketch-browser.py ./rejeu-navigateur-exp-004` exécute les contrôles d’interaction avec Playwright Python et Chromium installé.
 
 Le [protocole](evidence/EXP-004/protocol.md), le [bilan Chromium](results/EXP-004/browser/browser-summary.json) et la [fiche d’essai iPhone](evidence/EXP-004/iphone.md) décrivent la portée des vérifications. Le prototype fonctionne localement. Un essai iPhone nécessite une origine HTTPS de test accessible à l’appareil.
+
+## EXP-005 · Unités, métrés et quantité à reporter
+
+Le moteur partagé [normalise les cotes](src/units.mjs) en millimètres et [calcule les métrés](src/quantities.mjs) avec des fractions exactes. L’arrondi au centième intervient en fin de calcul. Une confirmation dépend de la valeur et des sources utilisées. Le report reste simulé dans le PoC.
+
+Depuis ce dossier, lancer `node --test tests/exp-005.test.mjs`, puis `node scripts/run-exp.mjs EXP-005 ./rejeu-exp-005` pour rejouer l’oracle indépendant. Le runner utilise `py` sous Windows et `python3` ailleurs. La variable `RIVQO_PYTHON` permet de choisir un autre exécutable. Pour vérifier Chromium, lancer `python3 scripts/check-quantities-browser.py ./rejeu-exp-005` avec Playwright Python et Chromium installés. [Résultats détaillés](evidence/EXP-005/results.md)
 
 ## Rejouer
 

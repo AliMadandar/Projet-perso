@@ -1,0 +1,376 @@
+TAP version 13
+# Subtest: S-m
+ok 1 - S-m
+  ---
+  duration_ms: 4.821351
+  type: 'test'
+  ...
+# Subtest: S-fa
+ok 2 - S-fa
+  ---
+  duration_ms: 0.977996
+  type: 'test'
+  ...
+# Subtest: S-ar
+ok 3 - S-ar
+  ---
+  duration_ms: 0.311281
+  type: 'test'
+  ...
+# Subtest: S-cm
+ok 4 - S-cm
+  ---
+  duration_ms: 0.368435
+  type: 'test'
+  ...
+# Subtest: S-min
+ok 5 - S-min
+  ---
+  duration_ms: 0.417478
+  type: 'test'
+  ...
+# Subtest: S-max
+ok 6 - S-max
+  ---
+  duration_ms: 0.196831
+  type: 'test'
+  ...
+# Subtest: S-invalid-0
+ok 7 - S-invalid-0
+  ---
+  duration_ms: 0.274626
+  type: 'test'
+  ...
+# Subtest: S-invalid-1
+ok 8 - S-invalid-1
+  ---
+  duration_ms: 0.139406
+  type: 'test'
+  ...
+# Subtest: S-invalid-2
+ok 9 - S-invalid-2
+  ---
+  duration_ms: 0.168129
+  type: 'test'
+  ...
+# Subtest: S-invalid-3
+ok 10 - S-invalid-3
+  ---
+  duration_ms: 0.701417
+  type: 'test'
+  ...
+# Subtest: S-invalid-4
+ok 11 - S-invalid-4
+  ---
+  duration_ms: 0.167237
+  type: 'test'
+  ...
+# Subtest: S-invalid-5
+ok 12 - S-invalid-5
+  ---
+  duration_ms: 0.241667
+  type: 'test'
+  ...
+# Subtest: S-invalid-6
+ok 13 - S-invalid-6
+  ---
+  duration_ms: 0.068932
+  type: 'test'
+  ...
+# Subtest: S-invalid-7
+ok 14 - S-invalid-7
+  ---
+  duration_ms: 0.048241
+  type: 'test'
+  ...
+# Subtest: S-invalid-8
+ok 15 - S-invalid-8
+  ---
+  duration_ms: 0.271261
+  type: 'test'
+  ...
+# Subtest: S-invalid-9
+ok 16 - S-invalid-9
+  ---
+  duration_ms: 0.070644
+  type: 'test'
+  ...
+# Subtest: S-round-0.004
+ok 17 - S-round-0.004
+  ---
+  duration_ms: 0.309998
+  type: 'test'
+  ...
+# Subtest: S-round-0.005
+ok 18 - S-round-0.005
+  ---
+  duration_ms: 0.277611
+  type: 'test'
+  ...
+# Subtest: S-round-1.005
+ok 19 - S-round-1.005
+  ---
+  duration_ms: 0.206962
+  type: 'test'
+  ...
+# Subtest: S-round-10000
+ok 20 - S-round-10000
+  ---
+  duration_ms: 0.800193
+  type: 'test'
+  ...
+# Subtest: S-round-10000.005
+ok 21 - S-round-10000.005
+  ---
+  duration_ms: 0.178855
+  type: 'test'
+  ...
+# Subtest: Bain net
+ok 22 - Bain net
+  ---
+  duration_ms: 36.747598
+  type: 'test'
+  ...
+# Subtest: Bain achats
+ok 23 - Bain achats
+  ---
+  duration_ms: 2.832609
+  type: 'test'
+  ...
+# Subtest: Bain pose à 2,10
+ok 24 - Bain pose à 2,10
+  ---
+  duration_ms: 3.207014
+  type: 'test'
+  ...
+# Subtest: Bain plafond inchangé
+ok 25 - Bain plafond inchangé
+  ---
+  duration_ms: 3.245711
+  type: 'test'
+  ...
+# Subtest: Bain déduction seule
+ok 26 - Bain déduction seule
+  ---
+  duration_ms: 1.553428
+  type: 'test'
+  ...
+# Subtest: Bain ouverture et pose tangentes
+ok 27 - Bain ouverture et pose tangentes
+  ---
+  duration_ms: 0.768386
+  type: 'test'
+  ...
+# Subtest: Bain plafond inconnu
+ok 28 - Bain plafond inconnu
+  ---
+  duration_ms: 0.580098
+  type: 'test'
+  ...
+# Subtest: Bain pose supérieure au plafond
+ok 29 - Bain pose supérieure au plafond
+  ---
+  duration_ms: 0.292252
+  type: 'test'
+  ...
+# Subtest: Bain allège inconnue
+ok 30 - Bain allège inconnue
+  ---
+  duration_ms: 0.185905
+  type: 'test'
+  ...
+# Subtest: Bain brut seul malgré allège inconnue
+ok 31 - Bain brut seul malgré allège inconnue
+  ---
+  duration_ms: 11.617974
+  type: 'test'
+  ...
+# Subtest: Bain deux ouvertures superposées
+ok 32 - Bain deux ouvertures superposées
+  ---
+  duration_ms: 1.810338
+  type: 'test'
+  ...
+# Subtest: Bain ouvertures jointives
+ok 33 - Bain ouvertures jointives
+  ---
+  duration_ms: 3.663729
+  type: 'test'
+  ...
+# Subtest: Bain murs dédupliqués
+ok 34 - Bain murs dédupliqués
+  ---
+  duration_ms: 0.478108
+  type: 'test'
+  ...
+# Subtest: L sol exact
+ok 35 - L sol exact
+  ---
+  duration_ms: 3.598813
+  type: 'test'
+  ...
+# Subtest: L sol non fermé
+ok 36 - L sol non fermé
+  ---
+  duration_ms: 1.498697
+  type: 'test'
+  ...
+# Subtest: L murs nets
+ok 37 - L murs nets
+  ---
+  duration_ms: 4.82376
+  type: 'test'
+  ...
+# Subtest: Plinthes brutes
+ok 38 - Plinthes brutes
+  ---
+  duration_ms: 3.426738
+  type: 'test'
+  ...
+# Subtest: Plinthes nettes
+ok 39 - Plinthes nettes
+  ---
+  duration_ms: 1.100828
+  type: 'test'
+  ...
+# Subtest: Plinthes fenêtre seule
+ok 40 - Plinthes fenêtre seule
+  ---
+  duration_ms: 1.11573
+  type: 'test'
+  ...
+# Subtest: Porte hors du mur
+ok 41 - Porte hors du mur
+  ---
+  duration_ms: 0.257961
+  type: 'test'
+  ...
+# Subtest: m + m²
+ok 42 - m + m²
+  ---
+  duration_ms: 0.221207
+  type: 'test'
+  ...
+# Subtest: volume
+ok 43 - volume
+  ---
+  duration_ms: 0.25069
+  type: 'test'
+  ...
+# Subtest: division par zéro
+ok 44 - division par zéro
+  ---
+  duration_ms: 0.231663
+  type: 'test'
+  ...
+# Subtest: résultat négatif
+ok 45 - résultat négatif
+  ---
+  duration_ms: 0.074851
+  type: 'test'
+  ...
+# Subtest: valeur non finie
+ok 46 - valeur non finie
+  ---
+  duration_ms: 0.055793
+  type: 'test'
+  ...
+# Subtest: valeur NaN
+ok 47 - valeur NaN
+  ---
+  duration_ms: 0.044806
+  type: 'test'
+  ...
+# Subtest: instruction inconnue
+ok 48 - instruction inconnue
+  ---
+  duration_ms: 0.043214
+  type: 'test'
+  ...
+# Subtest: clé superflue
+ok 49 - clé superflue
+  ---
+  duration_ms: 0.039818
+  type: 'test'
+  ...
+# Subtest: référence étrangère
+ok 50 - référence étrangère
+  ---
+  duration_ms: 0.055422
+  type: 'test'
+  ...
+# Subtest: longueur sur plan incomplet
+ok 51 - longueur sur plan incomplet
+  ---
+  duration_ms: 2.583672
+  type: 'test'
+  ...
+# Subtest: 63 nœuds
+ok 52 - 63 nœuds
+  ---
+  duration_ms: 5.940982
+  type: 'test'
+  ...
+# Subtest: 65 nœuds
+ok 53 - 65 nœuds
+  ---
+  duration_ms: 1.168048
+  type: 'test'
+  ...
+# Subtest: 12 niveaux
+ok 54 - 12 niveaux
+  ---
+  duration_ms: 2.457595
+  type: 'test'
+  ...
+# Subtest: 13 niveaux
+ok 55 - 13 niveaux
+  ---
+  duration_ms: 0.258492
+  type: 'test'
+  ...
+# Subtest: la saisie ne modifie pas la cote numérique après un refus
+ok 56 - la saisie ne modifie pas la cote numérique après un refus
+  ---
+  duration_ms: 0.93937
+  type: 'test'
+  ...
+# Subtest: la modification pertinente exige une nouvelle confirmation sans toucher au prix
+ok 57 - la modification pertinente exige une nouvelle confirmation sans toucher au prix
+  ---
+  duration_ms: 5.584009
+  type: 'test'
+  ...
+# Subtest: la hauteur de pose sans plafond donne un aperçu et demande confirmation
+ok 58 - la hauteur de pose sans plafond donne un aperçu et demande confirmation
+  ---
+  duration_ms: 6.176576
+  type: 'test'
+  ...
+# Subtest: seules les dépendances consommées affectent un calcul et les achats restent à part
+ok 59 - seules les dépendances consommées affectent un calcul et les achats restent à part
+  ---
+  duration_ms: 3.95805
+  type: 'test'
+  ...
+# Subtest: le calcul confirmé du L est reporté à 33,31 et zéro reste non transférable
+ok 60 - le calcul confirmé du L est reporté à 33,31 et zéro reste non transférable
+  ---
+  duration_ms: 5.080795
+  type: 'test'
+  ...
+# Subtest: un changement de source invalide aussi un report dont la quantité affichée est identique
+ok 61 - un changement de source invalide aussi un report dont la quantité affichée est identique
+  ---
+  duration_ms: 1.877177
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 263.951494

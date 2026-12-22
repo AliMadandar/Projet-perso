@@ -1,0 +1,80 @@
+{
+  "prematureRounding": {
+    "input": "1.005 m × 100",
+    "expectedCents": 10050,
+    "earlyRoundCents": 10000,
+    "lateRoundNumberCents": 10050
+  },
+  "mismatches": [
+    {
+      "id": "S-round-1.005",
+      "input": "1.005",
+      "exact": {
+        "cents": 101
+      },
+      "actual": {
+        "cents": 100
+      }
+    },
+    {
+      "id": "S-round-10000.005",
+      "input": "10000.005",
+      "exact": {
+        "error": "quote-range"
+      },
+      "actual": {
+        "cents": 1000000
+      }
+    },
+    {
+      "id": "quote_edge-12",
+      "input": "10000.005",
+      "exact": {
+        "error": "quote-range"
+      },
+      "actual": {
+        "cents": 1000000
+      }
+    },
+    {
+      "id": "quote_edge-37",
+      "input": "10000.005",
+      "exact": {
+        "error": "quote-range"
+      },
+      "actual": {
+        "cents": 1000000
+      }
+    },
+    {
+      "id": "quote_edge-62",
+      "input": "10000.005",
+      "exact": {
+        "error": "quote-range"
+      },
+      "actual": {
+        "cents": 1000000
+      }
+    },
+    {
+      "id": "quote_edge-87",
+      "input": "10000.005",
+      "exact": {
+        "error": "quote-range"
+      },
+      "actual": {
+        "cents": 1000000
+      }
+    },
+    {
+      "id": "quote_edge-89",
+      "input": "77.085",
+      "exact": {
+        "cents": 7709
+      },
+      "actual": {
+        "cents": 7708
+      }
+    }
+  ]
+}

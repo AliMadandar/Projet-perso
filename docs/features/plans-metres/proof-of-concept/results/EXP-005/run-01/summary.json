@@ -1,0 +1,41 @@
+{
+  "experiment": "EXP-005",
+  "source": "SYNTHETIC",
+  "node": "v24.22.3",
+  "os": "linux",
+  "arch": "x64",
+  "seed": 20261221,
+  "fixtures": {
+    "DS02": "28623e5b5460b9eff7ee2ea2d2aafef686e41411567a6eb64ae05bbd29e8cffb",
+    "DS05": "e2e63fb9d1c6c4c0934c529aa16f421a8be9548ec138d1622e35d6dfe89c5e68"
+  },
+  "references": 55,
+  "generated": 1000,
+  "invalid": 348,
+  "failures": 0,
+  "numberRoundMismatches": 7,
+  "generatedSha256": "027f9c18e5b939dd14a560a1479ca917dd5d2907946fad8bda42b429ea952bed",
+  "casesSha256": "d306f35c86821834e4824726d136bbb3fd4e544d9b3f3009c88ce3590d95f1f3",
+  "resultsSha256": "2f33099e876a77db3d4f086b6c1fe1874671f7f121af8c9e5d3d3765b3ae795d",
+  "modules": {
+    "quantities": "37e5db8ee6a88468bcb018127603b991818ec7db89fd9fbef6769b159f4a1076",
+    "units": "db0dc40570f0f42c6bf9ea6c874a952058142ca8e9d929e8e6e64d0dca5181df",
+    "fractions": "302825899bf351a7891b214c98bdf1c29f63c290646dbdde0ece437ebb0be677",
+    "geometry": "1dad15dab197f2b616c48dc2897623ebd1abb8fd4543485c7840e1cacc8724d9"
+  },
+  "benchmark": {
+    "warmups": 10,
+    "samples": 100,
+    "p95Ms": 0.13089300000001458,
+    "cpuUs": {
+      "user": 7074,
+      "system": 6398
+    },
+    "memoryBytes": {
+      "rssBefore": 53456896,
+      "rssAfter": 53469184,
+      "heapUsedBefore": 13304168,
+      "heapUsedAfter": 11664024
+    }
+  }
+}

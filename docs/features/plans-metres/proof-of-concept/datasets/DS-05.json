@@ -1,0 +1,156 @@
+{
+  "dataset_id": "DS-05",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Unités, formules et arrondis",
+  "origin": "SRS R2/R4 et valeurs analytiques manuelles",
+  "format": "chaînes décimales et fractions",
+  "cases": [
+    {
+      "id": "S-m",
+      "input": "2,500",
+      "unit": "m",
+      "expected_mm": 2500
+    },
+    {
+      "id": "S-fa",
+      "input": "۲٫۵",
+      "unit": "m",
+      "expected_mm": 2500
+    },
+    {
+      "id": "S-ar",
+      "input": "٢٫٥",
+      "unit": "m",
+      "expected_mm": 2500
+    },
+    {
+      "id": "S-cm",
+      "input": "250,1",
+      "unit": "cm",
+      "expected_mm": 2501
+    },
+    {
+      "id": "S-min",
+      "input": "0,001",
+      "unit": "m",
+      "expected_mm": 1
+    },
+    {
+      "id": "S-max",
+      "input": "200",
+      "unit": "m",
+      "expected_mm": 200000
+    },
+    {
+      "id": "S-invalid",
+      "inputs": [
+        "0",
+        "-1",
+        "1e4",
+        "1 000",
+        "1.2,3",
+        "3,0001",
+        "201",
+        "2m",
+        "NaN",
+        ""
+      ],
+      "unit": "m",
+      "expected": "refus explicite ou inconnue séparée, jamais 0 mesuré"
+    },
+    {
+      "id": "S-room",
+      "wall_mm": [
+        3000,
+        2500
+      ],
+      "ceiling_mm": 2500,
+      "pose_mm": 1800,
+      "opening": {
+        "wall": 1,
+        "offset_mm": 400,
+        "width_mm": 1200,
+        "sill_mm": 1000,
+        "height_mm": 1000
+      },
+      "expected_gross_m2": "9.90",
+      "expected_net_m2": "8.94",
+      "purchase_margin_pct": 10,
+      "expected_purchase_exact_m2": "9.834",
+      "expected_purchase_shown": "9.83",
+      "pose2_mm": 2100,
+      "expected_net2_m2": "10.35"
+    },
+    {
+      "id": "S-L-wall",
+      "perimeter_mm": 14000,
+      "ceiling_mm": 2500,
+      "door_mm": [
+        830,
+        2040
+      ],
+      "expected_gross_m2": "35",
+      "expected_net_exact_m2": "33.3068",
+      "expected_quote_quantity_cent": 3331
+    },
+    {
+      "id": "S-trim",
+      "length_mm": 5500,
+      "door_width_mm": 830,
+      "expected_gross_ml": "5.50",
+      "expected_net_ml": "4.67"
+    },
+    {
+      "id": "S-open-bad",
+      "cases": [
+        "allège absente pour intersection partielle",
+        "ouvertures superposées",
+        "porte dépasse longueur",
+        "pose supérieure plafond",
+        "fenêtre ne touche pas sol",
+        "contact bord à bord"
+      ],
+      "expected": "bloquer la déduction incertaine/invalide, aucune déduction fenêtre pour plinthe, contact zéro; brut peut rester utilisable"
+    },
+    {
+      "id": "S-round",
+      "cases": [
+        {
+          "q": "0.004",
+          "expected": "reject"
+        },
+        {
+          "q": "0.005",
+          "expected": 1
+        },
+        {
+          "q": "1.005",
+          "expected": 101
+        },
+        {
+          "q": "10000",
+          "expected": 1000000
+        },
+        {
+          "q": "10000.005",
+          "expected": "reject"
+        }
+      ]
+    },
+    {
+      "id": "S-tree",
+      "cases": [
+        "m+m²",
+        "division/0",
+        "négatif",
+        "65 noeuds",
+        "profondeur 13",
+        "inconnu",
+        "NaN",
+        "Infinity"
+      ],
+      "expected": "refus; 64 noeuds/12 profondeur limites candidates du TDD; arithmétique exacte sans eval"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "dataset_id": "DS-06",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Visite, comptes et stockage local",
+  "origin": "Scénario fictif A/B Q02/Q15/H04",
+  "format": "suite d’actions et état attendu",
+  "cases": [
+    {
+      "id": "O-prepared",
+      "actor": "A",
+      "prepared": [
+        "P1",
+        "P2"
+      ],
+      "unloaded": [
+        "P3"
+      ],
+      "actions": [
+        "offline",
+        "save P1:3000",
+        "save P2:2500",
+        "save calc",
+        "attempt create P4"
+      ],
+      "expected": "3 intentions durables si commit OK; P3/P4 bloqués; écran local distinct serveur"
+    },
+    {
+      "id": "O-close",
+      "actions": [
+        "offline",
+        "commit local",
+        "force close",
+        "reopen offline",
+        "login B online",
+        "logout",
+        "login A online"
+      ],
+      "expected": "aucune donnée A affichée après fermeture sans A connecté, B ne lit/ne sync, A reprend si stockage présent"
+    },
+    {
+      "id": "O-failure",
+      "cases": [
+        "QuotaExceededError",
+        "abort transaction",
+        "persist false",
+        "purge site data",
+        "app crash before/after commit",
+        "SW update"
+      ],
+      "expected": "pas de mensonge sur sauvegarde; perte locale non couvrable si purge; journal minimal"
+    }
+  ]
+}

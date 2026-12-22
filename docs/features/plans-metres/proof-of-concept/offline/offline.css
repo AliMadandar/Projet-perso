@@ -1,0 +1,12 @@
+.offline-panel { margin-block-end: 1rem; max-width: 62rem }
+.offline-panel p:first-child { margin-block-start: 0 }
+.offline-panel label { display: grid; gap: .3rem; max-width: 16rem }
+.offline-panel input { width: 100% }
+.offline-rooms { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)) }
+.offline-room { padding: .8rem; border-radius: .65rem; border: 1px solid var(--line); background: var(--surface) }
+.offline-room h3 { margin: 0 0 .5rem }
+.offline-room button { margin-block-start: .65rem }
+.counter { background: var(--surface); color: var(--ink); padding: .25rem .55rem; border-radius: .4rem }
+#network { margin: 0 }
+#storage, #local-state { margin: .55rem 0 }
+#local-state { font-weight: 650 }

@@ -1,0 +1,46 @@
+série,action,observation
+hors ligne,"P1, P2, calcul, P3 et P4","3 commits, 2 actions indisponibles"
+injection,quota,annulé sans badge ni mutation
+injection,abort-before-journal,annulé sans badge ni mutation
+injection,abort-after-journal,annulé sans badge ni mutation
+injection,quota,annulé sans badge ni mutation
+injection,abort-before-journal,annulé sans badge ni mutation
+injection,abort-after-journal,annulé sans badge ni mutation
+injection,quota,annulé sans badge ni mutation
+injection,abort-before-journal,annulé sans badge ni mutation
+injection,abort-after-journal,annulé sans badge ni mutation
+injection,quota,annulé sans badge ni mutation
+injection,abort-before-journal,annulé sans badge ni mutation
+injection,abort-after-journal,annulé sans badge ni mutation
+injection,quota,annulé sans badge ni mutation
+injection,abort-before-journal,annulé sans badge ni mutation
+injection,abort-after-journal,annulé sans badge ni mutation
+injection,quota,annulé sans badge ni mutation
+injection,abort-before-journal,annulé sans badge ni mutation
+injection,abort-after-journal,annulé sans badge ni mutation
+injection,quota,annulé sans badge ni mutation
+injection,abort-before-journal,annulé sans badge ni mutation
+injection,abort-after-journal,annulé sans badge ni mutation
+injection,quota,annulé sans badge ni mutation
+injection,abort-before-journal,annulé sans badge ni mutation
+injection,abort-after-journal,annulé sans badge ni mutation
+injection,quota,annulé sans badge ni mutation
+injection,abort-before-journal,annulé sans badge ni mutation
+injection,abort-after-journal,annulé sans badge ni mutation
+injection,quota,annulé sans badge ni mutation
+injection,abort-before-journal,annulé sans badge ni mutation
+injection,abort-after-journal,annulé sans badge ni mutation
+compte B,lecture et journal de A,"interface vide, serveur 403"
+reprise,cycle 1,brouillons repris avec A
+reprise,cycle 2,brouillons repris avec A
+reprise,cycle 3,brouillons repris avec A
+reprise,cycle 4,brouillons repris avec A
+reprise,cycle 5,brouillons repris avec A
+reprise,cycle 6,brouillons repris avec A
+reprise,cycle 7,brouillons repris avec A
+reprise,cycle 8,brouillons repris avec A
+reprise,cycle 9,brouillons repris avec A
+reprise,cycle 10,brouillons repris avec A
+cache,mise à jour v1 → v2,"coque statique seule, 3 intentions préservées"
+session,"2 onglets, verrou hors ligne et révocation",aucune reprise sous B
+purge simulée,effacement IndexedDB du profil jetable,brouillons locaux perdus

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "rivqo-poc-offline-shell-v2",
+    "entries": [
+      {
+        "path": "/offline/",
+        "type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/offline/offline.mjs",
+        "type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/offline/offline.css",
+        "type": "text/css; charset=utf-8"
+      },
+      {
+        "path": "/sketch/sketch.css",
+        "type": "text/css; charset=utf-8"
+      },
+      {
+        "path": "/src/local-session.mjs",
+        "type": "text/javascript; charset=utf-8"
+      }
+    ]
+  }
+]

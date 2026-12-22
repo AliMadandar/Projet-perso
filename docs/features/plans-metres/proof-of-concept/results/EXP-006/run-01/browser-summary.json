@@ -1,0 +1,22 @@
+{
+  "browser": "Chromium 156.0.8078.79",
+  "mode": "headless Linux, coupure émulée",
+  "preparedRooms": 2,
+  "atomicWrites": 3,
+  "recoveries": 10,
+  "interruptions": 30,
+  "injectedQuotaFailures": 10,
+  "falseSavedBadges": 0,
+  "privateCacheEntries": 0,
+  "writesSent": 0,
+  "otherAccountBlocked": true,
+  "otherTabLocked": true,
+  "offlineReopenLocked": true,
+  "purgeSimulated": true,
+  "serviceWorkerUpgrade": true,
+  "storageEstimateBytes": {
+    "usage": 101512,
+    "quota": 10737519752
+  },
+  "status": "PARTIAL PASS"
+}

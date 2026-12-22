@@ -1,6 +1,6 @@
 # Plans et métrés · PoC de géométrie
 
-Cette branche exécute les expériences EXP-001 à EXP-005 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-05 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
+Cette branche exécute les expériences EXP-001 à EXP-006 du dossier « Rivqo – Plans et métrés – PoC Étape A v0.1.0 ». Le code est isolé de l’application. Les jeux DS-01 à DS-06 sont les fichiers originaux de l’archive. Les [empreintes vérifiées](evidence/EXP-001/hashes.json) couvrent les 26 documents de référence et les 13 jeux du manifeste fourni.
 
 | Expérience | Résultat observé | Portée |
 | --- | --- | --- |
@@ -36,6 +36,12 @@ Le [protocole](evidence/EXP-004/protocol.md), le [bilan Chromium](results/EXP-00
 Le moteur partagé [normalise les cotes](src/units.mjs) en millimètres et [calcule les métrés](src/quantities.mjs) avec des fractions exactes. L’arrondi au centième intervient en fin de calcul. Une confirmation dépend de la valeur et des sources utilisées. Le report reste simulé dans le PoC.
 
 Depuis ce dossier, lancer `node --test tests/exp-005.test.mjs`, puis `node scripts/run-exp.mjs EXP-005 ./rejeu-exp-005` pour rejouer l’oracle indépendant. Le runner utilise `py` sous Windows et `python3` ailleurs. La variable `RIVQO_PYTHON` permet de choisir un autre exécutable. Pour vérifier Chromium, lancer `python3 scripts/check-quantities-browser.py ./rejeu-exp-005` avec Playwright Python et Chromium installés. [Résultats détaillés](evidence/EXP-005/results.md)
+
+## EXP-006 · Stockage local et reprise d’une visite
+
+Démarrer le serveur du PoC sur le port 3401 comme pour le croquis, puis ouvrir [la visite fictive](http://127.0.0.1:3401/offline/). Se connecter avec le compte **A** et le code **test-A**, préparer P1 et P2, puis passer le navigateur hors connexion en gardant la visite ouverte. Les cotes et le calcul fictif sont stockés sur l’appareil avec un journal local. P3 reste en lecture en ligne et P4 est indisponible.
+
+Pour reprendre après une fermeture, se reconnecter sous A quand le réseau revient. Le compte **B** et le code **test-B** reproduisent le cas sans accès. EXP-006 conserve le journal. EXP-007 couvrira son envoi et les accusés serveur. Pour rejouer les contrôles, exécuter `node --test tests/exp-006.test.mjs` puis `python3 scripts/check-offline-browser.py ./rejeu-exp-006` depuis ce dossier. Le second script requiert Playwright Python et Chromium. [Protocole](evidence/EXP-006/protocol.md) · [Résultats](evidence/EXP-006/results.md)
 
 ## Rejouer
 

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Rivqo · Visite hors ligne</title>
+  <link rel="stylesheet" href="/sketch/sketch.css">
+  <link rel="stylesheet" href="/offline/offline.css">
+  <script type="module" src="/offline/offline.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><p class="brand">Rivqo</p><p class="feature">Plans et métrés</p></div>
+    <p id="network" role="status"></p>
+  </header>
+  <main>
+    <h1>Visite hors ligne</h1>
+    <section class="panel offline-panel" aria-label="Session de test">
+      <p id="status" role="status">Connectez-vous en ligne pour ouvrir ou reprendre une visite.</p>
+      <form id="login">
+        <p>Les comptes de démonstration utilisent les codes <strong>test-A</strong> et <strong>test-B</strong>.</p>
+        <div class="fields">
+          <label>Compte <select name="account"><option>A</option><option>B</option></select></label>
+          <label>Code de test <input name="pin" type="password" autocomplete="off" required></label>
+        </div>
+        <div class="tools"><button type="submit" class="primary">Se connecter</button></div>
+      </form>
+      <div id="account" hidden>
+        <p id="signed-in"></p>
+        <button id="logout" type="button">Se déconnecter</button>
+      </div>
+    </section>
+    <section class="panel offline-panel" id="visit" aria-labelledby="visit-title" hidden>
+      <div class="panel-head"><h2 id="visit-title">Visite d’essai</h2><span id="pending" class="counter"></span></div>
+      <div class="tools"><button class="primary" id="prepare" type="button">Préparer P1 et P2</button>
+        <button id="verify" type="button">Vérifier la session</button></div>
+      <p id="storage"></p>
+      <p id="local-state" role="status"></p>
+      <div class="offline-rooms">
+        <form class="offline-room" id="room-P1" hidden>
+          <h3>Pièce P1</h3>
+          <label>Cote locale (mm) <input name="mm" type="number" min="1" max="200000" step="1" required></label>
+          <button type="submit">Enregistrer la cote</button>
+        </form>
+        <form class="offline-room" id="room-P2" hidden>
+          <h3>Pièce P2</h3>
+          <label>Cote locale (mm) <input name="mm" type="number" min="1" max="200000" step="1" required></label>
+          <button type="submit">Enregistrer la cote</button>
+        </form>
+        <form class="offline-room" id="calc-P1" hidden>
+          <h3>Calcul de P1</h3>
+          <label>Quantité fictive (centièmes) <input name="calculation" type="number" min="1" max="200000" step="1" required></label>
+          <button type="submit">Enregistrer le calcul</button>
+        </form>
+      </div>
+      <div class="tools"><button id="p3" type="button">Consulter P3 en ligne</button>
+        <button id="p4" type="button" disabled>Créer une pièce P4</button></div>
+      <p id="p3-state">P3 n’est pas préparée. La création de pièce est indisponible dans cet essai.</p>
+    </section>
+  </main>
+  <dialog id="logout-dialog" aria-labelledby="logout-title">
+    <form method="dialog">
+      <h2 id="logout-title">Modifications à synchroniser</h2>
+      <p>Les brouillons restent sur cet appareil. Pour les rouvrir, reconnectez-vous en ligne avec le même compte.</p>
+      <div class="tools"><button value="cancel" autofocus>Rester</button>
+        <button value="leave" class="primary">Verrouiller et conserver</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

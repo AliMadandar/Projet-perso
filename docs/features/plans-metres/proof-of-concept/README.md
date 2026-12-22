@@ -61,6 +61,12 @@ Le prototype rattache une source de métré à une ligne et à une révision du 
 
 Depuis ce dossier, lancer `node --test tests/exp-008.test.mjs` ou `node scripts/run-exp.mjs EXP-008 ./rejeu-exp-008` avec Node 24, Git et tar. Le runner reconstruit le socle depuis Git et applique le patch dans un répertoire temporaire. [Résultats détaillés](evidence/EXP-008/results.md)
 
+## EXP-009 · Cycle commercial et confidentialité
+
+La provenance privée suit les révisions d'un devis sur la copie commerciale de test, jusqu'à l'archivage. La validation renvoie un conflit si un métré lié a changé. Mettre à jour la quantité ou confirmer le détachement permet de reprendre. Le portail, la preuve et les exports utilisent la projection commerciale.
+
+Depuis ce dossier, lancer `node --test tests/exp-009.test.mjs` avec Node 24, Git et tar. Le rejeu complet ajoute les vérifications Chromium du portail, du PDF, du CSV et du cache. [Protocole et commandes](evidence/EXP-009/protocol.md) · [Résultats détaillés](evidence/EXP-009/results.md)
+
 ## Rejouer
 
 Depuis ce dossier, avec Node 24 et sans dépendance npm supplémentaire, exécuter les commandes suivantes. Le dernier argument du runner désigne un nouveau dossier dont le parent existe. Il conserve les entrées générées, les observations et leurs empreintes.

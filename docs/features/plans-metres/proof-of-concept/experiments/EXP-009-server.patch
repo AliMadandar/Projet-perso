@@ -1,0 +1,61 @@
+--- a/src/server.js
++++ b/src/server.js
+@@ -3,7 +3,7 @@
+ import { createHash } from 'node:crypto';
+ import { readFile } from 'node:fs/promises';
+ import { openStore } from './store.js';
+-import { workspace, edition, customer, service, company, fail, uuid, num, str } from './workspace.js';
++import { workspace, document, edition, customer, service, company, fail, uuid, num, str } from './workspace.js';
+ import { notifications } from './notifications.js';
+ import { portal } from './portal.js';
+ import { auth } from './auth.js';
+@@ -15,11 +15,14 @@
+ import { fields, conditions, validate } from './domain.js';
+ import { tiers, units } from './catalog.js';
+ import { fixedTier } from '../web/pricing.js';
++import { linksProbe } from './plans-metres/links-probe.mjs';
+ const store = openStore(process.env.DB_PATH || 'data/atelier.sqlite');
+ const w = workspace(store.db),
+   access = await auth(w), mail=correspondence(w),
+   clientPortal = portal(w), accounts=billing(w),
+   delivery = notifications(w);
++const measures = linksProbe(w, { document, uuid, fixedTier, carryRevisionBindings: true });
++const hasMeasures = id => w.get('SELECT 1 FROM documents d JOIN survey_documents s ON s.document_id=d.id AND s.version=d.version WHERE d.id=?', id);
+ const prod = process.env.NODE_ENV === 'production',
+   origin = process.env.APP_ORIGIN;
+ if (prod && (!origin || !origin.startsWith('https://'))) throw Error('APP_ORIGIN doit être une origine HTTPS en production.');
+@@ -169,6 +172,11 @@
+       lastRead: w.get('SELECT last_event FROM receipts WHERE user_id=?', me.id)?.last_event || 0,
+       members: me.role === 'Administrateur' ? access.members() : []
+     });
++    if (path.startsWith('/api/document-measures/') && method === 'GET') {
++      const [,,, id, version, ...extra] = path.split('/');
++      if (extra.length) fail('Route introuvable.', 404);
++      return json(200, measures.compare(me.id, uuid(id), num(Number(version), 1, 2147483647)));
++    }
+     if (path === '/api/events' && method === 'GET') return json(200, events());
+     if (path.startsWith('/api/document/') && method === 'GET') return json(200, w.findDoc(uuid(path.slice('/api/document/'.length))));
+     if (path.startsWith('/api/history/') && method === 'GET') {
+@@ -247,7 +255,10 @@
+           fail('Tarif réservé à l’administration. Choisissez une prestation du catalogue.',403);
+         }
+       }
+-      return json(200,w.save(o,me.name));
++      const { meter, ...draft } = o;
++      if (meter !== undefined && (!meter || typeof meter !== 'object' || Array.isArray(meter))) fail('Rattachement invalide.', 422);
++      if (meter || hasMeasures(uuid(draft.id))) return json(200, await measures.save(me.id, { draft, meter }));
++      return json(200, w.save(draft, me.name));
+     }
+     if (path === '/api/share' && method === 'POST') {
+       if (me.role !== 'Administrateur') fail('Partage réservé à l’administration.', 403);
+@@ -255,7 +266,9 @@
+     }
+     if (path === '/api/status' && method === 'POST') {
+       if (me.role !== 'Administrateur') fail('Validation réservée à l’administration.', 403);
+-      return json(200, w.status(uuid(o.id), o.status, o.version, me.name));
++      const id = uuid(o.id);
++      if (o.status === 'Validé' && hasMeasures(id)) return json(200, measures.validate(me.id, id, o.version));
++      return json(200, w.status(id, o.status, o.version, me.name));
+     }
+     if (path === '/api/customers' && method === 'POST') return json(200, w.change('customers', uuid(o.id), customer(o), o.version, me.name));
+     if (['/api/extract', '/api/brief'].includes(path) && method === 'POST') {

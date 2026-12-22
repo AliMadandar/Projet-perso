@@ -22,7 +22,7 @@ const exactBasis = basis => {
   if (basis !== 'exact') reject('ESTIMATION_POLICY', 422);
 };
 
-export function linksProbe(w, { document, uuid, fixedTier, checkpoint = () => {} }) {
+export function linksProbe(w, { document, uuid, fixedTier, carryRevisionBindings = false, checkpoint = () => {} }) {
   const { get, all, run, atomic, findDoc } = w;
 
   function actor(id, allowed) {
@@ -252,7 +252,7 @@ export function linksProbe(w, { document, uuid, fixedTier, checkpoint = () => {}
       const binding = compare(actorId, id, version);
       if (binding.links.some(link => link.status !== 'current')) reject('SOURCE_CHANGED');
       const saved = w.status(id, 'Validé', version, member.name);
-      persistBinding(id, saved.version, binding.surveyId, binding.links, saved.lines);
+      if (!carryRevisionBindings) persistBinding(id, saved.version, binding.surveyId, binding.links, saved.lines);
       return saved;
     });
   }

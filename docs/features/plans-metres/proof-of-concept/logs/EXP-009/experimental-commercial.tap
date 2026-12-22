@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: restauration séparée du devis, des révisions et du catalogue depuis une base active
+ok 1 - restauration séparée du devis, des révisions et du catalogue depuis une base active
+  ---
+  duration_ms: 156.91368
+  type: 'test'
+  ...
+# Subtest: envoi Gmail simulé avec PDF, rappel modifiable et absence de double envoi
+ok 2 - envoi Gmail simulé avec PDF, rappel modifiable et absence de double envoi
+  ---
+  duration_ms: 58.39912
+  type: 'test'
+  ...
+# Subtest: envoi d’une facture à son destinataire figé et protection contre les renvois
+ok 3 - envoi d’une facture à son destinataire figé et protection contre les renvois
+  ---
+  duration_ms: 43.114963
+  type: 'test'
+  ...
+# Subtest: devis signé puis facturé en trois fois, TVA mixte et règlements partiels
+ok 4 - devis signé puis facturé en trois fois, TVA mixte et règlements partiels
+  ---
+  duration_ms: 235.63877
+  type: 'test'
+  ...
+# Subtest: échéances : les arrondis laissent un solde exact, même au centime
+ok 5 - échéances : les arrondis laissent un solde exact, même au centime
+  ---
+  duration_ms: 3.276787
+  type: 'test'
+  ...
+# Subtest: nouveau modèle conservé en base et à la relecture ; ancien devis conservé
+ok 6 - nouveau modèle conservé en base et à la relecture ; ancien devis conservé
+  ---
+  duration_ms: 84.585122
+  type: 'test'
+  ...
+# Subtest: mise à jour du catalogue sur une base existante et tarifs locaux préservés
+ok 7 - mise à jour du catalogue sur une base existante et tarifs locaux préservés
+  ---
+  duration_ms: 26.057803
+  type: 'test'
+  ...
+# Subtest: reformulation locale : quantités et exclusions conservées
+ok 8 - reformulation locale : quantités et exclusions conservées
+  ---
+  duration_ms: 3.730718
+  type: 'test'
+  ...
+# Subtest: la proposition IA utilise exclusivement les références et tarifs du catalogue
+ok 9 - la proposition IA utilise exclusivement les références et tarifs du catalogue
+  ---
+  duration_ms: 15.503972
+  type: 'test'
+  ...
+# Subtest: la rédaction Gemini conserve le texte et la consigne et ignore les parties de réflexion
+ok 10 - la rédaction Gemini conserve le texte et la consigne et ignore les parties de réflexion
+  ---
+  duration_ms: 73.238564
+  type: 'test'
+  ...
+# Subtest: les erreurs de Gemini sont exploitables sans transmettre le détail de Google
+ok 11 - les erreurs de Gemini sont exploitables sans transmettre le détail de Google
+  ---
+  duration_ms: 5.207874
+  type: 'test'
+  ...
+# Subtest: une surcharge du modèle par défaut bascule une fois vers le modèle de secours
+ok 12 - une surcharge du modèle par défaut bascule une fois vers le modèle de secours
+  ---
+  duration_ms: 4.107246
+  type: 'test'
+  ...
+# Subtest: Gemini garde le modèle choisi et distingue un quota d’une indisponibilité
+ok 13 - Gemini garde le modèle choisi et distingue un quota d’une indisponibilité
+  ---
+  duration_ms: 3.498534
+  type: 'test'
+  ...
+# Subtest: authentification, révocation, isolation des rôles et des origines
+ok 14 - authentification, révocation, isolation des rôles et des origines
+  ---
+  duration_ms: 1363.909933
+  type: 'test'
+  ...
+# Subtest: le chantier carrelage d’Ali reprend les seules informations indiquées
+ok 15 - le chantier carrelage d’Ali reprend les seules informations indiquées
+  ---
+  duration_ms: 46.368265
+  type: 'test'
+  ...
+# Subtest: le carrelage reprend une surface décimale et des exclusions coordonnées
+ok 16 - le carrelage reprend une surface décimale et des exclusions coordonnées
+  ---
+  duration_ms: 5.728303
+  type: 'test'
+  ...
+# Subtest: les négations suivent les travaux concernés
+ok 17 - les négations suivent les travaux concernés
+  ---
+  duration_ms: 6.857934
+  type: 'test'
+  ...
+# Subtest: les travaux, zones et mesures ambigus restent hors du chiffrage local
+ok 18 - les travaux, zones et mesures ambigus restent hors du chiffrage local
+  ---
+  duration_ms: 1.955473
+  type: 'test'
+  ...
+# Subtest: la gamme, le support et les préparations restent à préciser quand ils sont incertains
+ok 19 - la gamme, le support et les préparations restent à préciser quand ils sont incertains
+  ---
+  duration_ms: 3.195787
+  type: 'test'
+  ...
+# Subtest: Nilo lance le chiffrage local du carrelage malgré une réponse 503 de Gemini
+ok 20 - Nilo lance le chiffrage local du carrelage malgré une réponse 503 de Gemini
+  ---
+  duration_ms: 96.920443
+  type: 'test'
+  ...
+# Subtest: un devis de carrelage passe par le même parcours quand Gemini reconnaît la demande
+ok 21 - un devis de carrelage passe par le même parcours quand Gemini reconnaît la demande
+  ---
+  duration_ms: 2.976843
+  type: 'test'
+  ...
+# Subtest: la préparation locale pendant une panne respecte le statut et les droits
+ok 22 - la préparation locale pendant une panne respecte le statut et les droits
+  ---
+  duration_ms: 6.888764
+  type: 'test'
+  ...
+# Subtest: un règlement référencé et une remise explicite restent préparables en cas de panne
+ok 23 - un règlement référencé et une remise explicite restent préparables en cas de panne
+  ---
+  duration_ms: 20.769631
+  type: 'test'
+  ...
+# Subtest: Nilo retrouve les deux devis admissibles malgré un prénom mal saisi
+ok 24 - Nilo retrouve les deux devis admissibles malgré un prénom mal saisi
+  ---
+  duration_ms: 9.458536
+  type: 'test'
+  ...
+# Subtest: Gemini interprète la demande d’acompte et Rivqo vérifie le devis courant et les droits
+ok 25 - Gemini interprète la demande d’acompte et Rivqo vérifie le devis courant et les droits
+  ---
+  duration_ms: 3.459893
+  type: 'test'
+  ...
+# Subtest: une demande d’acompte qui désigne un client cherche son dossier et ignore le devis ouvert
+ok 26 - une demande d’acompte qui désigne un client cherche son dossier et ignore le devis ouvert
+  ---
+  duration_ms: 2.889194
+  type: 'test'
+  ...
+# Subtest: Nilo résout une référence exacte et refuse les actions hors du rôle
+ok 27 - Nilo résout une référence exacte et refuse les actions hors du rôle
+  ---
+  duration_ms: 5.806669
+  type: 'test'
+  ...
+# Subtest: Nilo distingue une cible inconnue du brouillon courant et d’un nouveau devis
+ok 28 - Nilo distingue une cible inconnue du brouillon courant et d’un nouveau devis
+  ---
+  duration_ms: 4.242294
+  type: 'test'
+  ...
+# Subtest: Nilo demande une précision et reprend l’intention au tour suivant
+ok 29 - Nilo demande une précision et reprend l’intention au tour suivant
+  ---
+  duration_ms: 3.76551
+  type: 'test'
+  ...
+# Subtest: une cible doit provenir d’un message utilisateur et non d’une réponse de Nilo
+ok 30 - une cible doit provenir d’un message utilisateur et non d’une réponse de Nilo
+  ---
+  duration_ms: 1.808375
+  type: 'test'
+  ...
+# Subtest: Nilo limite les échanges transmis à Gemini au texte des derniers tours
+ok 31 - Nilo limite les échanges transmis à Gemini au texte des derniers tours
+  ---
+  duration_ms: 1.045016
+  type: 'test'
+  ...
+# Subtest: Nilo demande de préciser la recherche quand trop de dossiers correspondent
+ok 32 - Nilo demande de préciser la recherche quand trop de dossiers correspondent
+  ---
+  duration_ms: 0.70995
+  type: 'test'
+  ...
+# Subtest: le diagnostic teste la réponse structurée de Nilo et identifie le modèle qui a répondu
+ok 33 - le diagnostic teste la réponse structurée de Nilo et identifie le modèle qui a répondu
+  ---
+  duration_ms: 0.33807
+  type: 'test'
+  ...
+# Subtest: Nilo vérifie la rubrique, le rôle et les options de l’espace de travail
+ok 34 - Nilo vérifie la rubrique, le rôle et les options de l’espace de travail
+  ---
+  duration_ms: 7.486033
+  type: 'test'
+  ...
+# Subtest: Nilo cherche dans les fiches locales et prépare seulement les valeurs dictées
+ok 35 - Nilo cherche dans les fiches locales et prépare seulement les valeurs dictées
+  ---
+  duration_ms: 8.966342
+  type: 'test'
+  ...
+# Subtest: Nilo prépare une remise explicite en points de base pour un brouillon
+ok 36 - Nilo prépare une remise explicite en points de base pour un brouillon
+  ---
+  duration_ms: 4.129689
+  type: 'test'
+  ...
+# Subtest: Nilo privilégie le libellé précis du catalogue et conserve les homonymes
+ok 37 - Nilo privilégie le libellé précis du catalogue et conserve les homonymes
+  ---
+  duration_ms: 3.225711
+  type: 'test'
+  ...
+# Subtest: Nilo résout le devis de la facture explicitement mentionnée et vérifie le montant du règlement
+ok 38 - Nilo résout le devis de la facture explicitement mentionnée et vérifie le montant du règlement
+  ---
+  duration_ms: 6.008477
+  type: 'test'
+  ...
+# Subtest: file de notifications persistante, reprise après échec, contenu minimal
+ok 39 - file de notifications persistante, reprise après échec, contenu minimal
+  ---
+  duration_ms: 22.858495
+  type: 'test'
+  ...
+# Subtest: le fichier autonome démarre et recalcule son aperçu après la saisie
+ok 40 - le fichier autonome démarre et recalcule son aperçu après la saisie
+  ---
+  duration_ms: 124.758704
+  type: 'test'
+  ...
+# Subtest: la dépose et les autres postes fixes affichent un seul tarif dans les nouveaux devis
+ok 41 - la dépose et les autres postes fixes affichent un seul tarif dans les nouveaux devis
+  ---
+  duration_ms: 20.147545
+  type: 'test'
+  ...
+# Subtest: historique figé, répétition idempotente et nouveau tarif
+ok 42 - historique figé, répétition idempotente et nouveau tarif
+  ---
+  duration_ms: 12.347573
+  type: 'test'
+  ...
+# Subtest: questions conditionnelles, gamme et surface décimale
+ok 43 - questions conditionnelles, gamme et surface décimale
+  ---
+  duration_ms: 5.849342
+  type: 'test'
+  ...
+# Subtest: montants décimaux, remise puis TVA groupée et acompte
+ok 44 - montants décimaux, remise puis TVA groupée et acompte
+  ---
+  duration_ms: 4.334301
+  type: 'test'
+  ...
+# Subtest: conflit de saisie, émission figée, partage révocable et décision unique
+ok 45 - conflit de saisie, émission figée, partage révocable et décision unique
+  ---
+  duration_ms: 40.288501
+  type: 'test'
+  ...
+# Subtest: reprise des anciens prix et devis
+ok 46 - reprise des anciens prix et devis
+  ---
+  duration_ms: 9.8027
+  type: 'test'
+  ...
+# Subtest: données incomplètes et reprise après refus
+ok 47 - données incomplètes et reprise après refus
+  ---
+  duration_ms: 7.84949
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5548.433881

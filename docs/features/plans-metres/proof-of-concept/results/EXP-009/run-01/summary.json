@@ -1,0 +1,33 @@
+{
+  "experiment": "EXP-009",
+  "source": "SYNTHETIC",
+  "node": "v24.22.3",
+  "os": "linux",
+  "sqlite": "3.54.1",
+  "commercialCommit": "890156e264a21f5fb2480cc4578f6efa0ac4a0b2",
+  "fixtureHash": "adb08297372407a4b17af5226031a4a44f9e3786b12a3d0a3c4c5f801e0ddad8",
+  "historicalTests": {
+    "baseline": 47,
+    "experimental": 47
+  },
+  "versionsObserved": 9,
+  "roleChecks": 33,
+  "scannedChannels": 31,
+  "privateLeaks": 0,
+  "mailState": "à vérifier",
+  "mailAttemptsAfterLocalFailure": 1,
+  "browser": {
+    "chromium": "156.0.8078.79",
+    "publicPdf": true,
+    "publicPdfPageHashes": [
+      "c54472aaf8a80d1f325dc2f9db880215ef3f0c594ab874aacca2ba835e02389a"
+    ],
+    "csvDownload": true,
+    "htmlEscaped": true,
+    "privateApiOfflineUnavailable": true,
+    "cacheEntries": [
+      "/offline.html"
+    ]
+  },
+  "gmailPdfRenderer": "Playwright Chromium, real export HTML"
+}

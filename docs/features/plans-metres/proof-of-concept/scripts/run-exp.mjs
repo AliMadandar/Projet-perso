@@ -8,10 +8,12 @@ import { runEstimation } from './estimation-experiment.mjs';
 import { runQuantities } from './quantity-experiment.mjs';
 import { runSyncExperiment } from './sync-experiment.mjs';
 import { runLinksExperiment } from './links-experiment.mjs';
+import { runLifecycleExperiment } from './lifecycle-experiment.mjs';
 
-const [id, output] = process.argv.slice(2);
-if (!['EXP-002', 'EXP-003', 'EXP-005', 'EXP-007', 'EXP-008'].includes(id) || !output || process.versions.node.split('.')[0] !== '24') {
-  throw new Error('Node 24 requis. Usage : node scripts/run-exp.mjs EXP-002|EXP-003|EXP-005|EXP-007|EXP-008 <nouveau-dossier>');
+const [id, output, setting, ...extra] = process.argv.slice(2);
+if (!['EXP-002', 'EXP-003', 'EXP-005', 'EXP-007', 'EXP-008', 'EXP-009'].includes(id) || !output || extra.length ||
+    (setting && (setting !== '--browser' || id !== 'EXP-009')) || process.versions.node.split('.')[0] !== '24') {
+  throw new Error('Node 24 requis. Usage : node scripts/run-exp.mjs EXP-002|EXP-003|EXP-005|EXP-007|EXP-008|EXP-009 <nouveau-dossier> [--browser]');
 }
 const dir = resolve(output);
 mkdirSync(dir);
@@ -27,6 +29,8 @@ if (id === 'EXP-003') {
   console.log(JSON.stringify(await runSyncExperiment(dir)));
 } else if (id === 'EXP-008') {
   console.log(JSON.stringify(await runLinksExperiment(dir)));
+} else if (id === 'EXP-009') {
+  console.log(JSON.stringify(await runLifecycleExperiment(dir, setting === '--browser')));
 } else {
   runTopology();
 }

@@ -1,0 +1,57 @@
+{
+  "dataset_id": "DS-09",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Cycle commercial et confidentialité",
+  "origin": "tests cycle, workspace, correspondence, Q05 et Q08",
+  "format": "scénarios de statuts et sentinelles",
+  "cases": [
+    {
+      "id": "C-status",
+      "initial": "Brouillon",
+      "actions": [
+        "validate",
+        "send (mock)",
+        "accept (portal)",
+        "archive"
+      ],
+      "expected": "liaisons privées à chaque version de document, snapshots commerciaux identiques aux témoins hors version/temps attendus, preuve stable"
+    },
+    {
+      "id": "C-private",
+      "sentinels": [
+        "POC_PRIVATE_ROOM_6BF1",
+        "POC_LINEKEY_C9D2",
+        "POC_FORMULA_147D"
+      ],
+      "targets": [
+        "portal",
+        "public export",
+        "PDF text",
+        "CSV",
+        "proof",
+        "AI mock",
+        "technical log",
+        "cache"
+      ],
+      "expected": "0 sentinelle privée hors projection interne habilitée"
+    },
+    {
+      "id": "C-access",
+      "roles": [
+        "unauthenticated",
+        "token public",
+        "Lecture",
+        "Terrain",
+        "Bureau",
+        "Administrateur"
+      ],
+      "expected": "session privée exigée, interne lecture, trois éditeurs modifient, admin archive, prix et origine contrôlés"
+    },
+    {
+      "id": "C-mail",
+      "fault": "external simulated success then local record failure",
+      "expected": "pas de second envoi automatique, à vérifier, pas de fuite"
+    }
+  ]
+}

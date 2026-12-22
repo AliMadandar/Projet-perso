@@ -167,6 +167,9 @@ function describeDraft() {
   const count = result.points.length;
   const reflex = result.reflexCorners;
   const outline = count + ' murs repérés · ' + reflex + (reflex === 1 ? ' angle rentrant.' : ' angles rentrants.');
+  if (result.closureAdjusted) {
+    return message(outline + ' Les extrémités ont été rapprochées. Vérifiez le tracé d’origine.');
+  }
   message(review ? outline + ' Le trait a été simplifié. Vérifiez le décroché sur le tracé d’origine.' : outline);
 }
 

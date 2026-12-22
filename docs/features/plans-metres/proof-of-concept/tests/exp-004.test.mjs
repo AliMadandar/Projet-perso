@@ -26,6 +26,18 @@ test('la boucle croisée et le contour trop ouvert suspendent la proposition', (
   assert.equal(analyseStroke(open, { close: true }).points.length, 6);
 });
 
+test('un raccord oblique près du départ propose une fermeture à vérifier', () => {
+  const close = [...l.slice(0, -1), [87, 28]];
+  const result = analyseStroke(close);
+  assert.equal(result.status, 'proposal');
+  assert.equal(result.points.length, 6);
+  assert.equal(result.reflexCorners, 1);
+  assert.equal(result.review, true);
+  assert.equal(result.closureAdjusted, true);
+  assert.deepEqual(result.raw, close);
+  assert.equal(analyseStroke([...l.slice(0, -1), [100, 37]]).reason, 'open');
+});
+
 test('un petit décroché simplifié reste signalé et récupérable', () => {
   const trace = [[0,0],[150,0],[150,100],[74,100],[74,98],[72,98],[72,100],[0,100],[0,0]];
   const result = analyseStroke(trace);

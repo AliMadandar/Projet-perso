@@ -139,6 +139,14 @@ def run(browser, url):
     expect(six).to_have_count(6)
     page.locator("#fit").click()
 
+    # Le dernier point reste à quelques pixels du départ, en biais.
+    render_trace(page, cdp, [(72, 20), (245, 20), (245, 170), (20, 170), (20, 72), (72, 72), (79, 28)])
+    expect(six).to_have_count(6)
+    expect(page.locator("#status")).to_contain_text("extrémités ont été rapprochées")
+    expect(page.locator("#accept")).to_be_disabled()
+    page.locator("#review").check()
+    page.locator("#accept").click()
+
     # Correction par la liste, et contrôle de l'absence de fuite des valeurs dans le plan.
     page.locator("#example").click()
     expect(six).to_have_count(6)
@@ -203,7 +211,7 @@ def run(browser, url):
     p95 = sorted(times)[math.ceil(.95 * len(times)) - 1]
     result = {"browser": f"Chromium {browser.version}", "mode": "headless Linux, touch emulated",
               "gestures": len(gestures), "interruptions": cancellations, "surfaceTouchStartsSeenByParent": 0,
-              "pinchOutsideDraw": True, "accessibility": variants,
+              "pinchOutsideDraw": True, "nearClosureRequiresReview": True, "accessibility": variants,
               "keyboard": "list, Escape and focus restoration", "opening": "dimensions on demand",
               "warmups": 10, "measurements": len(times), "load": {"walls": 30, "openings": 20, "calculations": 20},
               "metric": "click to double requestAnimationFrame", "p95Ms": p95,

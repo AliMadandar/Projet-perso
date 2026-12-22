@@ -11,3 +11,7 @@ Sur la pièce fictive 30/20/20, le délai clic → double requestAnimationFrame 
 Le prototype ne stocke que l’état de la page. Les références de calcul de la pièce d’essai servent à mesurer le rendu et à tester la confirmation des modifications. EXP-004 ne calcule pas de métré à partir des distances dessinées.
 
 [Pistes, cas et variantes](../../results/EXP-004/run-01/summary.json) · [Contrôles Chromium et latences](../../results/EXP-004/browser/browser-summary.json) · [Capture du croquis](../../results/EXP-004/browser/sketch-mobile.png) · [Parcours iPhone](iphone.md)
+
+## Rejeu de la fermeture près du départ
+
+Un tracé en L terminé à environ 7 à 11 pixels du départ créait parfois un septième mur oblique, malgré une distance de fermeture admissible. Quand le contour complet est ambigu, le prototype peut maintenant proposer un raccord direct au départ. Le tracé d’origine reste affiché et la confirmation de cette proposition exige une vérification explicite. Une extrémité hors du seuil reste ouverte. Le rejeu Chromium couvre cette vérification et les 80 traces du corpus donnent les mêmes résultats sur les 21 réglages.

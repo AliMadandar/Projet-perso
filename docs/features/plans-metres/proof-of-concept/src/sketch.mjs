@@ -141,23 +141,39 @@ export function analyseStroke(input, { close = false, tolerance = 15, simplifyPx
   const xs = raw.map(p => p[0]), ys = raw.map(p => p[1]);
   const diagonal = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
   const gap = distance(raw[0], raw.at(-1));
-  if (gap > Math.max(12, 0.03 * diagonal) && !close) return blocked('open');
+  const closingRadius = Math.max(12, 0.03 * diagonal);
+  if (gap > closingRadius && !close) return blocked('open');
 
-  // Garder l’extrémité réellement tracée, même près du départ. Le dernier
-  // segment de fermeture reste inspectable jusque dans le tracé brut.
   const ring = gap < 0.01 ? raw.slice(0, -1) : raw;
   if (crosses(ring)) return blocked('crossing');
-  let split = 1;
-  for (let i = 2; i < ring.length; i++) {
-    if (distance(ring[0], ring[i]) > distance(ring[0], ring[split])) split = i;
-  }
-  const simplifyRing = threshold => [
-    ...simplify(ring.slice(0, split + 1), threshold).slice(0, -1),
-    ...simplify([...ring.slice(split), ring[0]], threshold).slice(0, -1)
-  ];
+  const simplifyRing = (points, threshold) => {
+    let split = 1;
+    for (let i = 2; i < points.length; i++) {
+      if (distance(points[0], points[i]) > distance(points[0], points[split])) split = i;
+    }
+    return [
+      ...simplify(points.slice(0, split + 1), threshold).slice(0, -1),
+      ...simplify([...points.slice(split), points[0]], threshold).slice(0, -1)
+    ];
+  };
   const threshold = Math.max(simplifyPx ?? 2, (simplifyRatio ?? 0.01) * diagonal);
-  const corners = simplifyRing(threshold);
-  const detail = simplifyRing(Math.min(0.25, threshold));
-  const review = detail.length !== corners.length;
-  return { ...projectCorners(corners, tolerance), raw, corners, detail, review };
+  const corners = simplifyRing(ring, threshold);
+  const detail = simplifyRing(ring, Math.min(0.25, threshold));
+  const result = projectCorners(corners, tolerance);
+
+  // Un petit raccord oblique peut faire apparaître un angle fictif. Tester
+  // un retour direct au départ depuis le dernier point hors de la zone de
+  // fermeture, uniquement lorsque le contour complet est ambigu.
+  if (result.reason === 'ambiguous' && gap >= 0.01 && gap <= closingRadius) {
+    let end = corners.length - 1;
+    while (end > 0 && distance(corners[end], corners[0]) <= closingRadius) end--;
+    if (end >= 3 && end < corners.length - 1) {
+      const snapped = corners.slice(0, end + 1);
+      const proposal = projectCorners(snapped, tolerance);
+      if (proposal.status === 'proposal') {
+        return { ...proposal, raw, detail, corners: snapped, review: true, closureAdjusted: true };
+      }
+    }
+  }
+  return { ...result, raw, corners, detail, review: detail.length !== corners.length };
 }

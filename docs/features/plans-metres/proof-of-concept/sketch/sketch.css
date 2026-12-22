@@ -148,3 +148,15 @@ dialog .fields { margin-block-start: .75rem }
 .closure-link.ready { stroke: var(--accent); opacity: 1 }
 .crossing-marker { fill: #a62836; stroke: #fff; stroke-width: 2 }
 .crossing-icon { stroke: #fff; stroke-width: 2; fill: none; stroke-linecap: round }
+
+.capture-panel { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; padding: .8rem }
+.capture-panel h3 { margin: 0 }
+#capture-current { color: var(--muted); font-size: .9rem }
+.capture-fields { margin-block-start: .55rem }
+.capture-fields select { display: block }
+.capture-fields .capture-unit { flex: 0 1 auto }
+#capture-feedback { margin: 0 }
+#capture-feedback:empty { display: none }
+#measured-overview { font-size: .94rem; font-weight: 650 }
+.wall.measured { stroke-width: 4 }
+.wall.measured.selected { stroke-width: 6 }

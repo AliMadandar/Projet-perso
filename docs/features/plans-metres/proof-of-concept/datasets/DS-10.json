@@ -1,0 +1,69 @@
+{
+  "dataset_id": "DS-10",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Événements d’acquisition synthétiques",
+  "origin": "Contrat interne conceptuel TDD; aucune trame fabricant",
+  "format": "événements et cible",
+  "cases": [
+    {
+      "id": "B-equal",
+      "sequence": [
+        {
+          "event_id": "m1",
+          "session": "s1",
+          "generation": 1,
+          "target": "AB",
+          "kind": "distance",
+          "value": "2.500",
+          "unit": "m",
+          "final": true
+        },
+        {
+          "event_id": "m1",
+          "session": "s1",
+          "generation": 1,
+          "target": "AB",
+          "kind": "distance",
+          "value": "2.500",
+          "unit": "m",
+          "final": true
+        },
+        {
+          "event_id": "m2",
+          "session": "s1",
+          "generation": 2,
+          "target": "BC",
+          "kind": "distance",
+          "value": "2.500",
+          "unit": "m",
+          "final": true
+        }
+      ],
+      "expected": "AB une mutation, BC une mutation; deux prises égales vraies distinctes"
+    },
+    {
+      "id": "B-noise",
+      "cases": [
+        "non final",
+        "area",
+        "volume",
+        "old generation",
+        "old session",
+        "missing eventId",
+        "unarmed",
+        "keyboard blur",
+        "permission denied",
+        "disconnect",
+        "reconnect delayed"
+      ],
+      "expected": "aucune affectation parasite; mode libre confirmé si ambigu; guide bloqué"
+    },
+    {
+      "id": "B-sim50",
+      "count": 50,
+      "seed": 20261221,
+      "expected": "0 sauts/duplication; simulation seulement"
+    }
+  ]
+}

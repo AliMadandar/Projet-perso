@@ -1,4 +1,6 @@
 import { analyseStroke, distance, firstCrossing, maxSamples, projectCorners, strokeClosingRadius } from '../src/sketch.mjs';
+import { solve } from '../src/geometry.mjs';
+import { setupCapture, displayLength } from './capture.mjs';
 
 const $ = id => document.getElementById(id);
 const svg = $('surface'), drawing = $('drawing');
@@ -13,7 +15,7 @@ const messages = {
   flat: 'Le contour est aplati. Corrigez les sommets.',
   fold: 'La projection replie un mur. Corrigez les sommets.'
 };
-const emptyPlan = () => ({ vertices: [], openings: [], calculations: [] });
+const emptyPlan = () => ({ vertices: [], openings: [], calculations: [], measurements: {} });
 const camera = { scale: 1, x: 0, y: 0 };
 const touchPoints = new Map();
 const history = [], redo = [];
@@ -27,6 +29,42 @@ const liveVertices = () => draft?.vertices ?? plan.vertices;
 const currentWall = () => liveVertices().find(item => item.id === selected);
 const wallIndex = vertices => vertices.findIndex(item => item.id === selected);
 const message = text => { $('status').textContent = text; };
+const capture = setupCapture((target, measure) => {
+  if (mode !== 'inspect' || draft || selected !== target) return false;
+  put({ ...plan, measurements: { ...plan.measurements, [target]: measure } });
+  return true;
+});
+
+function measureOverview() {
+  const overview = $('measured-overview');
+  overview.hidden = Boolean(draft) || !plan.vertices.length || mode !== 'inspect';
+  if (overview.hidden) return;
+  const list = plan.vertices.map(vertex => plan.measurements[vertex.id]?.mm ?? null);
+  const known = list.filter(mm => mm !== null).length;
+  const prefix = known + ' / ' + list.length + ' murs cotés';
+  if (known < list.length) {
+    overview.textContent = prefix;
+    return;
+  }
+  const angles = plan.vertices.map(({ point: [x, y] }, i) => {
+    const [nx, ny] = plan.vertices[(i + 1) % plan.vertices.length].point;
+    return Math.atan2(ny - y, nx - x);
+  });
+  const compass = ['E', 'S', 'W', 'N'];
+  const model = solve(angles.map((angle, i) => ({
+    id: plan.vertices[i].id, mm: list[i], dir: compass[(Math.round((angle - angles[0]) / (Math.PI / 2)) + 4) % 4]
+  })));
+  if (model.status !== 'exact-hypothesis') {
+    overview.textContent = prefix + (model.reason === 'closure'
+      ? ' · Le contour ne ferme pas avec ces cotes.' : ' · Le contour est incohérent avec ces cotes.');
+    return;
+  }
+  const simulated = Object.values(plan.measurements).some(measure => measure.source === 'simulated');
+  const area = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(Number(model.areaMm2) / 1000000);
+  overview.textContent = (simulated ? 'Surface simulée' : 'Surface') + ' sous hypothèse orthogonale · ' +
+    area + ' m² · périmètre ' + displayLength(model.perimeterMm);
+}
+
 
 function svgNode(name, attrs) {
   const node = document.createElementNS(svgNs, name);
@@ -53,7 +91,9 @@ function paint() {
     const id = ids[i];
     const attributes = { x1, y1, x2, y2, 'data-wall': id };
     if (!drawRawOnly) {
-      nodes.push(svgNode('line', { ...attributes, class: id === selected ? 'wall selected' : 'wall' }));
+      const measured = !draft && plan.measurements[id];
+      nodes.push(svgNode('line', { ...attributes, class: 'wall' + (id === selected ? ' selected' : '') +
+        (measured ? ' measured' : '') }));
       nodes.push(svgNode('line', { ...attributes, class: 'hit' }));
     }
     if (draft && !stroke) nodes.push(svgNode('circle', { cx: x1, cy: y1, r: 5, class: 'corner', 'data-corner': id }));
@@ -143,14 +183,15 @@ function render() {
     draw: 'Tracez les murs en un geste. Revenez dans le cercle de départ et relâchez.',
     corners: 'Touchez les coins dans l’ordre des murs. Utilisez Fermer le contour pour relier le dernier au premier.',
     pan: 'Glissez pour déplacer le plan ou pincez pour zoomer.',
-    inspect: 'Sélectionnez un sommet sur le plan, ou un mur dans la liste pour le corriger.'
+    inspect: draft ? 'Sélectionnez un sommet pour corriger le contour.' : 'Sélectionnez un mur sur le plan ou dans la liste pour le mesurer.'
   })[mode];
   $('pan').setAttribute('aria-pressed', String(mode === 'pan'));
   svg.dataset.mode = mode;
 
   const items = vertices.map((item, index) => {
     const li = document.createElement('li');
-    const control = button('Mur ' + (index + 1), { choose: item.id });
+    const measure = !draft && plan.measurements[item.id];
+    const control = button('Mur ' + (index + 1) + (measure ? ' · ' + displayLength(measure.mm) : ''), { choose: item.id });
     control.setAttribute('aria-pressed', String(item.id === selected));
     li.append(control);
     return li;
@@ -160,7 +201,9 @@ function render() {
 
   if (wall) {
     $('wall-title').textContent = 'Mur ' + (i + 1);
-    $('wall-state').textContent = 'Longueur inconnue · angles supposés';
+    const measure = !draft && plan.measurements[wall.id];
+    $('wall-state').textContent = measure ? displayLength(measure.mm) +
+      (measure.source === 'simulated' ? ' · tir simulé' : ' · saisie manuelle') : 'Longueur inconnue · angles supposés';
     $('calc-count').textContent = '';
     $('openings').replaceChildren();
     $('add-opening').disabled = Boolean(draft);
@@ -174,6 +217,10 @@ function render() {
       }
     }
   }
+  capture.update(wall && !draft && mode === 'inspect' ? {
+    id: wall.id, index: i + 1, measure: plan.measurements[wall.id], preset: plan.demoLengths?.[i]
+  } : null);
+  measureOverview();
   schedulePaint();
 }
 
@@ -247,7 +294,7 @@ function editVertices(vertices) {
   const points = pointsOf(vertices);
   const result = projectCorners(points);
   if (result.reason === 'crossing') result.crossing = firstCrossing(points)?.point;
-  draft = { ...draft, vertices, result, reviewed: false };
+  draft = { ...draft, vertices, result, reviewed: false, demoLengths: undefined };
   describeDraft();
   setMode('inspect');
 }
@@ -268,7 +315,8 @@ function affectedReferences(vertices) {
   const lost = new Set([...before.keys()].filter(id => !after.has(id) ||
     before.get(id).some(([x, y], i) => Math.hypot(x - after.get(id)[i][0], y - after.get(id)[i][1]) > 0.001)));
   return { openings: plan.openings.filter(o => !lost.has(o.wall)),
-    calculations: plan.calculations.filter(c => !lost.has(c.wall)) };
+    calculations: plan.calculations.filter(c => !lost.has(c.wall)),
+    measurements: Object.fromEntries(Object.entries(plan.measurements).filter(([id]) => !lost.has(id))) };
 }
 
 $('accept').onclick = () => {
@@ -278,17 +326,19 @@ $('accept').onclick = () => {
   const references = affectedReferences(vertices);
   const lost = plan.openings.length - references.openings.length;
   const calculations = plan.calculations.length - references.calculations.length;
-  const next = { vertices, ...references };
-  if (lost || calculations) {
+  const measurements = Object.keys(plan.measurements).length - Object.keys(references.measurements).length;
+  const next = { vertices, ...references, demoLengths: draft.demoLengths };
+  if (lost || calculations || measurements) {
     pendingPlan = next;
-    $('replace-effects').textContent =
-      'Cette modification retirera les références concernées : ' + lost + ' ouverture(s) et ' + calculations + ' calcul(s).';
+    const removed = [[lost, 'ouverture'], [calculations, 'calcul'], [measurements, 'cote']]
+      .filter(([count]) => count).map(([count, name]) => count + ' ' + name + (count > 1 ? 's' : ''));
+    $('replace-effects').textContent = 'Cette modification retirera les éléments concernés (' + removed.join(', ') + ').';
     $('replace-dialog').returnValue = '';
     $('replace-dialog').showModal();
     return;
   }
   put(next);
-  message('Contour accepté. Sélectionnez un mur dans le plan ou dans la liste.');
+  message('Contour accepté.');
 };
 
 $('replace-dialog').onclose = () => {
@@ -379,10 +429,13 @@ $('manual').onclick = () => {
 
 $('example').onclick = async () => {
   try {
-    const response = await fetch('../datasets/DS-04.json');
-    if (!response.ok) throw new Error('DS-04');
-    const fixture = await response.json();
-    useStroke(fixture.cases.find(item => item.id === 'U-L').points_css);
+    const fixtures = await Promise.all(['DS-04', 'DS-02'].map(async name => {
+      const response = await fetch('../datasets/' + name + '.json');
+      if (!response.ok) throw new Error(name);
+      return response.json();
+    }));
+    useStroke(fixtures[0].cases.find(item => item.id === 'U-L').points_css);
+    draft.demoLengths = fixtures[1].cases.find(item => item.id === 'G-L').lengths_mm;
     fit();
   } catch {
     message('Impossible de charger l’exemple en L.');
@@ -399,7 +452,7 @@ $('load').onclick = () => {
   }));
   const calculations = vertices.slice(0, 20).map(v => ({ wall: v.id }));
   selected = vertices[0].id;
-  put({ vertices, openings, calculations });
+  put({ ...emptyPlan(), vertices, openings, calculations });
   fit();
   message('Pièce fictive chargée : 30 murs, 20 ouvertures et 20 calculs.');
 };
@@ -595,6 +648,7 @@ window.addEventListener('resize', () => {
   fit();
 });
 window.addEventListener('blur', () => {
+  capture.cancel();
   stopStroke('Tracé interrompu. Le contour précédent est conservé.');
   touchPoints.clear();
   cornerPointer = null;

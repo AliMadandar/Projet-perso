@@ -46,6 +46,27 @@
           <button type="button" id="restore-detail" hidden>Reprendre les détails du trait</button>
           <button type="button" id="cancel-draft" hidden>Abandonner la proposition</button>
         </div>
+        <section id="capture-panel" class="capture-panel" aria-labelledby="capture-title" hidden>
+          <div class="panel-head"><h3 id="capture-title"></h3><span id="capture-current"></span></div>
+          <form id="capture-form" novalidate>
+            <div class="fields capture-fields">
+              <label>Distance <input name="distance" type="text" inputmode="decimal" maxlength="20"></label>
+              <div class="capture-unit">
+                <label for="capture-unit">Unité</label>
+                <select id="capture-unit" name="unit"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option></select>
+              </div>
+            </div>
+            <div class="tools">
+              <button type="submit" id="manual-capture">Enregistrer à la main</button>
+              <button type="button" class="primary" id="arm-capture">Armer le tir simulé</button>
+              <button type="button" class="primary" id="simulate-shot" hidden>Simuler un tir</button>
+              <button type="button" class="primary" id="confirm-capture" hidden>Confirmer la nouvelle cote</button>
+              <button type="button" id="cancel-capture" hidden>Annuler la prise</button>
+            </div>
+          </form>
+          <p id="capture-feedback" role="status" aria-live="polite"></p>
+        </section>
+        <p id="measured-overview" role="status" hidden></p>
         <div class="tools view-tools" aria-label="Vue du plan">
           <button type="button" id="pan" aria-pressed="false">Déplacer</button>
           <button type="button" id="zoom-in" aria-label="Agrandir le plan">+</button>

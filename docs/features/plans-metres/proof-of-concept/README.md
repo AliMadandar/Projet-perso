@@ -31,6 +31,12 @@ Ouvrir [le croquis local](http://127.0.0.1:3401/sketch/). **Exemple en L** prép
 
 Le [protocole](evidence/EXP-004/protocol.md), le [bilan Chromium](results/EXP-004/browser/browser-summary.json) et la [fiche d’essai iPhone](evidence/EXP-004/iphone.md) décrivent la portée des vérifications. Le prototype fonctionne localement. Un essai iPhone nécessite une origine HTTPS de test accessible à l’appareil.
 
+### Essayer une mesure sur un mur
+
+Sur [le croquis local](http://127.0.0.1:3401/sketch/), accepter un contour, puis sélectionner un mur dans le plan ou dans la liste. Choisir la distance et l’unité, puis **Armer le tir simulé** et **Simuler un tir**. La mesure est affectée uniquement au mur armé. Pour saisir une cote directement, utiliser **Enregistrer à la main**. Une nouvelle mesure qui remplace une cote déjà prise demande confirmation.
+
+Avec **Exemple en L**, les distances fictives sont préremplies mur par mur. Après les six prises, vérifier **11 m² et 14 m de périmètre**, sous hypothèse orthogonale. L’aperçu conserve les cotes dans la page et utilise des événements simulés. Le parcours du télémètre physique reste à qualifier. Pour reproduire les contrôles, exécuter `node --test tests/acquisition-preview.test.mjs` ou `python3 scripts/check-capture-browser.py ./rejeu-capture` avec Playwright Python et Chromium. [Capture du L mesuré](results/capture-preview/mesures-simulees.png)
+
 ## EXP-005 · Unités, métrés et quantité à reporter
 
 Le moteur partagé [normalise les cotes](src/units.mjs) en millimètres et [calcule les métrés](src/quantities.mjs) avec des fractions exactes. L’arrondi au centième intervient en fin de calcul. Une confirmation dépend de la valeur et des sources utilisées. Le report reste simulé dans le PoC.

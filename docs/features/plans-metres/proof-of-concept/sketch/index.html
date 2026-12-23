@@ -57,13 +57,37 @@
               </div>
             </div>
             <button type="button" class="example-distance" id="example-distance" hidden>Charger la cote d’exemple</button>
+            <label id="keyboard-capture" hidden>Distance au clavier avec unité
+              <input id="keyboard-distance" type="text" maxlength="24" autocomplete="off" placeholder="2,500 m puis Entrée">
+            </label>
             <div class="tools">
               <button type="submit" id="manual-capture">Enregistrer à la main</button>
               <button type="button" class="primary" id="arm-capture">Armer le tir simulé</button>
+              <button type="button" id="start-guide">Démarrer le guidage ici</button>
               <button type="button" class="primary" id="simulate-shot" hidden>Simuler un tir</button>
+              <button type="button" id="pause-guide" hidden>Mettre en pause</button>
+              <button type="button" id="skip-guide" hidden>Passer ce mur</button>
+              <button type="button" id="resume-guide" hidden>Reprendre le guidage</button>
+              <button type="button" id="undo-guide" hidden>Annuler la dernière prise</button>
               <button type="button" class="primary" id="confirm-capture" hidden>Confirmer la nouvelle cote</button>
               <button type="button" id="cancel-capture" hidden>Annuler la prise</button>
             </div>
+            <details>
+              <summary>Options du simulateur</summary>
+              <div class="fields">
+                <label for="capture-profile">Profil simulé
+                  <select id="capture-profile">
+                    <option value="reliable">Tir identifié</option>
+                    <option value="ambiguous">Tir sans identifiant</option>
+                    <option value="keyboard">Entrée clavier</option>
+                  </select>
+                </label>
+              </div>
+              <div class="tools">
+                <button type="button" id="capture-connection">Simuler une coupure</button>
+                <button type="button" id="deny-capture">Simuler un refus d’accès</button>
+              </div>
+            </details>
           </form>
           <p id="capture-feedback" role="status" aria-live="polite"></p>
         </section>

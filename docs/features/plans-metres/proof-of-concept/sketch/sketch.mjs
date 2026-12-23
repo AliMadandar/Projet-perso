@@ -1,6 +1,7 @@
 import { analyseStroke, distance, firstCrossing, maxSamples, projectCorners, strokeClosingRadius } from '../src/sketch.mjs';
 import { solve } from '../src/geometry.mjs';
-import { setupCapture, displayLength } from './capture.mjs';
+import { clockwiseWalls } from '../src/acquisition-contract.mjs';
+import { setupCapture, describeMeasure, displayLength } from './capture.mjs';
 
 const $ = id => document.getElementById(id);
 const svg = $('surface'), drawing = $('drawing');
@@ -29,10 +30,21 @@ const liveVertices = () => draft?.vertices ?? plan.vertices;
 const currentWall = () => liveVertices().find(item => item.id === selected);
 const wallIndex = vertices => vertices.findIndex(item => item.id === selected);
 const message = text => { $('status').textContent = text; };
-const capture = setupCapture((target, measure) => {
-  if (mode !== 'inspect' || draft || selected !== target) return false;
-  put({ ...plan, measurements: { ...plan.measurements, [target]: measure } });
-  return true;
+const capture = setupCapture({
+  walls: () => clockwiseWalls(plan.vertices),
+  onSelect: selectWall,
+  onCommit(target, measure) {
+    if (mode !== 'inspect' || draft || selected !== target) return false;
+    put({ ...plan, measurements: { ...plan.measurements, [target]: measure } });
+    return true;
+  },
+  onRestore(target, measure, prior) {
+    if (plan.measurements[target] !== measure) return;
+    const measurements = { ...plan.measurements };
+    if (prior) measurements[target] = prior;
+    else delete measurements[target];
+    put({ ...plan, measurements });
+  }
 });
 
 function showClosureDetails(walls, residuals) {
@@ -230,8 +242,7 @@ function render() {
   if (wall) {
     $('wall-title').textContent = 'Mur ' + (i + 1);
     const measure = !draft && plan.measurements[wall.id];
-    $('wall-state').textContent = measure ? displayLength(measure.mm) +
-      (measure.source === 'simulated' ? ' · tir simulé' : ' · saisie manuelle') : 'Longueur inconnue · angles supposés';
+    $('wall-state').textContent = measure ? describeMeasure(measure) : 'Longueur inconnue · angles supposés';
     $('calc-count').textContent = '';
     $('openings').replaceChildren();
     $('add-opening').disabled = Boolean(draft);
@@ -387,6 +398,7 @@ function cancelDraft() {
 
 $('cancel-draft').onclick = cancelDraft;
 $('undo').onclick = () => {
+  capture.cancel();
   if (mode === 'corners' && cornerPath.length) {
     cornerPath.pop();
     cornerIssue = null;
@@ -404,6 +416,7 @@ $('undo').onclick = () => {
   message('Modification annulée.');
 };
 $('redo').onclick = () => {
+  capture.cancel();
   if (!redo.length) return;
   history.push(plan);
   plan = redo.pop();
@@ -676,7 +689,7 @@ window.addEventListener('resize', () => {
   fit();
 });
 window.addEventListener('blur', () => {
-  capture.cancel();
+  capture.suspend();
   stopStroke('Tracé interrompu. Le contour précédent est conservé.');
   touchPoints.clear();
   cornerPointer = null;

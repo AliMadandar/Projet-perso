@@ -9,11 +9,16 @@ import { runQuantities } from './quantity-experiment.mjs';
 import { runSyncExperiment } from './sync-experiment.mjs';
 import { runLinksExperiment } from './links-experiment.mjs';
 import { runLifecycleExperiment } from './lifecycle-experiment.mjs';
+import { runAcquisitionExperiment } from './acquisition-experiment.mjs';
+import { seed as acquisitionSeed } from '../tests/acquisition-cases.mjs';
 
-const [id, output, setting, ...extra] = process.argv.slice(2);
-if (!['EXP-002', 'EXP-003', 'EXP-005', 'EXP-007', 'EXP-008', 'EXP-009'].includes(id) || !output || extra.length ||
-    (setting && (setting !== '--browser' || id !== 'EXP-009')) || process.versions.node.split('.')[0] !== '24') {
-  throw new Error('Node 24 requis. Usage : node scripts/run-exp.mjs EXP-002|EXP-003|EXP-005|EXP-007|EXP-008|EXP-009 <nouveau-dossier> [--browser]');
+const [id, output, setting, seed, ...extra] = process.argv.slice(2);
+const browserOption = id === 'EXP-009' && setting === '--browser' && !seed;
+const acquisitionOption = id === 'EXP-010' && setting === '--seed' && seed === String(acquisitionSeed);
+const noOptions = !setting && !seed;
+if (!['EXP-002', 'EXP-003', 'EXP-005', 'EXP-007', 'EXP-008', 'EXP-009', 'EXP-010'].includes(id) ||
+    !output || extra.length || !(noOptions || browserOption || acquisitionOption) || process.versions.node.split('.')[0] !== '24') {
+  throw new Error('Node 24 requis. Usage : node scripts/run-exp.mjs EXP-002|EXP-003|EXP-005|EXP-007|EXP-008|EXP-009|EXP-010 <nouveau-dossier> [--browser | --seed 20261221]');
 }
 const dir = resolve(output);
 mkdirSync(dir);
@@ -30,7 +35,9 @@ if (id === 'EXP-003') {
 } else if (id === 'EXP-008') {
   console.log(JSON.stringify(await runLinksExperiment(dir)));
 } else if (id === 'EXP-009') {
-  console.log(JSON.stringify(await runLifecycleExperiment(dir, setting === '--browser')));
+  console.log(JSON.stringify(await runLifecycleExperiment(dir, browserOption)));
+} else if (id === 'EXP-010') {
+  console.log(JSON.stringify(runAcquisitionExperiment(dir)));
 } else {
   runTopology();
 }

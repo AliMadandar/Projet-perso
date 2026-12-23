@@ -1,0 +1,42 @@
+{
+  "experiment": "EXP-010",
+  "source": "SYNTHETIC",
+  "node": "v24.22.3",
+  "os": "linux",
+  "seed": 20261221,
+  "fixtureHash": "21ca22687fc3674f8e54004062e78be239070fa1ac7358024384d8479daff6a8",
+  "expectedShots": 50,
+  "acceptedShots": 50,
+  "matchingTargets": 50,
+  "ignoredEvents": 455,
+  "ignoredDuringGuidance": 299,
+  "checkedCases": [
+    "unarmed",
+    "non final",
+    "area",
+    "volume",
+    "old generation",
+    "old session",
+    "missing eventId",
+    "wrong target",
+    "memory",
+    "invalid distance",
+    "unknown unit",
+    "continuous stream",
+    "pause",
+    "skip and undo",
+    "disconnect",
+    "reconnect delayed",
+    "permission denied",
+    "unknown profile",
+    "ambiguous profile",
+    "keyboard blur",
+    "keyboard terminator and unit"
+  ],
+  "syntheticHandlerMs": {
+    "p50": 0.0019329999999797565,
+    "p95": 0.18889999999998963,
+    "max": 0.4816330000000164,
+    "samples": 50
+  }
+}

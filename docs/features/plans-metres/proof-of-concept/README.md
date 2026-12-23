@@ -67,6 +67,12 @@ La provenance privée suit les révisions d'un devis sur la copie commerciale de
 
 Depuis ce dossier, lancer `node --test tests/exp-009.test.mjs` avec Node 24, Git et tar. Le rejeu complet ajoute les vérifications Chromium du portail, du PDF, du CSV et du cache. [Protocole et commandes](evidence/EXP-009/protocol.md) · [Résultats détaillés](evidence/EXP-009/results.md)
 
+## EXP-010 · Prise de cotes simulée
+
+Dans [le croquis local](http://127.0.0.1:3401/sketch/), choisir **Exemple en L**, accepter le contour, puis sélectionner un mur. **Démarrer le guidage ici** arme ce mur. Cliquer sur **Simuler un tir** pour enregistrer la cote et passer à la cible suivante. Pour une prise indépendante, utiliser **Armer le tir simulé**. Les **Options du simulateur** permettent de choisir un tir sans identifiant, de simuler une coupure ou un refus et de tester la saisie clavier avec confirmation.
+
+Depuis ce dossier, lancer `node --test tests/exp-010.test.mjs` avec Node 24. [Qualification et commandes de rejeu](evidence/EXP-010/qualification-sim-only.md)
+
 ## Rejouer
 
 Depuis ce dossier, avec Node 24 et sans dépendance npm supplémentaire, exécuter les commandes suivantes. Le dernier argument du runner désigne un nouveau dossier dont le parent existe. Il conserve les entrées générées, les observations et leurs empreintes.

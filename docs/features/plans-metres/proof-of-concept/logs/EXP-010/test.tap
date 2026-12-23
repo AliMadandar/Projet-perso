@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: deux tirs de même longueur avec des identifiants distincts renseignent deux murs
+ok 1 - deux tirs de même longueur avec des identifiants distincts renseignent deux murs
+  ---
+  duration_ms: 3.467218
+  type: 'test'
+  ...
+# Subtest: l’armement exclut le tir précédent, les parasites et les distances invalides
+ok 2 - l’armement exclut le tir précédent, les parasites et les distances invalides
+  ---
+  duration_ms: 1.584143
+  type: 'test'
+  ...
+# Subtest: cinquante tirs synthétiques restent associés au mur armé
+ok 3 - cinquante tirs synthétiques restent associés au mur armé
+  ---
+  duration_ms: 1.402404
+  type: 'test'
+  ...
+# Subtest: DS-10 distingue les tirs égaux, rejette les parasites et affecte les 50 tirs légitimes
+ok 4 - DS-10 distingue les tirs égaux, rejette les parasites et affecte les 50 tirs légitimes
+  ---
+  duration_ms: 22.472409
+  type: 'test'
+  ...
+# Subtest: le guidage horaire part du mur choisi, même si le contour a été tracé en sens inverse
+ok 5 - le guidage horaire part du mur choisi, même si le contour a été tracé en sens inverse
+  ---
+  duration_ms: 0.686035
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 328.759407

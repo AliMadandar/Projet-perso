@@ -171,3 +171,8 @@ dialog .fields { margin-block-start: .75rem }
   font-size: .92rem;
 }
 #closure-details li + li { margin-block-start: .35rem }
+#keyboard-capture { display: block; margin-block-start: .55rem }
+#keyboard-capture input { display: block; width: 100% }
+.capture-panel details { margin-block: .4rem .7rem }
+.capture-panel details .fields { margin-block-start: .55rem }
+.capture-panel summary { cursor: pointer; min-height: 44px; align-content: center }

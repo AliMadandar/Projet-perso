@@ -1,0 +1,29 @@
+{
+  "chromium": "156.0.8078.79",
+  "runs": [
+    {
+      "widthCssPx": 390,
+      "equalShots": 2,
+      "staleShotIgnored": true,
+      "pauseAndReconnect": true,
+      "skipAndUndo": true,
+      "ambiguousRequiresConfirmation": true,
+      "keyboardRequiresConfirmation": true,
+      "keyboardBlurDisarms": true,
+      "manualAfterDenial": true,
+      "externalRequests": 0
+    },
+    {
+      "widthCssPx": 1280,
+      "equalShots": 2,
+      "staleShotIgnored": true,
+      "pauseAndReconnect": true,
+      "skipAndUndo": true,
+      "ambiguousRequiresConfirmation": true,
+      "keyboardRequiresConfirmation": true,
+      "keyboardBlurDisarms": true,
+      "manualAfterDenial": true,
+      "externalRequests": 0
+    }
+  ]
+}

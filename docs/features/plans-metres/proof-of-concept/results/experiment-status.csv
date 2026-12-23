@@ -11,6 +11,6 @@ EXP-009,"Cycle commercial, rôles, preuve et anti-fuite","H-010,H-013,H-014,H-02
 EXP-010,Contrat acquisition et événements simulés,H-015,PASS,1,50/50 cibles correctes et 455 événements ignorés,EXP-010/run-01/summary.json et EXP-010/run-01/browser-summary.json,"Chromium à deux largeurs. Profils fictifs, sans matériel ni SDK.",Contrat interne qualifié sur données synthétiques.
 EXP-011,Qualification réelle du premier télémètre,"H-016,H-018",BLOCKED,0,,,"Aucun télémètre, iPhone uniquement; droits/profil exact à obtenir",Aucune conclusion technique
 EXP-012,Seconde marque et interopérabilité réelle,"H-017,H-018",BLOCKED,0,,,"Aucun télémètre, iPhone uniquement; droits/profil exact à obtenir",Aucune conclusion technique
-EXP-013,"Charge SQLite, snapshots et consommation","H-019,H-022",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
+EXP-013,"Charge SQLite, snapshots et consommation","H-019,H-022",PASS,1,"1 200 requêtes standard, p95 maximal 42,02 ms, intégrité vérifiée",EXP-013/run-01/stats.json et EXP-013/run-01/raw-latency.csv,"HTTP local et corpus fictif. Scénario de charge à dix sessions exploratoire.",Seuil vérifié sur les deux variantes SQLite et rejeu vérifié après un verrou.
 EXP-014,"Migration test, sauvegarde et restauration","H-020,H-022",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique
 EXP-015,Démonstration verticale manuelle sur iPhone et gates,"H-006,H-021",NOT TESTED,0,,,En attente du lot correspondant,Aucune conclusion technique

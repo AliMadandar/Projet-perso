@@ -1,0 +1,23 @@
+{
+  "node": "v24.22.3",
+  "seed": 20261221,
+  "commands": [
+    {
+      "directory": "docs/features/plans-metres/proof-of-concept",
+      "command": "node scripts/run-exp.mjs EXP-013 /workspace/scratch/rivqo-exp013-run-01 --seed 20261221",
+      "exitCode": 0
+    },
+    {
+      "directory": "docs/features/plans-metres/proof-of-concept",
+      "command": "node --test --test-reporter=tap tests/exp-013.test.mjs",
+      "exitCode": 0,
+      "passed": 1
+    },
+    {
+      "directory": ".",
+      "command": "node --test --test-reporter=tap",
+      "exitCode": 0,
+      "passed": 270
+    }
+  ]
+}

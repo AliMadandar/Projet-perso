@@ -73,6 +73,12 @@ Dans [le croquis local](http://127.0.0.1:3401/sketch/), choisir **Exemple en L**
 
 Depuis ce dossier, lancer `node --test tests/exp-010.test.mjs` avec Node 24. [Qualification et commandes de rejeu](evidence/EXP-010/qualification-sim-only.md)
 
+## EXP-013 · Charge SQLite
+
+Le banc reproduit les lectures paginées et l’enregistrement de snapshots versionnés sur une base SQLite fictive. Il compare les mêmes visites avec et sans l’index de pagination et provoque un verrou réel pour vérifier le rejeu d’une commande.
+
+Avec Node 24, Git et tar, lancer depuis ce dossier `node scripts/run-exp.mjs EXP-013 ./rejeu-exp-013 --seed 20261221`. [Protocole, mesures et limites](evidence/EXP-013/results.md)
+
 ## Rejouer
 
 Depuis ce dossier, avec Node 24 et sans dépendance npm supplémentaire, exécuter les commandes suivantes. Le dernier argument du runner désigne un nouveau dossier dont le parent existe. Il conserve les entrées générées, les observations et leurs empreintes.

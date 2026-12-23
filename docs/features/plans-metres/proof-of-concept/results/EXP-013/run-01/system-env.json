@@ -1,0 +1,31 @@
+{
+  "revisionBeforeBenchmark": "4ce343357201c4af71d8dc0795a47fab0ead0be0",
+  "commercialCommit": "890156e264a21f5fb2480cc4578f6efa0ac4a0b2",
+  "fixtureHash": "6b61e9a224db112bca9c5dfb8770f16c097bd85da0d0fc8a6960d49a80c39e16",
+  "seed": 20261221,
+  "source": "SYNTHETIC",
+  "node": "v24.22.3",
+  "sqlite": "3.54.1",
+  "benchmarkSources": {
+    "load-fixture.mjs": "58b90ff357ec9396057d44f3f3b19a0b6e8156c6aac59b5d9c40b12a5fd558ea",
+    "load-experiment.mjs": "d3454f4724618e4a9398905b7e5f16ae9d2d0113acf60244b468a61fe749425b",
+    "load-store.mjs": "7eff50e7b04f03229987b08a85a8f1eee6bf79015c7e58df08b47d940bfcdf7b",
+    "load-server.mjs": "60d6784e5075ed8fd62d8de9429cbc4dc0c6885b9ff41207f5f754eed2d5a449"
+  },
+  "platform": "linux",
+  "arch": "x64",
+  "release": "6.18.64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "parallelism": 2,
+  "ramBytes": 10452434944,
+  "freeRamBytes": 9789837312,
+  "filesystemType": 2035054128,
+  "filesystemFreeBytes": 7869071360,
+  "network": "loopback HTTP",
+  "separateServerProcess": true,
+  "journalMode": "WAL",
+  "synchronous": "FULL",
+  "autoCheckpoint": false,
+  "busyTimeoutMs": 100,
+  "maxBodyBytes": 524288
+}

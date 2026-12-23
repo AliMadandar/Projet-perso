@@ -1,0 +1,45 @@
+{
+  "dataset_id": "DS-12",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Charge, snapshots et restauration",
+  "origin": "NFR-002/009 et schéma TDD proposé",
+  "format": "paramètres de génération déterministe",
+  "cases": [
+    {
+      "id": "P-load",
+      "visits": 100,
+      "rooms_per_visit": 10,
+      "writers": 5,
+      "walls_per_room": 30,
+      "openings_per_room": 20,
+      "calculations_per_room": 20,
+      "reads": 100,
+      "writes": 100,
+      "warmups": 10,
+      "repetitions": 3,
+      "seed": 20261221,
+      "expected": "p95 lecture et écriture standard ≤500ms proposé; zéro 5xx/corruption"
+    },
+    {
+      "id": "P-stress",
+      "visits": 200,
+      "rooms_per_visit": 10,
+      "writers": 10,
+      "expected": "exploratoire; limites mesurées, pas gate de SLA"
+    },
+    {
+      "id": "P-restore",
+      "cases": [
+        "008 existing fixtures",
+        "009 additive",
+        "second startup",
+        "failed SQL rollback",
+        "restore post-write with links",
+        "backup before/after",
+        "file integrity/FK"
+      ],
+      "expected": "hash de données métier attendu, PK/FK intègres; RPO ≤24h RTO ≤4h cibles, pas de local non acquitté garanti"
+    }
+  ]
+}

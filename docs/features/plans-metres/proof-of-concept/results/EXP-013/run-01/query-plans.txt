@@ -1,0 +1,7 @@
+unindexed
+SEARCH r USING INDEX sqlite_autoindex_rooms_1 (id>?)
+SEARCH rr USING INDEX sqlite_autoindex_room_revisions_2 (room_id=? AND room_version=? AND survey_id=?)
+
+indexed
+SEARCH r USING INDEX load_room_page (survey_id=? AND archived=? AND id>?)
+SEARCH rr USING INDEX sqlite_autoindex_room_revisions_2 (room_id=? AND room_version=? AND survey_id=?)

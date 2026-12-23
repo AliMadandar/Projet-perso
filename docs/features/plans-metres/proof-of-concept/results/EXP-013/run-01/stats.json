@@ -1,0 +1,945 @@
+{
+  "experiment": "EXP-013",
+  "source": "SYNTHETIC",
+  "seed": 20261221,
+  "fixtureHash": "6b61e9a224db112bca9c5dfb8770f16c097bd85da0d0fc8a6960d49a80c39e16",
+  "thresholdMs": 500,
+  "corpus": {
+    "visits": 100,
+    "rooms": 1000,
+    "revisions": 11800,
+    "snapshotBytes": 65464600,
+    "largestSnapshotBytes": 5548
+  },
+  "standard": [
+    {
+      "variant": "unindexed",
+      "repetition": 1,
+      "sessions": 5,
+      "reads": {
+        "httpMs": {
+          "n": 100,
+          "min": 5.009689999999864,
+          "p50": 16.782570999999734,
+          "p95": 29.211022000000412,
+          "p99": 32.415375999999924,
+          "max": 34.1347139999998,
+          "mean": 16.86149841999998,
+          "sd": 6.947938961340281
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.411,
+          "p50": 0.795,
+          "p95": 3.383,
+          "p99": 7.924,
+          "max": 8.311,
+          "mean": 1.2050500000000004,
+          "sd": 1.2458055393676781
+        },
+        "requestsPerSecond": 267.7949080378224,
+        "unexpectedErrors": 0,
+        "requestBytes": 0,
+        "responseBytes": 2814400,
+        "largestRequestBytes": 0,
+        "largestResponseBytes": 28146,
+        "memory": {
+          "before": {
+            "rss": 114880512,
+            "heapUsed": 9655288,
+            "heapTotal": 14209024
+          },
+          "peak": {
+            "rss": 117633024,
+            "heapUsed": 11812320,
+            "heapTotal": 14733312
+          },
+          "after": {
+            "rss": 117633024,
+            "heapUsed": 10829960,
+            "heapTotal": 14733312
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 240366,
+          "system": 35381
+        },
+        "eventLoopUtilization": {
+          "idle": 75.26767600000005,
+          "active": 300.55719099894065,
+          "utilization": 0.799726727502009
+        },
+        "eventLoopDelay": {
+          "samples": 28,
+          "p95Ms": 20.611071,
+          "maxMs": 22.544383
+        }
+      },
+      "writes": {
+        "httpMs": {
+          "n": 100,
+          "min": 5.3576130000001285,
+          "p50": 20.454240999999456,
+          "p95": 42.021748999999545,
+          "p99": 54.75058900000022,
+          "max": 58.0238159999999,
+          "mean": 22.478937179999974,
+          "sd": 11.3545037236027
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.962,
+          "p50": 2.519,
+          "p95": 5.706,
+          "p99": 9.633,
+          "max": 11.442,
+          "mean": 3.0614300000000014,
+          "sd": 1.7265557835871923
+        },
+        "requestsPerSecond": 217.3893194888219,
+        "unexpectedErrors": 0,
+        "requestBytes": 564945,
+        "responseBytes": 3734,
+        "largestRequestBytes": 5653,
+        "largestResponseBytes": 40,
+        "memory": {
+          "before": {
+            "rss": 118681600,
+            "heapUsed": 9481856,
+            "heapTotal": 14995456
+          },
+          "peak": {
+            "rss": 121171968,
+            "heapUsed": 11238616,
+            "heapTotal": 14995456
+          },
+          "after": {
+            "rss": 121171968,
+            "heapUsed": 10938528,
+            "heapTotal": 14995456
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 210409,
+          "system": 64418
+        },
+        "eventLoopUtilization": {
+          "idle": 2.4141200000000254,
+          "active": 458.58055499926684,
+          "utilization": 0.994763236690307
+        },
+        "eventLoopDelay": {
+          "samples": 22,
+          "p95Ms": 30.081023,
+          "maxMs": 32.718847
+        }
+      },
+      "plan": [
+        "SEARCH r USING INDEX sqlite_autoindex_rooms_1 (id>?)",
+        "SEARCH rr USING INDEX sqlite_autoindex_room_revisions_2 (room_id=? AND room_version=? AND survey_id=?)"
+      ],
+      "integrity": "ok",
+      "foreignKeyErrors": 0,
+      "acknowledgedWritesVerified": 111,
+      "controlResponses": 11
+    },
+    {
+      "variant": "indexed",
+      "repetition": 1,
+      "sessions": 5,
+      "reads": {
+        "httpMs": {
+          "n": 100,
+          "min": 1.8439070000003994,
+          "p50": 8.107770999999957,
+          "p95": 19.61340199999995,
+          "p99": 22.86429599999974,
+          "max": 22.92455500000051,
+          "mean": 9.05936713999995,
+          "sd": 4.38259696952913
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.436,
+          "p50": 0.564,
+          "p95": 1.463,
+          "p99": 2.637,
+          "max": 3.569,
+          "mean": 0.7107999999999999,
+          "sd": 0.44786738206660237
+        },
+        "requestsPerSecond": 487.33534827006434,
+        "unexpectedErrors": 0,
+        "requestBytes": 0,
+        "responseBytes": 2814400,
+        "largestRequestBytes": 0,
+        "largestResponseBytes": 28146,
+        "memory": {
+          "before": {
+            "rss": 115126272,
+            "heapUsed": 9481992,
+            "heapTotal": 13946880
+          },
+          "peak": {
+            "rss": 117616640,
+            "heapUsed": 11021248,
+            "heapTotal": 14209024
+          },
+          "after": {
+            "rss": 117616640,
+            "heapUsed": 10218040,
+            "heapTotal": 14209024
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 165902,
+          "system": 17133
+        },
+        "eventLoopUtilization": {
+          "idle": 23.104014000000006,
+          "active": 182.95171499989783,
+          "utilization": 0.8878749253314308
+        },
+        "eventLoopDelay": {
+          "samples": 16,
+          "p95Ms": 15.425535,
+          "maxMs": 16.138239
+        }
+      },
+      "writes": {
+        "httpMs": {
+          "n": 100,
+          "min": 4.153903000000355,
+          "p50": 17.038684999999532,
+          "p95": 38.83542099999977,
+          "p99": 46.179347000000234,
+          "max": 47.934753999999884,
+          "mean": 19.841858670000065,
+          "sd": 9.997327794407703
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.802,
+          "p50": 2.198,
+          "p95": 5.347,
+          "p99": 9.227,
+          "max": 11.815,
+          "mean": 2.5771300000000004,
+          "sd": 1.6336408780031269
+        },
+        "requestsPerSecond": 243.17255304779474,
+        "unexpectedErrors": 0,
+        "requestBytes": 564945,
+        "responseBytes": 3734,
+        "largestRequestBytes": 5653,
+        "largestResponseBytes": 40,
+        "memory": {
+          "before": {
+            "rss": 118927360,
+            "heapUsed": 10851288,
+            "heapTotal": 15257600
+          },
+          "peak": {
+            "rss": 120893440,
+            "heapUsed": 11253440,
+            "heapTotal": 15257600
+          },
+          "after": {
+            "rss": 120893440,
+            "heapUsed": 10266080,
+            "heapTotal": 15257600
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 213816,
+          "system": 38234
+        },
+        "eventLoopUtilization": {
+          "idle": 3.4195029999999633,
+          "active": 408.6317360006334,
+          "utilization": 0.9917012675212592
+        },
+        "eventLoopDelay": {
+          "samples": 22,
+          "p95Ms": 26.656767,
+          "maxMs": 30.736383
+        }
+      },
+      "plan": [
+        "SEARCH r USING INDEX load_room_page (survey_id=? AND archived=? AND id>?)",
+        "SEARCH rr USING INDEX sqlite_autoindex_room_revisions_2 (room_id=? AND room_version=? AND survey_id=?)"
+      ],
+      "integrity": "ok",
+      "foreignKeyErrors": 0,
+      "acknowledgedWritesVerified": 111,
+      "controlResponses": 11
+    },
+    {
+      "variant": "indexed",
+      "repetition": 2,
+      "sessions": 5,
+      "reads": {
+        "httpMs": {
+          "n": 100,
+          "min": 1.4634540000006382,
+          "p50": 5.998020000000906,
+          "p95": 18.30899099999897,
+          "p99": 20.924810000000434,
+          "max": 21.152775999999903,
+          "mean": 7.348259809999981,
+          "sd": 4.141599948615063
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.331,
+          "p50": 0.52,
+          "p95": 1.243,
+          "p99": 1.823,
+          "max": 1.835,
+          "mean": 0.6149500000000002,
+          "sd": 0.2795008312088975
+        },
+        "requestsPerSecond": 600.7669715573028,
+        "unexpectedErrors": 0,
+        "requestBytes": 0,
+        "responseBytes": 2814400,
+        "largestRequestBytes": 0,
+        "largestResponseBytes": 28146,
+        "memory": {
+          "before": {
+            "rss": 114970624,
+            "heapUsed": 9681752,
+            "heapTotal": 14209024
+          },
+          "peak": {
+            "rss": 117723136,
+            "heapUsed": 11069936,
+            "heapTotal": 14209024
+          },
+          "after": {
+            "rss": 117723136,
+            "heapUsed": 10516544,
+            "heapTotal": 14209024
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 121445,
+          "system": 24840
+        },
+        "eventLoopUtilization": {
+          "idle": 24.178348000000028,
+          "active": 143.5137749995787,
+          "utilization": 0.855817032025644
+        },
+        "eventLoopDelay": {
+          "samples": 14,
+          "p95Ms": 11.747327,
+          "maxMs": 12.500991
+        }
+      },
+      "writes": {
+        "httpMs": {
+          "n": 100,
+          "min": 1.851849000000584,
+          "p50": 10.8207280000006,
+          "p95": 21.036339000000225,
+          "p99": 26.469449000000168,
+          "max": 26.964280999998664,
+          "mean": 11.73608532000002,
+          "sd": 5.76759068606491
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.617,
+          "p50": 1.278,
+          "p95": 2.988,
+          "p99": 3.661,
+          "max": 4.965,
+          "mean": 1.5968100000000005,
+          "sd": 0.7977702980080408
+        },
+        "requestsPerSecond": 404.3868925332441,
+        "unexpectedErrors": 0,
+        "requestBytes": 564943,
+        "responseBytes": 3737,
+        "largestRequestBytes": 5652,
+        "largestResponseBytes": 39,
+        "memory": {
+          "before": {
+            "rss": 119033856,
+            "heapUsed": 9381608,
+            "heapTotal": 14733312
+          },
+          "peak": {
+            "rss": 121262080,
+            "heapUsed": 11082504,
+            "heapTotal": 14733312
+          },
+          "after": {
+            "rss": 121262080,
+            "heapUsed": 10723928,
+            "heapTotal": 14733312
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 122354,
+          "system": 43005
+        },
+        "eventLoopUtilization": {
+          "idle": 2.7853829999999107,
+          "active": 245.27981300003967,
+          "utilization": 0.9887715687451799
+        },
+        "eventLoopDelay": {
+          "samples": 15,
+          "p95Ms": 21.217279,
+          "maxMs": 22.822911
+        }
+      },
+      "plan": [
+        "SEARCH r USING INDEX load_room_page (survey_id=? AND archived=? AND id>?)",
+        "SEARCH rr USING INDEX sqlite_autoindex_room_revisions_2 (room_id=? AND room_version=? AND survey_id=?)"
+      ],
+      "integrity": "ok",
+      "foreignKeyErrors": 0,
+      "acknowledgedWritesVerified": 111,
+      "controlResponses": 11
+    },
+    {
+      "variant": "unindexed",
+      "repetition": 2,
+      "sessions": 5,
+      "reads": {
+        "httpMs": {
+          "n": 100,
+          "min": 1.383375999999771,
+          "p50": 4.921988999998575,
+          "p95": 9.101759999999558,
+          "p99": 10.536050999999134,
+          "max": 14.862157999999908,
+          "mean": 5.373733839999914,
+          "sd": 1.8429684885360382
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.368,
+          "p50": 0.505,
+          "p95": 0.804,
+          "p99": 1.335,
+          "max": 2.459,
+          "mean": 0.5574200000000001,
+          "sd": 0.23686765601205761
+        },
+        "requestsPerSecond": 787.1584296217668,
+        "unexpectedErrors": 0,
+        "requestBytes": 0,
+        "responseBytes": 2814400,
+        "largestRequestBytes": 0,
+        "largestResponseBytes": 28146,
+        "memory": {
+          "before": {
+            "rss": 115093504,
+            "heapUsed": 9442328,
+            "heapTotal": 13946880
+          },
+          "peak": {
+            "rss": 117714944,
+            "heapUsed": 11115128,
+            "heapTotal": 14471168
+          },
+          "after": {
+            "rss": 117714944,
+            "heapUsed": 10401568,
+            "heapTotal": 14471168
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 112351,
+          "system": 12962
+        },
+        "eventLoopUtilization": {
+          "idle": 7.933112000000051,
+          "active": 120.80204499990089,
+          "utilization": 0.938376491823394
+        },
+        "eventLoopDelay": {
+          "samples": 9,
+          "p95Ms": 12.943359,
+          "maxMs": 12.943359
+        }
+      },
+      "writes": {
+        "httpMs": {
+          "n": 100,
+          "min": 3.0555679999997665,
+          "p50": 7.631930999999895,
+          "p95": 15.653344000000288,
+          "p99": 17.61250100000143,
+          "max": 19.197174999999334,
+          "mean": 9.361937300000008,
+          "sd": 4.123280228379118
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.636,
+          "p50": 1.089,
+          "p95": 2.07,
+          "p99": 2.702,
+          "max": 2.857,
+          "mean": 1.2273500000000004,
+          "sd": 0.4317801623347912
+        },
+        "requestsPerSecond": 511.75908773088145,
+        "unexpectedErrors": 0,
+        "requestBytes": 564943,
+        "responseBytes": 3737,
+        "largestRequestBytes": 5652,
+        "largestResponseBytes": 39,
+        "memory": {
+          "before": {
+            "rss": 119156736,
+            "heapUsed": 11033528,
+            "heapTotal": 15781888
+          },
+          "peak": {
+            "rss": 120860672,
+            "heapUsed": 11156432,
+            "heapTotal": 15781888
+          },
+          "after": {
+            "rss": 120860672,
+            "heapUsed": 10849952,
+            "heapTotal": 15781888
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 106510,
+          "system": 27534
+        },
+        "eventLoopUtilization": {
+          "idle": 1.3741929999999911,
+          "active": 195.1700970005728,
+          "utilization": 0.9930082273059371
+        },
+        "eventLoopDelay": {
+          "samples": 13,
+          "p95Ms": 15.286271,
+          "maxMs": 16.031743
+        }
+      },
+      "plan": [
+        "SEARCH r USING INDEX sqlite_autoindex_rooms_1 (id>?)",
+        "SEARCH rr USING INDEX sqlite_autoindex_room_revisions_2 (room_id=? AND room_version=? AND survey_id=?)"
+      ],
+      "integrity": "ok",
+      "foreignKeyErrors": 0,
+      "acknowledgedWritesVerified": 111,
+      "controlResponses": 11
+    },
+    {
+      "variant": "unindexed",
+      "repetition": 3,
+      "sessions": 5,
+      "reads": {
+        "httpMs": {
+          "n": 100,
+          "min": 1.4236449999989418,
+          "p50": 7.074131999999736,
+          "p95": 17.14484000000084,
+          "p99": 19.6626580000011,
+          "max": 25.133107999999993,
+          "mean": 8.597629919999944,
+          "sd": 4.530375127037499
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.289,
+          "p50": 0.585,
+          "p95": 1.562,
+          "p99": 3.422,
+          "max": 3.698,
+          "mean": 0.7716600000000001,
+          "sd": 0.542533362005406
+        },
+        "requestsPerSecond": 510.4952905456664,
+        "unexpectedErrors": 0,
+        "requestBytes": 0,
+        "responseBytes": 2814400,
+        "largestRequestBytes": 0,
+        "largestResponseBytes": 28146,
+        "memory": {
+          "before": {
+            "rss": 114995200,
+            "heapUsed": 9433192,
+            "heapTotal": 14209024
+          },
+          "peak": {
+            "rss": 118403072,
+            "heapUsed": 11953368,
+            "heapTotal": 18403328
+          },
+          "after": {
+            "rss": 118403072,
+            "heapUsed": 11953368,
+            "heapTotal": 18403328
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 164434,
+          "system": 20796
+        },
+        "eventLoopUtilization": {
+          "idle": 21.753287,
+          "active": 176.06557800120163,
+          "utilization": 0.8900343149786657
+        },
+        "eventLoopDelay": {
+          "samples": 15,
+          "p95Ms": 14.909439,
+          "maxMs": 15.253503
+        }
+      },
+      "writes": {
+        "httpMs": {
+          "n": 100,
+          "min": 5.335755000000063,
+          "p50": 17.798851000001378,
+          "p95": 39.98982299999989,
+          "p99": 58.00233599999956,
+          "max": 60.08883099999912,
+          "mean": 21.01981177999991,
+          "sd": 11.355936606933952
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.769,
+          "p50": 2.302,
+          "p95": 5.537,
+          "p99": 9.05,
+          "max": 17.166,
+          "mean": 2.7957799999999993,
+          "sd": 2.0520014796103903
+        },
+        "requestsPerSecond": 229.90480867265515,
+        "unexpectedErrors": 0,
+        "requestBytes": 564956,
+        "responseBytes": 3742,
+        "largestRequestBytes": 5653,
+        "largestResponseBytes": 40,
+        "memory": {
+          "before": {
+            "rss": 120107008,
+            "heapUsed": 12583992,
+            "heapTotal": 19451904
+          },
+          "peak": {
+            "rss": 125874176,
+            "heapUsed": 12888024,
+            "heapTotal": 19451904
+          },
+          "after": {
+            "rss": 125874176,
+            "heapUsed": 10584656,
+            "heapTotal": 19451904
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 227653,
+          "system": 57124
+        },
+        "eventLoopUtilization": {
+          "idle": 2.5536769999999933,
+          "active": 433.05363599966574,
+          "utilization": 0.9941376626980504
+        },
+        "eventLoopDelay": {
+          "samples": 23,
+          "p95Ms": 28.819455,
+          "maxMs": 43.450367
+        }
+      },
+      "plan": [
+        "SEARCH r USING INDEX sqlite_autoindex_rooms_1 (id>?)",
+        "SEARCH rr USING INDEX sqlite_autoindex_room_revisions_2 (room_id=? AND room_version=? AND survey_id=?)"
+      ],
+      "integrity": "ok",
+      "foreignKeyErrors": 0,
+      "acknowledgedWritesVerified": 111,
+      "controlResponses": 11
+    },
+    {
+      "variant": "indexed",
+      "repetition": 3,
+      "sessions": 5,
+      "reads": {
+        "httpMs": {
+          "n": 100,
+          "min": 1.0331380000006902,
+          "p50": 5.153760999999577,
+          "p95": 13.911012000000483,
+          "p99": 25.144333999998707,
+          "max": 25.643081000000166,
+          "mean": 6.699958010000046,
+          "sd": 4.1602364719067175
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.323,
+          "p50": 0.495,
+          "p95": 0.961,
+          "p99": 3.427,
+          "max": 4.544,
+          "mean": 0.6311600000000002,
+          "sd": 0.5544387592672232
+        },
+        "requestsPerSecond": 647.6427439418455,
+        "unexpectedErrors": 0,
+        "requestBytes": 0,
+        "responseBytes": 2814400,
+        "largestRequestBytes": 0,
+        "largestResponseBytes": 28146,
+        "memory": {
+          "before": {
+            "rss": 115228672,
+            "heapUsed": 9514376,
+            "heapTotal": 14209024
+          },
+          "peak": {
+            "rss": 117587968,
+            "heapUsed": 11110024,
+            "heapTotal": 14471168
+          },
+          "after": {
+            "rss": 117587968,
+            "heapUsed": 10803888,
+            "heapTotal": 14471168
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 119688,
+          "system": 14842
+        },
+        "eventLoopUtilization": {
+          "idle": 10.21053999999998,
+          "active": 145.31963700091006,
+          "utilization": 0.9343501036461868
+        },
+        "eventLoopDelay": {
+          "samples": 12,
+          "p95Ms": 14.180351,
+          "maxMs": 17.924095
+        }
+      },
+      "writes": {
+        "httpMs": {
+          "n": 100,
+          "min": 3.5666849999997794,
+          "p50": 9.342575999999099,
+          "p95": 19.42501700000139,
+          "p99": 22.633041000000958,
+          "max": 23.409483999999793,
+          "mean": 10.0482281900001,
+          "sd": 5.092311646639164
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.666,
+          "p50": 1.124,
+          "p95": 2.895,
+          "p99": 3.979,
+          "max": 5.166,
+          "mean": 1.3304200000000004,
+          "sd": 0.7533800894581162
+        },
+        "requestsPerSecond": 480.4099257187303,
+        "unexpectedErrors": 0,
+        "requestBytes": 564956,
+        "responseBytes": 3742,
+        "largestRequestBytes": 5653,
+        "largestResponseBytes": 40,
+        "memory": {
+          "before": {
+            "rss": 118374400,
+            "heapUsed": 9506424,
+            "heapTotal": 14733312
+          },
+          "peak": {
+            "rss": 120733696,
+            "heapUsed": 11325336,
+            "heapTotal": 14995456
+          },
+          "after": {
+            "rss": 120733696,
+            "heapUsed": 10801736,
+            "heapTotal": 14995456
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 127772,
+          "system": 22694
+        },
+        "eventLoopUtilization": {
+          "idle": 2.0327560000000062,
+          "active": 206.9238139994564,
+          "utilization": 0.9902718732413855
+        },
+        "eventLoopDelay": {
+          "samples": 14,
+          "p95Ms": 19.693567,
+          "maxMs": 19.857407
+        }
+      },
+      "plan": [
+        "SEARCH r USING INDEX load_room_page (survey_id=? AND archived=? AND id>?)",
+        "SEARCH rr USING INDEX sqlite_autoindex_room_revisions_2 (room_id=? AND room_version=? AND survey_id=?)"
+      ],
+      "integrity": "ok",
+      "foreignKeyErrors": 0,
+      "acknowledgedWritesVerified": 111,
+      "controlResponses": 11
+    }
+  ],
+  "exploratory": {
+    "corpus": {
+      "visits": 200,
+      "rooms": 2000,
+      "revisions": 23600,
+      "snapshotBytes": 131338800,
+      "largestSnapshotBytes": 415147
+    },
+    "series": {
+      "variant": "stress",
+      "repetition": 1,
+      "sessions": 10,
+      "reads": {
+        "httpMs": {
+          "n": 100,
+          "min": 1.983632999999827,
+          "p50": 18.143220000001747,
+          "p95": 45.90270199999941,
+          "p99": 52.52382299999954,
+          "max": 57.15389000000141,
+          "mean": 20.14544428999998,
+          "sd": 11.768646320422377
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.3,
+          "p50": 0.639,
+          "p95": 3.019,
+          "p99": 4.002,
+          "max": 6.543,
+          "mean": 0.9404000000000002,
+          "sd": 0.9047756237282973
+        },
+        "requestsPerSecond": 434.50640619733946,
+        "unexpectedErrors": 0,
+        "requestBytes": 0,
+        "responseBytes": 3224000,
+        "largestRequestBytes": 0,
+        "largestResponseBytes": 437742,
+        "memory": {
+          "before": {
+            "rss": 115302400,
+            "heapUsed": 9954640,
+            "heapTotal": 13946880
+          },
+          "peak": {
+            "rss": 120283136,
+            "heapUsed": 12999376,
+            "heapTotal": 16703488
+          },
+          "after": {
+            "rss": 118681600,
+            "heapUsed": 10996368,
+            "heapTotal": 14995456
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 184837,
+          "system": 40617
+        },
+        "eventLoopUtilization": {
+          "idle": 24.55554099999995,
+          "active": 206.73261099993556,
+          "utilization": 0.8938313926257373
+        },
+        "eventLoopDelay": {
+          "samples": 13,
+          "p95Ms": 27.000831,
+          "maxMs": 34.013183
+        }
+      },
+      "writes": {
+        "httpMs": {
+          "n": 100,
+          "min": 6.615172000001621,
+          "p50": 41.1203600000008,
+          "p95": 92.89528399999836,
+          "p99": 125.24654699999883,
+          "max": 148.65192899999965,
+          "mean": 46.31954812999993,
+          "sd": 25.27691242738316
+        },
+        "storeMs": {
+          "n": 100,
+          "min": 0.994,
+          "p50": 2.606,
+          "p95": 10.192,
+          "p99": 11.498,
+          "max": 12.085,
+          "mean": 3.47503,
+          "sd": 2.6394253906921294
+        },
+        "requestsPerSecond": 189.27988213314583,
+        "unexpectedErrors": 0,
+        "requestBytes": 974550,
+        "responseBytes": 3737,
+        "largestRequestBytes": 415248,
+        "largestResponseBytes": 40,
+        "memory": {
+          "before": {
+            "rss": 119468032,
+            "heapUsed": 9461800,
+            "heapTotal": 14995456
+          },
+          "peak": {
+            "rss": 124841984,
+            "heapUsed": 12949216,
+            "heapTotal": 16662528
+          },
+          "after": {
+            "rss": 123207680,
+            "heapUsed": 10492992,
+            "heapTotal": 14995456
+          }
+        },
+        "cpuMicroseconds": {
+          "user": 259886,
+          "system": 63424
+        },
+        "eventLoopUtilization": {
+          "idle": 14.28285100000005,
+          "active": 517.1244519998689,
+          "utilization": 0.9731225918060001
+        },
+        "eventLoopDelay": {
+          "samples": 11,
+          "p95Ms": 55.574527,
+          "maxMs": 78.249983
+        }
+      },
+      "plan": [
+        "SEARCH r USING INDEX load_room_page (survey_id=? AND archived=? AND id>?)",
+        "SEARCH rr USING INDEX sqlite_autoindex_room_revisions_2 (room_id=? AND room_version=? AND survey_id=?)"
+      ],
+      "integrity": "ok",
+      "foreignKeyErrors": 0,
+      "acknowledgedWritesVerified": 112,
+      "controlResponses": 14,
+      "busyRecovered": true
+    }
+  },
+  "rawLatencySha256": "497e1fdbdc266bb68d7d74b0bfd956027e4b2215dc1a6c1ad2862084d98c2543",
+  "thresholdMet": true
+}

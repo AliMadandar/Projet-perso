@@ -1,0 +1,2058 @@
+{
+  "summary": {
+    "experiment": "EXP-014",
+    "source": "SYNTHETIC",
+    "node": "v24.22.3",
+    "sqlite": "3.54.1",
+    "os": "linux",
+    "arch": "x64",
+    "commercialCommit": "890156e264a21f5fb2480cc4578f6efa0ac4a0b2",
+    "baseRevision": "1754e0f2aa07c7ec537bc7cf34a7a08d96cf7c6a",
+    "fixtures": {
+      "DS08": "11bc1796dbeb64b35e91e3873ed126f817fcae24e186b5768a770698019869f0",
+      "DS12": "6b61e9a224db112bca9c5dfb8770f16c097bd85da0d0fc8a6960d49a80c39e16"
+    },
+    "experimentSources": {
+      "scripts/restore-experiment.mjs": "ad29d791cf4238f0c38f170a3422bd93f7a3a6dde5a6afea00379b2c4416de32",
+      "scripts/restore-fixture.mjs": "ad14f7c8a817141c9135879d31eddf4d57423e0a44f4c407ea469788f041fb27",
+      "experiments/EXP-014-writer-guard.sql": "a55e84ad78fd93ae50e9b715026eb696d512d30c0427b5b5c74c08ab1e661519"
+    },
+    "status": "PASS",
+    "repetitions": 3,
+    "doubleStartupIdempotent": true,
+    "ddlFaultRolledBack": true,
+    "legacyWritesBlocked": true,
+    "maxVerifiedRestoreMs": 426.332819,
+    "maxObservedBackupAgeMs": 4,
+    "liveBackupsIncludingConcurrentWrite": 3
+  },
+  "blank": {
+    "schemaSha256": "6c710915d6ff51467bd756c109787b3bd518d32a7ce53d53aaadc1c17e8d5b34",
+    "tableSha256": "b25d31426c26ade4dc9523f95165d6e6a956ce11c11e4081a73381e659483b69",
+    "tables": {
+      "customers": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "delivery_queue": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "documents": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "events": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "invoices": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "mail_actions": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "measure_links": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "meter_requests": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "migrations": {
+        "count": 11,
+        "sha256": "56401a20c50f954208e1ec2868d5f6c181347100f0d877eec6e9999c7b894c7e"
+      },
+      "prices": {
+        "count": 8,
+        "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+      },
+      "public_links": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "quote_profiles": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "quotes": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "receipts": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "reminders": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "replies": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "revisions": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "room_revisions": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "rooms": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "services": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "sessions": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "settings": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "settlements": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "signatures": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "sqlite_sequence": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "survey_documents": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "surveys": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "users": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "migrations": [
+      "001-initial.sql",
+      "002-workspace.sql",
+      "003-sharing.sql",
+      "004-revisions.sql",
+      "005-notifications.sql",
+      "006-domain-presets.sql",
+      "007-correspondance.sql",
+      "008-chantier.sql",
+      "009-exp009-private.sql",
+      "010-exp009-revisions.sql",
+      "011-exp014-writer-guard.sql"
+    ],
+    "integrity": "ok",
+    "foreignKeysEnabled": true,
+    "foreignKeyErrors": 0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "before": {
+        "schemaSha256": "d88db97142ae2c692f76c106e41b9b8076467382d3d70990463cccfc8d9e830c",
+        "tableSha256": "bce46098b0759f5c5968a35c5f25828d7b06173b707b99a4e8946160ff8333e4",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 2,
+            "sha256": "20ccf9c7ddf7c9d783c867f1b0bc649d785404cd1764e21f96ece67d688a9a72"
+          },
+          "events": {
+            "count": 8,
+            "sha256": "4dbb09548cc18cd2fe0b99815ecabeb593d9376b1eb9f53cdb724dfb1cb528a0"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "migrations": {
+            "count": 8,
+            "sha256": "0039fbada3c336046213d5b387e0a642b6e1f35db5129077eb7ad6358d563df6"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 1,
+            "sha256": "0c118d309fe4f6705ceecc0ba89ed9beb29d51636f6ab8df79fce8514c4da24b"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 1,
+            "sha256": "19c871cd1031777dd3ef3ea2840aeeece9478b849ebef49ab4c060d2f98766d4"
+          },
+          "revisions": {
+            "count": 6,
+            "sha256": "d0be2ce9cb67dee43e84ac836afec769271a3677149aa1114fcd762a1802437d"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 1,
+            "sha256": "34d17b7379f959aa9890586cb3f8252da23a807ebfa62c609395d7f925f95fda"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "4feeea2971cf7e56716b87245e408df06e05a54518778e2e5c0b61761389599c"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "c09105d0d6cd2f2200c88dd38f307b94ada2dc341f5e3767934e8911676ac423"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "migrationRollback": {
+        "schemaSha256": "d88db97142ae2c692f76c106e41b9b8076467382d3d70990463cccfc8d9e830c",
+        "tableSha256": "bce46098b0759f5c5968a35c5f25828d7b06173b707b99a4e8946160ff8333e4",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 2,
+            "sha256": "20ccf9c7ddf7c9d783c867f1b0bc649d785404cd1764e21f96ece67d688a9a72"
+          },
+          "events": {
+            "count": 8,
+            "sha256": "4dbb09548cc18cd2fe0b99815ecabeb593d9376b1eb9f53cdb724dfb1cb528a0"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "migrations": {
+            "count": 8,
+            "sha256": "0039fbada3c336046213d5b387e0a642b6e1f35db5129077eb7ad6358d563df6"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 1,
+            "sha256": "0c118d309fe4f6705ceecc0ba89ed9beb29d51636f6ab8df79fce8514c4da24b"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 1,
+            "sha256": "19c871cd1031777dd3ef3ea2840aeeece9478b849ebef49ab4c060d2f98766d4"
+          },
+          "revisions": {
+            "count": 6,
+            "sha256": "d0be2ce9cb67dee43e84ac836afec769271a3677149aa1114fcd762a1802437d"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 1,
+            "sha256": "34d17b7379f959aa9890586cb3f8252da23a807ebfa62c609395d7f925f95fda"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "4feeea2971cf7e56716b87245e408df06e05a54518778e2e5c0b61761389599c"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "c09105d0d6cd2f2200c88dd38f307b94ada2dc341f5e3767934e8911676ac423"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "migration": {
+        "schemaSha256": "6c710915d6ff51467bd756c109787b3bd518d32a7ce53d53aaadc1c17e8d5b34",
+        "tableSha256": "33689e58be31d9d19686edb17971d4c5cb23b600b344e990ce087ea0ac82899d",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 2,
+            "sha256": "20ccf9c7ddf7c9d783c867f1b0bc649d785404cd1764e21f96ece67d688a9a72"
+          },
+          "events": {
+            "count": 8,
+            "sha256": "4dbb09548cc18cd2fe0b99815ecabeb593d9376b1eb9f53cdb724dfb1cb528a0"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "measure_links": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "meter_requests": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "migrations": {
+            "count": 11,
+            "sha256": "56401a20c50f954208e1ec2868d5f6c181347100f0d877eec6e9999c7b894c7e"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 1,
+            "sha256": "0c118d309fe4f6705ceecc0ba89ed9beb29d51636f6ab8df79fce8514c4da24b"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 1,
+            "sha256": "19c871cd1031777dd3ef3ea2840aeeece9478b849ebef49ab4c060d2f98766d4"
+          },
+          "revisions": {
+            "count": 6,
+            "sha256": "d0be2ce9cb67dee43e84ac836afec769271a3677149aa1114fcd762a1802437d"
+          },
+          "room_revisions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "rooms": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 1,
+            "sha256": "34d17b7379f959aa9890586cb3f8252da23a807ebfa62c609395d7f925f95fda"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "4feeea2971cf7e56716b87245e408df06e05a54518778e2e5c0b61761389599c"
+          },
+          "survey_documents": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "surveys": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "c09105d0d6cd2f2200c88dd38f307b94ada2dc341f5e3767934e8911676ac423"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql",
+          "009-exp009-private.sql",
+          "010-exp009-revisions.sql",
+          "011-exp014-writer-guard.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "sameSecondStartup": true,
+      "legacyBeforeLinkWritable": true,
+      "legacyAfterLinkDocumentWritesBlocked": 4,
+      "postFailure": {
+        "schemaSha256": "6c710915d6ff51467bd756c109787b3bd518d32a7ce53d53aaadc1c17e8d5b34",
+        "tableSha256": "cdd551191d4e2ca13837a91dbaa67076be7413ecdc7a256c616210a860f961c8",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 4,
+            "sha256": "68f85a16b9740e23cafc7f5179bbea81e04cae7361c693280a2c7f34b391bb80"
+          },
+          "events": {
+            "count": 14,
+            "sha256": "7e3dc23f659843d33c9a46bbe803d147f473cd4a1905fc5c2300f63a0b049cab"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "measure_links": {
+            "count": 5,
+            "sha256": "c82568a3b2c3f50cd24362ee35468d415144a6e7e20b5fae6ab2ed7d3f808653"
+          },
+          "meter_requests": {
+            "count": 2,
+            "sha256": "4a8b962568d6871c0ef3482955a03deb40e473422e8619ef18479bf26f462e08"
+          },
+          "migrations": {
+            "count": 11,
+            "sha256": "56401a20c50f954208e1ec2868d5f6c181347100f0d877eec6e9999c7b894c7e"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 2,
+            "sha256": "2a999b0f03ea56c22b45cfac2e8ea9e847e2e4f504042d90244ac6c5dfe81113"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 2,
+            "sha256": "36c0431d6227e82a92b41268d08b54582e212516bdb654d532f1c19d99cb6102"
+          },
+          "revisions": {
+            "count": 11,
+            "sha256": "220f28eea227672acd55f9c35ecae0eaa8966fbec32f5a669cbc732c94ff7e69"
+          },
+          "room_revisions": {
+            "count": 2,
+            "sha256": "6b2741068a158944f3ad7fd8d0415d58bf8d87dea7194be7e16dcdcd310305f7"
+          },
+          "rooms": {
+            "count": 1,
+            "sha256": "67424352d5f912ea0cba1d57fd7f937e2daa7b7153e9a6c00cae6c7727f882ae"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 2,
+            "sha256": "03f6bd9d836595866473bbe16c2f3041decf60006429327a53586328bcf8fcbd"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "89254b0d59f8f282880310b3848e62bee10d168c337e2fd48cf0b973d0cae3ab"
+          },
+          "survey_documents": {
+            "count": 5,
+            "sha256": "39028161c38e1517347a014dd40843531d2e8f5b0d97d46d69b7a6da11685d93"
+          },
+          "surveys": {
+            "count": 1,
+            "sha256": "7a647964bffa2a2992df3a8952778917f7165cf07308be7907d983b1ac71e0a8"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "c09105d0d6cd2f2200c88dd38f307b94ada2dc341f5e3767934e8911676ac423"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql",
+          "009-exp009-private.sql",
+          "010-exp009-revisions.sql",
+          "011-exp014-writer-guard.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "liveSnapshot": {
+        "schemaSha256": "6c710915d6ff51467bd756c109787b3bd518d32a7ce53d53aaadc1c17e8d5b34",
+        "tableSha256": "9b94f22f714ff79919a3c64f79b47d430fcfa13d879642892a5c6068d6b1beca",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 4,
+            "sha256": "46a555cd4fce9f7f58c79eb9004fbf87fff25bb432a77bdbc0ecaaa11003db89"
+          },
+          "events": {
+            "count": 15,
+            "sha256": "d3e5c23a0209221a42cfc3d523334cc7e758bf5c53b447fcac393ba9c77f4dfa"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "measure_links": {
+            "count": 6,
+            "sha256": "00ecd60f3e77832d47b65aeb1563782328413247421d822b4f16aeca4d3216cf"
+          },
+          "meter_requests": {
+            "count": 3,
+            "sha256": "211f837221a27516af2661f262a25cb618a776da19d00ed86591c430aa966527"
+          },
+          "migrations": {
+            "count": 11,
+            "sha256": "56401a20c50f954208e1ec2868d5f6c181347100f0d877eec6e9999c7b894c7e"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 2,
+            "sha256": "2a999b0f03ea56c22b45cfac2e8ea9e847e2e4f504042d90244ac6c5dfe81113"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 2,
+            "sha256": "36c0431d6227e82a92b41268d08b54582e212516bdb654d532f1c19d99cb6102"
+          },
+          "revisions": {
+            "count": 12,
+            "sha256": "d863f12d3e24f47b7e322832fa90266006944bb2976e79e4faaa4c596170c7d8"
+          },
+          "room_revisions": {
+            "count": 2,
+            "sha256": "6b2741068a158944f3ad7fd8d0415d58bf8d87dea7194be7e16dcdcd310305f7"
+          },
+          "rooms": {
+            "count": 1,
+            "sha256": "67424352d5f912ea0cba1d57fd7f937e2daa7b7153e9a6c00cae6c7727f882ae"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 2,
+            "sha256": "03f6bd9d836595866473bbe16c2f3041decf60006429327a53586328bcf8fcbd"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "7fe5eac06e07ebdcb78451bbcb7aca621722d7c09b4ad9f4852f049f3b4a9404"
+          },
+          "survey_documents": {
+            "count": 6,
+            "sha256": "2c5b7ea7b5010dc345b5d5604e4e08a1299d32e647ac07e09028e888bdc4f178"
+          },
+          "surveys": {
+            "count": 1,
+            "sha256": "7a647964bffa2a2992df3a8952778917f7165cf07308be7907d983b1ac71e0a8"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "c09105d0d6cd2f2200c88dd38f307b94ada2dc341f5e3767934e8911676ac423"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql",
+          "009-exp009-private.sql",
+          "010-exp009-revisions.sql",
+          "011-exp014-writer-guard.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "pagesAtWrite": 66,
+      "backupIncludesWrite": true,
+      "verifiedRestoreMs": 426.332819,
+      "liveRestoreVerifiedMs": 322.60471000000007,
+      "restoreAgeMs": 4,
+      "oldSignedProofMatches": true,
+      "linkedSignedProofMatches": true,
+      "savedReceiptReplayed": true,
+      "legacyClientBlocked": true
+    },
+    {
+      "run": 2,
+      "before": {
+        "schemaSha256": "d88db97142ae2c692f76c106e41b9b8076467382d3d70990463cccfc8d9e830c",
+        "tableSha256": "be16c5e683c357278e105aa43dc071e886cb7649ddb708b9edabf13c2ba76219",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 2,
+            "sha256": "bc1e2779927ef9cd5569e3931d9eba44107b1c144b8511da650b345130390661"
+          },
+          "events": {
+            "count": 8,
+            "sha256": "0f6cfbef71684ae0fcd954f4131a3430d3517d3293279e18873e8814db45db7e"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "migrations": {
+            "count": 8,
+            "sha256": "0039fbada3c336046213d5b387e0a642b6e1f35db5129077eb7ad6358d563df6"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 1,
+            "sha256": "7453457dcd5e4092c04940663d6ca13f6d94bf61990d0de1d2ac2ff6ba9fa8c6"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 1,
+            "sha256": "875c030bf2876e6b8724a7aacef0a2953ced641e13833d6d645fc307a52ccd30"
+          },
+          "revisions": {
+            "count": 6,
+            "sha256": "2ffafd2258e9da75705a38ad2c84513374aee171ac17a43fe3e75340e4f62e52"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 1,
+            "sha256": "77226122249a3052347c67c2ccb086cf84199dcfa72f969559510536e911b77a"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "4feeea2971cf7e56716b87245e408df06e05a54518778e2e5c0b61761389599c"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "82d5fa864f5a703149482d6f95a2366e0460e63dbbada8fb008d36b0725282af"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "migrationRollback": {
+        "schemaSha256": "d88db97142ae2c692f76c106e41b9b8076467382d3d70990463cccfc8d9e830c",
+        "tableSha256": "be16c5e683c357278e105aa43dc071e886cb7649ddb708b9edabf13c2ba76219",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 2,
+            "sha256": "bc1e2779927ef9cd5569e3931d9eba44107b1c144b8511da650b345130390661"
+          },
+          "events": {
+            "count": 8,
+            "sha256": "0f6cfbef71684ae0fcd954f4131a3430d3517d3293279e18873e8814db45db7e"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "migrations": {
+            "count": 8,
+            "sha256": "0039fbada3c336046213d5b387e0a642b6e1f35db5129077eb7ad6358d563df6"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 1,
+            "sha256": "7453457dcd5e4092c04940663d6ca13f6d94bf61990d0de1d2ac2ff6ba9fa8c6"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 1,
+            "sha256": "875c030bf2876e6b8724a7aacef0a2953ced641e13833d6d645fc307a52ccd30"
+          },
+          "revisions": {
+            "count": 6,
+            "sha256": "2ffafd2258e9da75705a38ad2c84513374aee171ac17a43fe3e75340e4f62e52"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 1,
+            "sha256": "77226122249a3052347c67c2ccb086cf84199dcfa72f969559510536e911b77a"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "4feeea2971cf7e56716b87245e408df06e05a54518778e2e5c0b61761389599c"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "82d5fa864f5a703149482d6f95a2366e0460e63dbbada8fb008d36b0725282af"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "migration": {
+        "schemaSha256": "6c710915d6ff51467bd756c109787b3bd518d32a7ce53d53aaadc1c17e8d5b34",
+        "tableSha256": "d3fa0b55a017b5753ac6b941e347792e43d9929d0f3aff79857e0ac9930b2dc2",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 2,
+            "sha256": "bc1e2779927ef9cd5569e3931d9eba44107b1c144b8511da650b345130390661"
+          },
+          "events": {
+            "count": 8,
+            "sha256": "0f6cfbef71684ae0fcd954f4131a3430d3517d3293279e18873e8814db45db7e"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "measure_links": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "meter_requests": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "migrations": {
+            "count": 11,
+            "sha256": "56401a20c50f954208e1ec2868d5f6c181347100f0d877eec6e9999c7b894c7e"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 1,
+            "sha256": "7453457dcd5e4092c04940663d6ca13f6d94bf61990d0de1d2ac2ff6ba9fa8c6"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 1,
+            "sha256": "875c030bf2876e6b8724a7aacef0a2953ced641e13833d6d645fc307a52ccd30"
+          },
+          "revisions": {
+            "count": 6,
+            "sha256": "2ffafd2258e9da75705a38ad2c84513374aee171ac17a43fe3e75340e4f62e52"
+          },
+          "room_revisions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "rooms": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 1,
+            "sha256": "77226122249a3052347c67c2ccb086cf84199dcfa72f969559510536e911b77a"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "4feeea2971cf7e56716b87245e408df06e05a54518778e2e5c0b61761389599c"
+          },
+          "survey_documents": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "surveys": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "82d5fa864f5a703149482d6f95a2366e0460e63dbbada8fb008d36b0725282af"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql",
+          "009-exp009-private.sql",
+          "010-exp009-revisions.sql",
+          "011-exp014-writer-guard.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "sameSecondStartup": true,
+      "legacyBeforeLinkWritable": true,
+      "legacyAfterLinkDocumentWritesBlocked": 4,
+      "postFailure": {
+        "schemaSha256": "6c710915d6ff51467bd756c109787b3bd518d32a7ce53d53aaadc1c17e8d5b34",
+        "tableSha256": "71c606ca8ac9c47eef7a61577b92fff1642e089c915c5fe33b5093dd737dc962",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 4,
+            "sha256": "509401f206364b45c6847543be6f47d3b42b776e9482536bd0eba1989ca0f556"
+          },
+          "events": {
+            "count": 14,
+            "sha256": "7d0a4bfc2f90f627cfed4ece8999775c2b6582ca94fcadc65edcf4d067b345d7"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "measure_links": {
+            "count": 5,
+            "sha256": "1575f7cd9b129726562c46c9c4c9a0ee016f490285bb6b44161a2bb36fd13689"
+          },
+          "meter_requests": {
+            "count": 2,
+            "sha256": "e06bba44feae1bf51f491c5e50704d489053b9623dfed740283a54e3f24ebfbb"
+          },
+          "migrations": {
+            "count": 11,
+            "sha256": "56401a20c50f954208e1ec2868d5f6c181347100f0d877eec6e9999c7b894c7e"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 2,
+            "sha256": "7150e3a27b71184c7c6ec55b628d0fa764c835214c7d4778639fe667573f4044"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 2,
+            "sha256": "1408864878487297cfb2f2c157096b8a4303cefd44c4f4d263a6e69e5fcf8643"
+          },
+          "revisions": {
+            "count": 11,
+            "sha256": "c83dfea23d73795cd751e781c1bb8c76c7fa6b5413309e21b828dbd4ebbdbad8"
+          },
+          "room_revisions": {
+            "count": 2,
+            "sha256": "716843cd461c49c9b011e08b6ae5cd842c361c4b300598e6962b5fba1a44163a"
+          },
+          "rooms": {
+            "count": 1,
+            "sha256": "0cf470ad17527bd92e7c0f3febd44bfa8b1ac7341c2c25df00e7fcd52fc4cb0b"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 2,
+            "sha256": "11cc85c22dde3f93324ce18274c6d9dd9f6ad4a528fd22dcb5a176ef73b58a05"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "89254b0d59f8f282880310b3848e62bee10d168c337e2fd48cf0b973d0cae3ab"
+          },
+          "survey_documents": {
+            "count": 5,
+            "sha256": "839a6d14adc8253778586c403d127615586baf1b2ec64ea27f14910473cc9244"
+          },
+          "surveys": {
+            "count": 1,
+            "sha256": "e52dc31d584105205a279d9f7395f9759719b12b82f3cd05fa8f475e01629f80"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "82d5fa864f5a703149482d6f95a2366e0460e63dbbada8fb008d36b0725282af"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql",
+          "009-exp009-private.sql",
+          "010-exp009-revisions.sql",
+          "011-exp014-writer-guard.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "liveSnapshot": {
+        "schemaSha256": "6c710915d6ff51467bd756c109787b3bd518d32a7ce53d53aaadc1c17e8d5b34",
+        "tableSha256": "07b8344b0d9865c9b971776ebf9bb24380ba4f1fc111d77bea5ed324ab3cd7fe",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 4,
+            "sha256": "3f59b84596eac0aa4683bd0e2e01dc21537def17fa9d0397554958b315311796"
+          },
+          "events": {
+            "count": 15,
+            "sha256": "59b7cd3eaff44d020cdf207a8827870874b809a1d14eb4a2da3ea4d873a9db27"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "measure_links": {
+            "count": 6,
+            "sha256": "4db977628466a6f89430493dab5a887953d10bc9b2dee3cf48195a28e42ce60c"
+          },
+          "meter_requests": {
+            "count": 3,
+            "sha256": "c97efb984e6c9f69ebf40142e66e93ee13a612834d3502bd4b978237030a3389"
+          },
+          "migrations": {
+            "count": 11,
+            "sha256": "56401a20c50f954208e1ec2868d5f6c181347100f0d877eec6e9999c7b894c7e"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 2,
+            "sha256": "7150e3a27b71184c7c6ec55b628d0fa764c835214c7d4778639fe667573f4044"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 2,
+            "sha256": "1408864878487297cfb2f2c157096b8a4303cefd44c4f4d263a6e69e5fcf8643"
+          },
+          "revisions": {
+            "count": 12,
+            "sha256": "08f74ada96450bc6999e036cd9fd270d5c5db4e4cb4f84d36ac9bee44168b42f"
+          },
+          "room_revisions": {
+            "count": 2,
+            "sha256": "716843cd461c49c9b011e08b6ae5cd842c361c4b300598e6962b5fba1a44163a"
+          },
+          "rooms": {
+            "count": 1,
+            "sha256": "0cf470ad17527bd92e7c0f3febd44bfa8b1ac7341c2c25df00e7fcd52fc4cb0b"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 2,
+            "sha256": "11cc85c22dde3f93324ce18274c6d9dd9f6ad4a528fd22dcb5a176ef73b58a05"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "7fe5eac06e07ebdcb78451bbcb7aca621722d7c09b4ad9f4852f049f3b4a9404"
+          },
+          "survey_documents": {
+            "count": 6,
+            "sha256": "82d2794d694f55a2f33d507ce2ddf609d723c0ea729ec9851c61b6a4bc8469d8"
+          },
+          "surveys": {
+            "count": 1,
+            "sha256": "e52dc31d584105205a279d9f7395f9759719b12b82f3cd05fa8f475e01629f80"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "82d5fa864f5a703149482d6f95a2366e0460e63dbbada8fb008d36b0725282af"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql",
+          "009-exp009-private.sql",
+          "010-exp009-revisions.sql",
+          "011-exp014-writer-guard.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "pagesAtWrite": 66,
+      "backupIncludesWrite": true,
+      "verifiedRestoreMs": 264.7321490000004,
+      "liveRestoreVerifiedMs": 324.19336299999986,
+      "restoreAgeMs": 3,
+      "oldSignedProofMatches": true,
+      "linkedSignedProofMatches": true,
+      "savedReceiptReplayed": true,
+      "legacyClientBlocked": true
+    },
+    {
+      "run": 3,
+      "before": {
+        "schemaSha256": "d88db97142ae2c692f76c106e41b9b8076467382d3d70990463cccfc8d9e830c",
+        "tableSha256": "c24379ae0b449195513d3c72f6983956f94df5d3f3bf101d7d7dd8e8e3b305f4",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 2,
+            "sha256": "d46ec4cf8115347652935d83486f5964f7c41c9d06b99e2760b62aefa45c3b0b"
+          },
+          "events": {
+            "count": 8,
+            "sha256": "0dd0ce253668ff3c76f506c16fee5fdf3f835bfc67d4bf54dfe9a23881155fdd"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "migrations": {
+            "count": 8,
+            "sha256": "0039fbada3c336046213d5b387e0a642b6e1f35db5129077eb7ad6358d563df6"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 1,
+            "sha256": "337fcf2b675e012661bce1121a3f6de7badc2c39c21c109e77aa92a1b82e4645"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 1,
+            "sha256": "77358ff9b098e0f9b376f65d98216ca9c7fe93f5b4be89a5fa6723c43b186eb1"
+          },
+          "revisions": {
+            "count": 6,
+            "sha256": "61f62cfa9c16e93a72d75fb11609fc00c68807de51c9987207ef4c1792608e88"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 1,
+            "sha256": "9336552260112f39ba3eb8568fdadf6d354f384f2491d8f3ccd7867a09770e55"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "4feeea2971cf7e56716b87245e408df06e05a54518778e2e5c0b61761389599c"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "d9fdbf9211e87ecd0213c2ae33d308995b766b63873f90d99c975cf5b683803a"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "migrationRollback": {
+        "schemaSha256": "d88db97142ae2c692f76c106e41b9b8076467382d3d70990463cccfc8d9e830c",
+        "tableSha256": "c24379ae0b449195513d3c72f6983956f94df5d3f3bf101d7d7dd8e8e3b305f4",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 2,
+            "sha256": "d46ec4cf8115347652935d83486f5964f7c41c9d06b99e2760b62aefa45c3b0b"
+          },
+          "events": {
+            "count": 8,
+            "sha256": "0dd0ce253668ff3c76f506c16fee5fdf3f835bfc67d4bf54dfe9a23881155fdd"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "migrations": {
+            "count": 8,
+            "sha256": "0039fbada3c336046213d5b387e0a642b6e1f35db5129077eb7ad6358d563df6"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 1,
+            "sha256": "337fcf2b675e012661bce1121a3f6de7badc2c39c21c109e77aa92a1b82e4645"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 1,
+            "sha256": "77358ff9b098e0f9b376f65d98216ca9c7fe93f5b4be89a5fa6723c43b186eb1"
+          },
+          "revisions": {
+            "count": 6,
+            "sha256": "61f62cfa9c16e93a72d75fb11609fc00c68807de51c9987207ef4c1792608e88"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 1,
+            "sha256": "9336552260112f39ba3eb8568fdadf6d354f384f2491d8f3ccd7867a09770e55"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "4feeea2971cf7e56716b87245e408df06e05a54518778e2e5c0b61761389599c"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "d9fdbf9211e87ecd0213c2ae33d308995b766b63873f90d99c975cf5b683803a"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "migration": {
+        "schemaSha256": "6c710915d6ff51467bd756c109787b3bd518d32a7ce53d53aaadc1c17e8d5b34",
+        "tableSha256": "00628a957f428c2cad90593a0b380eefbf93a520866ca4bbc3edee5d9f2267ea",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 2,
+            "sha256": "d46ec4cf8115347652935d83486f5964f7c41c9d06b99e2760b62aefa45c3b0b"
+          },
+          "events": {
+            "count": 8,
+            "sha256": "0dd0ce253668ff3c76f506c16fee5fdf3f835bfc67d4bf54dfe9a23881155fdd"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "measure_links": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "meter_requests": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "migrations": {
+            "count": 11,
+            "sha256": "56401a20c50f954208e1ec2868d5f6c181347100f0d877eec6e9999c7b894c7e"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 1,
+            "sha256": "337fcf2b675e012661bce1121a3f6de7badc2c39c21c109e77aa92a1b82e4645"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 1,
+            "sha256": "77358ff9b098e0f9b376f65d98216ca9c7fe93f5b4be89a5fa6723c43b186eb1"
+          },
+          "revisions": {
+            "count": 6,
+            "sha256": "61f62cfa9c16e93a72d75fb11609fc00c68807de51c9987207ef4c1792608e88"
+          },
+          "room_revisions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "rooms": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 1,
+            "sha256": "9336552260112f39ba3eb8568fdadf6d354f384f2491d8f3ccd7867a09770e55"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "4feeea2971cf7e56716b87245e408df06e05a54518778e2e5c0b61761389599c"
+          },
+          "survey_documents": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "surveys": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "d9fdbf9211e87ecd0213c2ae33d308995b766b63873f90d99c975cf5b683803a"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql",
+          "009-exp009-private.sql",
+          "010-exp009-revisions.sql",
+          "011-exp014-writer-guard.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "sameSecondStartup": true,
+      "legacyBeforeLinkWritable": true,
+      "legacyAfterLinkDocumentWritesBlocked": 4,
+      "postFailure": {
+        "schemaSha256": "6c710915d6ff51467bd756c109787b3bd518d32a7ce53d53aaadc1c17e8d5b34",
+        "tableSha256": "cf77453ad1cc2ceda898846a8dc1a668dd88dbfcaf40495e7c98fe93d47fb401",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 4,
+            "sha256": "b06dc52da0d64925fb29dca6e28f34f721fa17250122bda9b3342fc952d2f81c"
+          },
+          "events": {
+            "count": 14,
+            "sha256": "ab89d2884619fec2243182a189d0520a9aa4a1c17209ede2e6991ebc0b4655d3"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "measure_links": {
+            "count": 5,
+            "sha256": "cccd7e2f153320a3d988f1ba94e202d70dda68b900c4ee8df105a8ec78e19008"
+          },
+          "meter_requests": {
+            "count": 2,
+            "sha256": "90bdb0c9ec7b6813db8758cd247731bf9d99eb1fb4bcee5659d423a7973c0cfb"
+          },
+          "migrations": {
+            "count": 11,
+            "sha256": "56401a20c50f954208e1ec2868d5f6c181347100f0d877eec6e9999c7b894c7e"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 2,
+            "sha256": "3041172accf37dfaf7a58a6293c7f1218335c1d61c03838a47dc4bcc7fc06ea1"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 2,
+            "sha256": "241e7153624e0b0a919dabb35c6c269d02911064c8eae1a9a8be751e14e399c0"
+          },
+          "revisions": {
+            "count": 11,
+            "sha256": "ea2f890160174d0afb270c612f24460200cd7a26717c1c8cc110382518986971"
+          },
+          "room_revisions": {
+            "count": 2,
+            "sha256": "d6437a11360d90f500e431c6bdaf205df9c96d7fefe6d78fec2f7b560d7e7403"
+          },
+          "rooms": {
+            "count": 1,
+            "sha256": "67ade91f7715dd5de2a8016d2c2bc54d6dab4fc84e9252c12480bd7dd08e2610"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 2,
+            "sha256": "6144f1fa26ee9a2f8716d0e4371d6ec908fb48099f7a4863492383f9ffcf60a1"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "89254b0d59f8f282880310b3848e62bee10d168c337e2fd48cf0b973d0cae3ab"
+          },
+          "survey_documents": {
+            "count": 5,
+            "sha256": "8371d41f12f0c9d70b11039cae6b951613c8dff25db2f26c23debcc71304f130"
+          },
+          "surveys": {
+            "count": 1,
+            "sha256": "fab7f12a745dfd82f27d0ed7985f43d363e34d5c4e305113d7c7765ea2f26865"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "d9fdbf9211e87ecd0213c2ae33d308995b766b63873f90d99c975cf5b683803a"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql",
+          "009-exp009-private.sql",
+          "010-exp009-revisions.sql",
+          "011-exp014-writer-guard.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "liveSnapshot": {
+        "schemaSha256": "6c710915d6ff51467bd756c109787b3bd518d32a7ce53d53aaadc1c17e8d5b34",
+        "tableSha256": "98b3b9cf7a92841cf4d706f37afe84484206faeff281ed5ab4623217c739fb6e",
+        "tables": {
+          "customers": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "delivery_queue": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "documents": {
+            "count": 4,
+            "sha256": "2c94c9bff02464c3fc67edf29689b19c0df3420b3b5c122e69225a1967395661"
+          },
+          "events": {
+            "count": 15,
+            "sha256": "61fff7d705e2ec7a1b728d7bc9de85fd6e5b0798253464ec4656ed998ffaae52"
+          },
+          "invoices": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "mail_actions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "measure_links": {
+            "count": 6,
+            "sha256": "edc8a265ce43a6331ced1dc2599ec8c70eaad44227634052bc7dc81f832dbb12"
+          },
+          "meter_requests": {
+            "count": 3,
+            "sha256": "2e764cbb76adb7742e7a3ea60d0473af6e41e297654bd4c01fedeb9c7df1a0ba"
+          },
+          "migrations": {
+            "count": 11,
+            "sha256": "56401a20c50f954208e1ec2868d5f6c181347100f0d877eec6e9999c7b894c7e"
+          },
+          "prices": {
+            "count": 8,
+            "sha256": "ab201f03bbb94b29b3d2f39f69b0c6ddf558338343458fc179aab662303d547e"
+          },
+          "public_links": {
+            "count": 2,
+            "sha256": "3041172accf37dfaf7a58a6293c7f1218335c1d61c03838a47dc4bcc7fc06ea1"
+          },
+          "quote_profiles": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "quotes": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reminders": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "replies": {
+            "count": 2,
+            "sha256": "241e7153624e0b0a919dabb35c6c269d02911064c8eae1a9a8be751e14e399c0"
+          },
+          "revisions": {
+            "count": 12,
+            "sha256": "227fab8ee7f2bc45fbffd860f26c430ed1ebbf9849e4f1c9be602d044f3845f4"
+          },
+          "room_revisions": {
+            "count": 2,
+            "sha256": "d6437a11360d90f500e431c6bdaf205df9c96d7fefe6d78fec2f7b560d7e7403"
+          },
+          "rooms": {
+            "count": 1,
+            "sha256": "67ade91f7715dd5de2a8016d2c2bc54d6dab4fc84e9252c12480bd7dd08e2610"
+          },
+          "services": {
+            "count": 82,
+            "sha256": "73a1613ddac156f712eaa668379e075bd157362a4601bef82347f9f06e37c661"
+          },
+          "sessions": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "settings": {
+            "count": 1,
+            "sha256": "c1f61634854d47e90096b2acc463e321eecf4b88043064c663586f0aab7965e3"
+          },
+          "settlements": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "signatures": {
+            "count": 2,
+            "sha256": "6144f1fa26ee9a2f8716d0e4371d6ec908fb48099f7a4863492383f9ffcf60a1"
+          },
+          "sqlite_sequence": {
+            "count": 1,
+            "sha256": "7fe5eac06e07ebdcb78451bbcb7aca621722d7c09b4ad9f4852f049f3b4a9404"
+          },
+          "survey_documents": {
+            "count": 6,
+            "sha256": "2bee21c39c8dae12c56ca24795e06396b4c60e2c7fa4c29dde867121d604dca2"
+          },
+          "surveys": {
+            "count": 1,
+            "sha256": "fab7f12a745dfd82f27d0ed7985f43d363e34d5c4e305113d7c7765ea2f26865"
+          },
+          "users": {
+            "count": 2,
+            "sha256": "d9fdbf9211e87ecd0213c2ae33d308995b766b63873f90d99c975cf5b683803a"
+          }
+        },
+        "migrations": [
+          "001-initial.sql",
+          "002-workspace.sql",
+          "003-sharing.sql",
+          "004-revisions.sql",
+          "005-notifications.sql",
+          "006-domain-presets.sql",
+          "007-correspondance.sql",
+          "008-chantier.sql",
+          "009-exp009-private.sql",
+          "010-exp009-revisions.sql",
+          "011-exp014-writer-guard.sql"
+        ],
+        "integrity": "ok",
+        "foreignKeysEnabled": true,
+        "foreignKeyErrors": 0
+      },
+      "pagesAtWrite": 66,
+      "backupIncludesWrite": true,
+      "verifiedRestoreMs": 300.90842599999996,
+      "liveRestoreVerifiedMs": 282.10706799999934,
+      "restoreAgeMs": 3,
+      "oldSignedProofMatches": true,
+      "linkedSignedProofMatches": true,
+      "savedReceiptReplayed": true,
+      "legacyClientBlocked": true
+    }
+  ]
+}

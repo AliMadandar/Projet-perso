@@ -79,6 +79,12 @@ Le banc reproduit les lectures paginées et l’enregistrement de snapshots vers
 
 Avec Node 24, Git et tar, lancer depuis ce dossier `node scripts/run-exp.mjs EXP-013 ./rejeu-exp-013 --seed 20261221`. [Protocole, mesures et limites](evidence/EXP-013/results.md)
 
+## EXP-014 · Migration, sauvegarde et restauration
+
+Le rejeu ajoute les migrations privées à une copie de Rivqo avec données fictives. Il vérifie le retour arrière sur erreur SQL, la sauvegarde de la base pendant une écriture et la relecture des devis signés et des reçus sur une instance restaurée.
+
+Depuis ce dossier, avec Node 24, Git et tar, lancer `node scripts/run-exp.mjs EXP-014 ./rejeu-exp-014 --test-db`. Le script crée ses bases temporaires dans le nouveau dossier de sortie. [Résultats et protocole](evidence/EXP-014/results.md)
+
 ## Rejouer
 
 Depuis ce dossier, avec Node 24 et sans dépendance npm supplémentaire, exécuter les commandes suivantes. Le dernier argument du runner désigne un nouveau dossier dont le parent existe. Il conserve les entrées générées, les observations et leurs empreintes.

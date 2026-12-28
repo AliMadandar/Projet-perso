@@ -1,0 +1,4 @@
+base vierge migrée: integrity_check=ok / foreign_key_check=0
+run 1: base historique, rollback, migration, sauvegardes et restaurations vérifiés / FK=0
+run 2: base historique, rollback, migration, sauvegardes et restaurations vérifiés / FK=0
+run 3: base historique, rollback, migration, sauvegardes et restaurations vérifiés / FK=0

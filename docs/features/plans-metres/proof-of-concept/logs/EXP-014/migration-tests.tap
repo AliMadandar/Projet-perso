@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: la migration est atomique et le vrai serveur relit preuves, liens et reçus après restauration
+ok 1 - la migration est atomique et le vrai serveur relit preuves, liens et reçus après restauration
+  ---
+  duration_ms: 2095.922962
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2256.451379

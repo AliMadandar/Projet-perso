@@ -13,15 +13,17 @@ import { runAcquisitionExperiment } from './acquisition-experiment.mjs';
 import { seed as acquisitionSeed } from '../tests/acquisition-cases.mjs';
 import { runLoadExperiment } from './load-experiment.mjs';
 import { load } from './load-fixture.mjs';
+import { runRestoreExperiment } from './restore-experiment.mjs';
 
 const [id, output, setting, seed, ...extra] = process.argv.slice(2);
 const browserOption = id === 'EXP-009' && setting === '--browser' && !seed;
 const acquisitionOption = id === 'EXP-010' && setting === '--seed' && seed === String(acquisitionSeed);
 const loadOption = id === 'EXP-013' && setting === '--seed' && seed === String(load.seed);
+const restoreOption = id === 'EXP-014' && setting === '--test-db' && !seed;
 const noOptions = !setting && !seed;
-if (!['EXP-002', 'EXP-003', 'EXP-005', 'EXP-007', 'EXP-008', 'EXP-009', 'EXP-010', 'EXP-013'].includes(id) ||
-    !output || extra.length || !(noOptions || browserOption || acquisitionOption || loadOption) || process.versions.node.split('.')[0] !== '24') {
-  throw new Error('Node 24 requis. Usage : node scripts/run-exp.mjs EXP-002|EXP-003|EXP-005|EXP-007|EXP-008|EXP-009|EXP-010|EXP-013 <nouveau-dossier> [--browser | --seed 20261221]');
+if (!['EXP-002', 'EXP-003', 'EXP-005', 'EXP-007', 'EXP-008', 'EXP-009', 'EXP-010', 'EXP-013', 'EXP-014'].includes(id) ||
+    !output || extra.length || !(noOptions || browserOption || acquisitionOption || loadOption || restoreOption) || process.versions.node.split('.')[0] !== '24') {
+  throw new Error('Node 24 requis. Usage : node scripts/run-exp.mjs EXP-002|EXP-003|EXP-005|EXP-007|EXP-008|EXP-009|EXP-010|EXP-013|EXP-014 <nouveau-dossier> [--browser | --seed 20261221 | --test-db]');
 }
 const dir = resolve(output);
 mkdirSync(dir);
@@ -48,6 +50,8 @@ if (id === 'EXP-003') {
   console.log(JSON.stringify({ experiment: id, thresholdMet: summary.thresholdMet, series: ranges,
     stressBusyRecovered: summary.exploratory.series.busyRecovered }));
   if (!summary.thresholdMet) process.exitCode = 1;
+} else if (id === 'EXP-014') {
+  console.log(JSON.stringify(await runRestoreExperiment(dir)));
 } else {
   runTopology();
 }

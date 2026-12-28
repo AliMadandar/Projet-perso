@@ -1,0 +1,88 @@
+{
+  "auditedRevision": "2ad048c11c5c955941562b6023d4cc4ac3cdfdd6",
+  "commercialRevision": "890156e264a21f5fb2480cc4578f6efa0ac4a0b2",
+  "runtime": {
+    "node": "v24.22.3"
+  },
+  "ledger": {
+    "experiments": 15,
+    "executed": 13,
+    "statuses": {
+      "BLOCKED": 2,
+      "FAIL": 1,
+      "PARTIAL PASS": 6,
+      "PASS": 6
+    },
+    "hypothesesMapped": 23,
+    "corpusSha256": {
+      "datasets/DS-01.json": "7e01726f62a0a8c1065fe4249ada21239ba177f0f61925e209c4dccd67265530",
+      "datasets/DS-02.json": "28623e5b5460b9eff7ee2ea2d2aafef686e41411567a6eb64ae05bbd29e8cffb",
+      "datasets/DS-03.json": "41e33058a2338d2ac82bb1b474559fd2f17b3b540042a7168b292c09274ec027",
+      "datasets/DS-04.json": "79ccfbb4a67223093c43e05a97eba8a56e5bf402827323263f2ed4faf5e86577",
+      "datasets/DS-05.json": "e2e63fb9d1c6c4c0934c529aa16f421a8be9548ec138d1622e35d6dfe89c5e68",
+      "datasets/DS-06.json": "7fda67ccd7445f7c6b1f8f3a0b7239e27478c6d59d9bebb7ae0b410ca785b136",
+      "datasets/DS-07.json": "683441b834b76662d39dafe067b8ef8f0badbe140d771d873103d3e07d8b19bc",
+      "datasets/DS-08.json": "11bc1796dbeb64b35e91e3873ed126f817fcae24e186b5768a770698019869f0",
+      "datasets/DS-09.json": "adb08297372407a4b17af5226031a4a44f9e3786b12a3d0a3c4c5f801e0ddad8",
+      "datasets/DS-10.json": "21ca22687fc3674f8e54004062e78be239070fa1ac7358024384d8479daff6a8",
+      "datasets/DS-11.json": "732e82554cbc592bf772a993592f976f86f1b14f5491d65d9390bf7c99a335eb",
+      "datasets/DS-12.json": "6b61e9a224db112bca9c5dfb8770f16c097bd85da0d0fc8a6960d49a80c39e16",
+      "datasets/DS-13.json": "31f22e0308e8c95e67ebe3adbe49ae2425df9d64e42569000ee91b39a778d022"
+    },
+    "registeredProofSha256": {
+      "evidence/EXP-002/chromium.json": "5c11af2d6667dc71c9710798daf6f3ecb4c371a331d86d8866fc0149c60c99f7",
+      "evidence/EXP-003/decision.md": "1a74edec8e7cabc0fa2cfa953fe9cb84f33910d4a2a851117abb660e9d4f4eff",
+      "logs/EXP-001/baseline.tap": "3da696b21b07ba8b45050cb332136a59fbfb5e6d9bb174568935eb2934e452dd",
+      "results/EXP-001/commercial-witness.json": "02259e29e99799e6eb41a248411576ad4262ab019a05f7fc8a3981ea9dda2350",
+      "results/EXP-002/run-01/summary.json": "73e213cb63d6428d2d5ff87c0711dc3dacd617158593eb637950715d7d9dc7cb",
+      "results/EXP-003/run-02/grid-results.csv": "78feb2da5fe2393f85fb2a6adff47b3365d2b40d811a8a56b528d791838d99a5",
+      "results/EXP-004/browser/browser-summary.json": "ade3ced9291b960fc879bca71b00ef75cf1ce1ba8b420e639ca8e402f1f7eb75",
+      "results/EXP-004/run-01/summary.json": "197be18cff3db211d1a10d9bf958d2d1c2ce7f4976d82f71f5301d9916e4aa1d",
+      "results/EXP-005/run-01/parity-chromium.json": "45cd81742d61507afa0ea263b217ce3625ef804addcc1e0402f63b36a145d0eb",
+      "results/EXP-005/run-01/summary.json": "00cbae324524190012d9d3db41452e9cae70f2cdc463c6bf4001d817d2ea7021",
+      "results/EXP-006/run-01/actions.csv": "b2160c479ea19d9483d0d26541b77e9a9969edff34e24b19f1abd46860981eee",
+      "results/EXP-006/run-01/browser-summary.json": "2ba93b1f8d1200c3f9d5773b00752ed84b6724001e669ee9399e5d5319de9f51",
+      "results/EXP-007/run-01/browser-summary.json": "fb2d844ed036435c787e663cff2f8df420d903b802138108d62ac7530d872f2e",
+      "results/EXP-007/run-01/server-summary.json": "d7877d4803a8709db030d1585209945635604584c4747be0535b91cfc11ad1bc",
+      "results/EXP-008/run-01/summary.json": "dc7496e4c7abe77d201f25d2d37e155d2038964d09237ba40a348bb81eeec34b",
+      "results/EXP-008/run-01/transaction-results.csv": "f1b3b49d831ff40a36c113a4b86c0e84c9fb333ec0b9fc1077324c1630d620bf",
+      "results/EXP-009/run-01/proof-hashes.json": "3e62f4f3d09d213a0981be58a7fbe7c9485d364945e3ffbef88e51a0b167258c",
+      "results/EXP-009/run-01/summary.json": "8429b33ae30c37ba6dc2be70233911ba0bfdb4de426c250ab07bb7e78fa48529",
+      "results/EXP-010/run-01/browser-summary.json": "9a9f3c56225de7e7ca3440e68920d5253d1857950928d333bd360ee71a9c4071",
+      "results/EXP-010/run-01/summary.json": "aa45719b0ba6a6b4318008e8a592e20982a5b57e6e5cfc0441f4e1b9a65c3d19",
+      "results/EXP-013/run-01/raw-latency.csv": "497e1fdbdc266bb68d7d74b0bfd956027e4b2215dc1a6c1ad2862084d98c2543",
+      "results/EXP-013/run-01/stats.json": "4f863901cf56afd5bba74b3d3e88a2ebc98c3d77d4c67918107488586d376290",
+      "results/EXP-014/run-01/comparisons.json": "9a203cda060d608b137e2d86feeb594dfe9ab1397e9e2a57aacd65d32ff20195",
+      "results/EXP-014/run-01/restore-times.csv": "e31597653f29f9db4aee9facb79d29af402c22b622085e92c36fc439fc0fd3ec",
+      "results/EXP-015/run-01/DB-counts.json": "8d97fe587d3ab4093442602faf7ce0debf247088b5e1ca98b26289e67446d5a5",
+      "results/EXP-015/run-01/e2e-checklist.csv": "c9ee72777d9993e23f75cd002e1dc079fe773d3f9007be0bf284749d7c765ee6"
+    }
+  },
+  "geometry": {
+    "strictCases": 127,
+    "estimatePoliciesTested": 32,
+    "estimatePoliciesEligible": 0,
+    "quantityCases": 1055
+  },
+  "integrity": {
+    "simulatedShots": 50,
+    "offlineRecoveries": 10,
+    "rollbacks": 4,
+    "canaryChecks": 31,
+    "signedProofUnchanged": true
+  },
+  "operations": {
+    "standardHttpSamples": 1200,
+    "maximumLoadP95Ms": 42.021748999999545,
+    "verifiedRestores": 6,
+    "maximumVerifiedRestoreMs": 426.332819
+  },
+  "replay": {
+    "nodeTestsPassed": 273,
+    "nodeTapSha256": "0ebb7901f38a13afa91f4845689122de8395b1ffa506bf3c6ee1b83380b9dd22",
+    "chromiumReplayed": true,
+    "browserReplaySha256": "8d97fe587d3ab4093442602faf7ce0debf247088b5e1ca98b26289e67446d5a5",
+    "chromiumTouchP95Ms": 29.6,
+    "physicalIphoneEvidence": "pending"
+  }
+}

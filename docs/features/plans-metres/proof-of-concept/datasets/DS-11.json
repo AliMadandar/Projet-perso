@@ -1,0 +1,47 @@
+{
+  "dataset_id": "DS-11",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Qualification physique par profil",
+  "origin": "À collecter après accès et permission fabricant; aucun télémètre aujourd’hui",
+  "format": "fiche modèle + séries aveugles",
+  "cases": [
+    {
+      "id": "P-device",
+      "fields": [
+        "marque",
+        "reference",
+        "generation",
+        "firmware",
+        "OS",
+        "browser",
+        "mode",
+        "transport",
+        "rights",
+        "source_doc"
+      ],
+      "expected": "aucun profil qualifié sans fiche complète"
+    },
+    {
+      "id": "P-free",
+      "count": 20,
+      "distances_m": [
+        0.5,
+        1,
+        2,
+        3,
+        5
+      ],
+      "expected": "20/20 unités et finalités conformes affichage appareil; aucune confusion de cible"
+    },
+    {
+      "id": "P-guided",
+      "count": 50,
+      "expected": "0 saut, doublon, réutilisation mémoire ou événement tardif; sinon mode guidé indisponible"
+    },
+    {
+      "id": "P-two",
+      "expected": "2 profils de marques différentes testés indépendamment, corpus identique, états par mode/OS"
+    }
+  ]
+}

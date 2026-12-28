@@ -1,0 +1,1648 @@
+TAP version 13
+# Subtest: deux tirs de même longueur avec des identifiants distincts renseignent deux murs
+ok 1 - deux tirs de même longueur avec des identifiants distincts renseignent deux murs
+  ---
+  duration_ms: 7.777002
+  type: 'test'
+  ...
+# Subtest: l’armement exclut le tir précédent, les parasites et les distances invalides
+ok 2 - l’armement exclut le tir précédent, les parasites et les distances invalides
+  ---
+  duration_ms: 1.969403
+  type: 'test'
+  ...
+# Subtest: cinquante tirs synthétiques restent associés au mur armé
+ok 3 - cinquante tirs synthétiques restent associés au mur armé
+  ---
+  duration_ms: 1.503904
+  type: 'test'
+  ...
+# Subtest: G-L
+ok 4 - G-L
+  ---
+  duration_ms: 13.709918
+  type: 'test'
+  ...
+# Subtest: L-rentrant
+ok 5 - L-rentrant
+  ---
+  duration_ms: 0.283068
+  type: 'test'
+  ...
+# Subtest: G-R
+ok 6 - G-R
+  ---
+  duration_ms: 0.214958
+  type: 'test'
+  ...
+# Subtest: G-R-1
+ok 7 - G-R-1
+  ---
+  duration_ms: 0.929786
+  type: 'test'
+  ...
+# Subtest: G-R-negative
+ok 8 - G-R-negative
+  ---
+  duration_ms: 0.294686
+  type: 'test'
+  ...
+# Subtest: G-R-negative-variante
+ok 9 - G-R-negative-variante
+  ---
+  duration_ms: 0.125646
+  type: 'test'
+  ...
+# Subtest: G-L-2
+ok 10 - G-L-2
+  ---
+  duration_ms: 0.120579
+  type: 'test'
+  ...
+# Subtest: inconnue-par-axe
+ok 11 - inconnue-par-axe
+  ---
+  duration_ms: 0.103183
+  type: 'test'
+  ...
+# Subtest: G-cross
+ok 12 - G-cross
+  ---
+  duration_ms: 0.259214
+  type: 'test'
+  ...
+# Subtest: G-zero
+ok 13 - G-zero
+  ---
+  duration_ms: 0.392531
+  type: 'test'
+  ...
+# Subtest: fermeture-1-mm
+ok 14 - fermeture-1-mm
+  ---
+  duration_ms: 0.257031
+  type: 'test'
+  ...
+# Subtest: rebroussement
+ok 15 - rebroussement
+  ---
+  duration_ms: 0.13541
+  type: 'test'
+  ...
+# Subtest: contact-sans-croisement
+ok 16 - contact-sans-croisement
+  ---
+  duration_ms: 0.133588
+  type: 'test'
+  ...
+# Subtest: G-diag
+ok 17 - G-diag
+  ---
+  duration_ms: 0.595701
+  type: 'test'
+  ...
+# Subtest: triangle-1000
+ok 18 - triangle-1000
+  ---
+  duration_ms: 0.089162
+  type: 'test'
+  ...
+# Subtest: triangle-7000
+ok 19 - triangle-7000
+  ---
+  duration_ms: 0.073769
+  type: 'test'
+  ...
+# Subtest: triangle-8000
+ok 20 - triangle-8000
+  ---
+  duration_ms: 0.083924
+  type: 'test'
+  ...
+# Subtest: diagonale-exterieure
+ok 21 - diagonale-exterieure
+  ---
+  duration_ms: 0.064315
+  type: 'test'
+  ...
+# Subtest: diagonale-traverse-mur
+ok 22 - diagonale-traverse-mur
+  ---
+  duration_ms: 0.063183
+  type: 'test'
+  ...
+# Subtest: G-oblique
+ok 23 - G-oblique
+  ---
+  duration_ms: 0.038878
+  type: 'test'
+  ...
+# Subtest: longueur-0
+ok 24 - longueur-0
+  ---
+  duration_ms: 0.028802
+  type: 'test'
+  ...
+# Subtest: longueur--1
+ok 25 - longueur--1
+  ---
+  duration_ms: 0.030675
+  type: 'test'
+  ...
+# Subtest: longueur-0.1
+ok 26 - longueur-0.1
+  ---
+  duration_ms: 0.02679
+  type: 'test'
+  ...
+# Subtest: longueur-200001
+ok 27 - longueur-200001
+  ---
+  duration_ms: 0.185885
+  type: 'test'
+  ...
+# Subtest: longueur-NaN
+ok 28 - longueur-NaN
+  ---
+  duration_ms: 0.208128
+  type: 'test'
+  ...
+# Subtest: longueur-Infinity
+ok 29 - longueur-Infinity
+  ---
+  duration_ms: 0.224742
+  type: 'test'
+  ...
+# Subtest: longueur-3000
+ok 30 - longueur-3000
+  ---
+  duration_ms: 0.110003
+  type: 'test'
+  ...
+# Subtest: L-genere-0
+ok 31 - L-genere-0
+  ---
+  duration_ms: 0.544015
+  type: 'test'
+  ...
+# Subtest: L-genere-1
+ok 32 - L-genere-1
+  ---
+  duration_ms: 0.087319
+  type: 'test'
+  ...
+# Subtest: L-genere-2
+ok 33 - L-genere-2
+  ---
+  duration_ms: 0.071085
+  type: 'test'
+  ...
+# Subtest: L-genere-3
+ok 34 - L-genere-3
+  ---
+  duration_ms: 0.065477
+  type: 'test'
+  ...
+# Subtest: L-genere-4
+ok 35 - L-genere-4
+  ---
+  duration_ms: 0.109262
+  type: 'test'
+  ...
+# Subtest: L-genere-5
+ok 36 - L-genere-5
+  ---
+  duration_ms: 0.109642
+  type: 'test'
+  ...
+# Subtest: L-genere-6
+ok 37 - L-genere-6
+  ---
+  duration_ms: 0.288967
+  type: 'test'
+  ...
+# Subtest: L-genere-7
+ok 38 - L-genere-7
+  ---
+  duration_ms: 0.122821
+  type: 'test'
+  ...
+# Subtest: L-genere-8
+ok 39 - L-genere-8
+  ---
+  duration_ms: 0.072828
+  type: 'test'
+  ...
+# Subtest: L-genere-9
+ok 40 - L-genere-9
+  ---
+  duration_ms: 0.071576
+  type: 'test'
+  ...
+# Subtest: L-genere-10
+ok 41 - L-genere-10
+  ---
+  duration_ms: 0.070544
+  type: 'test'
+  ...
+# Subtest: L-genere-11
+ok 42 - L-genere-11
+  ---
+  duration_ms: 0.143272
+  type: 'test'
+  ...
+# Subtest: L-genere-12
+ok 43 - L-genere-12
+  ---
+  duration_ms: 0.113237
+  type: 'test'
+  ...
+# Subtest: L-genere-13
+ok 44 - L-genere-13
+  ---
+  duration_ms: 0.137163
+  type: 'test'
+  ...
+# Subtest: L-genere-14
+ok 45 - L-genere-14
+  ---
+  duration_ms: 0.113438
+  type: 'test'
+  ...
+# Subtest: L-genere-15
+ok 46 - L-genere-15
+  ---
+  duration_ms: 0.125085
+  type: 'test'
+  ...
+# Subtest: L-genere-16
+ok 47 - L-genere-16
+  ---
+  duration_ms: 0.161338
+  type: 'test'
+  ...
+# Subtest: L-genere-17
+ok 48 - L-genere-17
+  ---
+  duration_ms: 0.109281
+  type: 'test'
+  ...
+# Subtest: L-genere-18
+ok 49 - L-genere-18
+  ---
+  duration_ms: 0.171954
+  type: 'test'
+  ...
+# Subtest: L-genere-19
+ok 50 - L-genere-19
+  ---
+  duration_ms: 0.146126
+  type: 'test'
+  ...
+# Subtest: L-genere-20
+ok 51 - L-genere-20
+  ---
+  duration_ms: 0.160367
+  type: 'test'
+  ...
+# Subtest: L-genere-21
+ok 52 - L-genere-21
+  ---
+  duration_ms: 0.173016
+  type: 'test'
+  ...
+# Subtest: L-genere-22
+ok 53 - L-genere-22
+  ---
+  duration_ms: 0.156902
+  type: 'test'
+  ...
+# Subtest: L-genere-23
+ok 54 - L-genere-23
+  ---
+  duration_ms: 0.112516
+  type: 'test'
+  ...
+# Subtest: L-genere-24
+ok 55 - L-genere-24
+  ---
+  duration_ms: 0.107429
+  type: 'test'
+  ...
+# Subtest: L-genere-25
+ok 56 - L-genere-25
+  ---
+  duration_ms: 0.103253
+  type: 'test'
+  ...
+# Subtest: L-genere-26
+ok 57 - L-genere-26
+  ---
+  duration_ms: 0.10154
+  type: 'test'
+  ...
+# Subtest: L-genere-27
+ok 58 - L-genere-27
+  ---
+  duration_ms: 0.238693
+  type: 'test'
+  ...
+# Subtest: L-genere-28
+ok 59 - L-genere-28
+  ---
+  duration_ms: 0.152605
+  type: 'test'
+  ...
+# Subtest: L-genere-29
+ok 60 - L-genere-29
+  ---
+  duration_ms: 0.120559
+  type: 'test'
+  ...
+# Subtest: L-genere-30
+ok 61 - L-genere-30
+  ---
+  duration_ms: 0.126467
+  type: 'test'
+  ...
+# Subtest: L-genere-31
+ok 62 - L-genere-31
+  ---
+  duration_ms: 0.093438
+  type: 'test'
+  ...
+# Subtest: L-genere-32
+ok 63 - L-genere-32
+  ---
+  duration_ms: 0.111525
+  type: 'test'
+  ...
+# Subtest: L-genere-33
+ok 64 - L-genere-33
+  ---
+  duration_ms: 0.110854
+  type: 'test'
+  ...
+# Subtest: L-genere-34
+ok 65 - L-genere-34
+  ---
+  duration_ms: 0.125286
+  type: 'test'
+  ...
+# Subtest: L-genere-35
+ok 66 - L-genere-35
+  ---
+  duration_ms: 0.104895
+  type: 'test'
+  ...
+# Subtest: L-genere-36
+ok 67 - L-genere-36
+  ---
+  duration_ms: 0.228889
+  type: 'test'
+  ...
+# Subtest: L-genere-37
+ok 68 - L-genere-37
+  ---
+  duration_ms: 0.190542
+  type: 'test'
+  ...
+# Subtest: L-genere-38
+ok 69 - L-genere-38
+  ---
+  duration_ms: 0.131404
+  type: 'test'
+  ...
+# Subtest: L-genere-39
+ok 70 - L-genere-39
+  ---
+  duration_ms: 0.109482
+  type: 'test'
+  ...
+# Subtest: L-genere-40
+ok 71 - L-genere-40
+  ---
+  duration_ms: 0.107448
+  type: 'test'
+  ...
+# Subtest: L-genere-41
+ok 72 - L-genere-41
+  ---
+  duration_ms: 0.135411
+  type: 'test'
+  ...
+# Subtest: L-genere-42
+ok 73 - L-genere-42
+  ---
+  duration_ms: 0.146747
+  type: 'test'
+  ...
+# Subtest: L-genere-43
+ok 74 - L-genere-43
+  ---
+  duration_ms: 0.129101
+  type: 'test'
+  ...
+# Subtest: L-genere-44
+ok 75 - L-genere-44
+  ---
+  duration_ms: 0.112587
+  type: 'test'
+  ...
+# Subtest: L-genere-45
+ok 76 - L-genere-45
+  ---
+  duration_ms: 0.105737
+  type: 'test'
+  ...
+# Subtest: L-genere-46
+ok 77 - L-genere-46
+  ---
+  duration_ms: 0.098456
+  type: 'test'
+  ...
+# Subtest: L-genere-47
+ok 78 - L-genere-47
+  ---
+  duration_ms: 0.102521
+  type: 'test'
+  ...
+# Subtest: L-genere-48
+ok 79 - L-genere-48
+  ---
+  duration_ms: 0.099988
+  type: 'test'
+  ...
+# Subtest: L-genere-49
+ok 80 - L-genere-49
+  ---
+  duration_ms: 0.107989
+  type: 'test'
+  ...
+# Subtest: L-genere-50
+ok 81 - L-genere-50
+  ---
+  duration_ms: 0.110574
+  type: 'test'
+  ...
+# Subtest: L-genere-51
+ok 82 - L-genere-51
+  ---
+  duration_ms: 0.08107
+  type: 'test'
+  ...
+# Subtest: L-genere-52
+ok 83 - L-genere-52
+  ---
+  duration_ms: 0.170011
+  type: 'test'
+  ...
+# Subtest: L-genere-53
+ok 84 - L-genere-53
+  ---
+  duration_ms: 0.124584
+  type: 'test'
+  ...
+# Subtest: L-genere-54
+ok 85 - L-genere-54
+  ---
+  duration_ms: 3.141266
+  type: 'test'
+  ...
+# Subtest: L-genere-55
+ok 86 - L-genere-55
+  ---
+  duration_ms: 0.038096
+  type: 'test'
+  ...
+# Subtest: L-genere-56
+ok 87 - L-genere-56
+  ---
+  duration_ms: 0.023455
+  type: 'test'
+  ...
+# Subtest: L-genere-57
+ok 88 - L-genere-57
+  ---
+  duration_ms: 0.019399
+  type: 'test'
+  ...
+# Subtest: L-genere-58
+ok 89 - L-genere-58
+  ---
+  duration_ms: 0.022143
+  type: 'test'
+  ...
+# Subtest: L-genere-59
+ok 90 - L-genere-59
+  ---
+  duration_ms: 0.018177
+  type: 'test'
+  ...
+# Subtest: L-genere-60
+ok 91 - L-genere-60
+  ---
+  duration_ms: 0.017496
+  type: 'test'
+  ...
+# Subtest: L-genere-61
+ok 92 - L-genere-61
+  ---
+  duration_ms: 0.016905
+  type: 'test'
+  ...
+# Subtest: L-genere-62
+ok 93 - L-genere-62
+  ---
+  duration_ms: 0.016684
+  type: 'test'
+  ...
+# Subtest: L-genere-63
+ok 94 - L-genere-63
+  ---
+  duration_ms: 0.017416
+  type: 'test'
+  ...
+# Subtest: L-genere-64
+ok 95 - L-genere-64
+  ---
+  duration_ms: 0.017516
+  type: 'test'
+  ...
+# Subtest: L-genere-65
+ok 96 - L-genere-65
+  ---
+  duration_ms: 0.016454
+  type: 'test'
+  ...
+# Subtest: L-genere-66
+ok 97 - L-genere-66
+  ---
+  duration_ms: 0.016554
+  type: 'test'
+  ...
+# Subtest: L-genere-67
+ok 98 - L-genere-67
+  ---
+  duration_ms: 0.017176
+  type: 'test'
+  ...
+# Subtest: L-genere-68
+ok 99 - L-genere-68
+  ---
+  duration_ms: 0.015452
+  type: 'test'
+  ...
+# Subtest: L-genere-69
+ok 100 - L-genere-69
+  ---
+  duration_ms: 0.056674
+  type: 'test'
+  ...
+# Subtest: L-genere-70
+ok 101 - L-genere-70
+  ---
+  duration_ms: 0.030855
+  type: 'test'
+  ...
+# Subtest: L-genere-71
+ok 102 - L-genere-71
+  ---
+  duration_ms: 0.02014
+  type: 'test'
+  ...
+# Subtest: L-genere-72
+ok 103 - L-genere-72
+  ---
+  duration_ms: 0.018888
+  type: 'test'
+  ...
+# Subtest: L-genere-73
+ok 104 - L-genere-73
+  ---
+  duration_ms: 0.018608
+  type: 'test'
+  ...
+# Subtest: L-genere-74
+ok 105 - L-genere-74
+  ---
+  duration_ms: 0.017505
+  type: 'test'
+  ...
+# Subtest: L-genere-75
+ok 106 - L-genere-75
+  ---
+  duration_ms: 0.016724
+  type: 'test'
+  ...
+# Subtest: L-genere-76
+ok 107 - L-genere-76
+  ---
+  duration_ms: 0.018688
+  type: 'test'
+  ...
+# Subtest: L-genere-77
+ok 108 - L-genere-77
+  ---
+  duration_ms: 0.015984
+  type: 'test'
+  ...
+# Subtest: L-genere-78
+ok 109 - L-genere-78
+  ---
+  duration_ms: 0.021102
+  type: 'test'
+  ...
+# Subtest: L-genere-79
+ok 110 - L-genere-79
+  ---
+  duration_ms: 0.015673
+  type: 'test'
+  ...
+# Subtest: L-genere-80
+ok 111 - L-genere-80
+  ---
+  duration_ms: 0.018347
+  type: 'test'
+  ...
+# Subtest: L-genere-81
+ok 112 - L-genere-81
+  ---
+  duration_ms: 0.016134
+  type: 'test'
+  ...
+# Subtest: L-genere-82
+ok 113 - L-genere-82
+  ---
+  duration_ms: 0.016204
+  type: 'test'
+  ...
+# Subtest: L-genere-83
+ok 114 - L-genere-83
+  ---
+  duration_ms: 0.016585
+  type: 'test'
+  ...
+# Subtest: L-genere-84
+ok 115 - L-genere-84
+  ---
+  duration_ms: 0.017476
+  type: 'test'
+  ...
+# Subtest: L-genere-85
+ok 116 - L-genere-85
+  ---
+  duration_ms: 0.015873
+  type: 'test'
+  ...
+# Subtest: L-genere-86
+ok 117 - L-genere-86
+  ---
+  duration_ms: 0.017535
+  type: 'test'
+  ...
+# Subtest: L-genere-87
+ok 118 - L-genere-87
+  ---
+  duration_ms: 0.016905
+  type: 'test'
+  ...
+# Subtest: L-genere-88
+ok 119 - L-genere-88
+  ---
+  duration_ms: 0.016144
+  type: 'test'
+  ...
+# Subtest: L-genere-89
+ok 120 - L-genere-89
+  ---
+  duration_ms: 0.015052
+  type: 'test'
+  ...
+# Subtest: L-genere-90
+ok 121 - L-genere-90
+  ---
+  duration_ms: 0.016615
+  type: 'test'
+  ...
+# Subtest: L-genere-91
+ok 122 - L-genere-91
+  ---
+  duration_ms: 0.027971
+  type: 'test'
+  ...
+# Subtest: L-genere-92
+ok 123 - L-genere-92
+  ---
+  duration_ms: 0.028562
+  type: 'test'
+  ...
+# Subtest: L-genere-93
+ok 124 - L-genere-93
+  ---
+  duration_ms: 0.022053
+  type: 'test'
+  ...
+# Subtest: L-genere-94
+ok 125 - L-genere-94
+  ---
+  duration_ms: 0.018067
+  type: 'test'
+  ...
+# Subtest: L-genere-95
+ok 126 - L-genere-95
+  ---
+  duration_ms: 0.016044
+  type: 'test'
+  ...
+# Subtest: L-genere-96
+ok 127 - L-genere-96
+  ---
+  duration_ms: 0.04031
+  type: 'test'
+  ...
+# Subtest: L-genere-97
+ok 128 - L-genere-97
+  ---
+  duration_ms: 0.059388
+  type: 'test'
+  ...
+# Subtest: L-genere-98
+ok 129 - L-genere-98
+  ---
+  duration_ms: 0.044576
+  type: 'test'
+  ...
+# Subtest: L-genere-99
+ok 130 - L-genere-99
+  ---
+  duration_ms: 0.041131
+  type: 'test'
+  ...
+# Subtest: A-002 conserve les cotes et sépare le modèle estimé
+ok 131 - A-002 conserve les cotes et sépare le modèle estimé
+  ---
+  duration_ms: 6.414367
+  type: 'test'
+  ...
+# Subtest: la quantification ferme un résidu impair sur les deux axes
+ok 132 - la quantification ferme un résidu impair sur les deux axes
+  ---
+  duration_ms: 2.31961
+  type: 'test'
+  ...
+# Subtest: la pondération relative répartit davantage la correction vers les murs longs
+ok 133 - la pondération relative répartit davantage la correction vers les murs longs
+  ---
+  duration_ms: 0.457036
+  type: 'test'
+  ...
+# Subtest: A-100 et A-shrink dépassent la grille dans les deux méthodes
+ok 134 - A-100 et A-shrink dépassent la grille dans les deux méthodes
+  ---
+  duration_ms: 0.300204
+  type: 'test'
+  ...
+# Subtest: une cote manquante, une topologie invalide et une cote hors domaine bloquent
+ok 135 - une cote manquante, une topologie invalide et une cote hors domaine bloquent
+  ---
+  duration_ms: 0.289819
+  type: 'test'
+  ...
+# Subtest: une diagonale incompatible empêche de masquer un angle oblique
+ok 136 - une diagonale incompatible empêche de masquer un angle oblique
+  ---
+  duration_ms: 0.374003
+  type: 'test'
+  ...
+# Subtest: accorder une estimation puis un report exige deux confirmations liées au modèle courant
+ok 137 - accorder une estimation puis un report exige deux confirmations liées au modèle courant
+  ---
+  duration_ms: 16.960905
+  type: 'test'
+  ...
+# Subtest: un biais commun sur de longs murs peut dépasser le seuil surfacique malgré une faible correction
+ok 138 - un biais commun sur de longs murs peut dépasser le seuil surfacique malgré une faible correction
+  ---
+  duration_ms: 0.380893
+  type: 'test'
+  ...
+# Subtest: le L de référence est horaire et garde six murs et un angle rentrant
+ok 139 - le L de référence est horaire et garde six murs et un angle rentrant
+  ---
+  duration_ms: 5.879406
+  type: 'test'
+  ...
+# Subtest: la boucle croisée et le contour trop ouvert suspendent la proposition
+ok 140 - la boucle croisée et le contour trop ouvert suspendent la proposition
+  ---
+  duration_ms: 0.986639
+  type: 'test'
+  ...
+# Subtest: un raccord oblique près du départ propose une fermeture à vérifier
+ok 141 - un raccord oblique près du départ propose une fermeture à vérifier
+  ---
+  duration_ms: 1.395914
+  type: 'test'
+  ...
+# Subtest: un petit décroché simplifié reste signalé et récupérable
+ok 142 - un petit décroché simplifié reste signalé et récupérable
+  ---
+  duration_ms: 1.876425
+  type: 'test'
+  ...
+# Subtest: les contours en L droits ou tournés restent un L ou demandent une correction explicite
+ok 143 - les contours en L droits ou tournés restent un L ou demandent une correction explicite
+  ---
+  duration_ms: 30.50026
+  type: 'test'
+  ...
+# Subtest: scinder un mur conserve les deux parties et les angles du polygone
+ok 144 - scinder un mur conserve les deux parties et les angles du polygone
+  ---
+  duration_ms: 0.483985
+  type: 'test'
+  ...
+# Subtest: un dépassement au point de départ se ferme après vérification
+ok 145 - un dépassement au point de départ se ferme après vérification
+  ---
+  duration_ms: 0.484697
+  type: 'test'
+  ...
+# Subtest: un vrai croisement reste localisé et laisse des sommets corrigibles
+ok 146 - un vrai croisement reste localisé et laisse des sommets corrigibles
+  ---
+  duration_ms: 0.254096
+  type: 'test'
+  ...
+# Subtest: les ondulations alignées ne deviennent pas des murs supplémentaires en main levée
+ok 147 - les ondulations alignées ne deviennent pas des murs supplémentaires en main levée
+  ---
+  duration_ms: 0.81137
+  type: 'test'
+  ...
+# Subtest: un tracé trop court reste ouvert jusqu’au choix explicite de relier ses extrémités
+ok 148 - un tracé trop court reste ouvert jusqu’au choix explicite de relier ses extrémités
+  ---
+  duration_ms: 0.472569
+  type: 'test'
+  ...
+# Subtest: S-m
+ok 149 - S-m
+  ---
+  duration_ms: 3.81
+  type: 'test'
+  ...
+# Subtest: S-fa
+ok 150 - S-fa
+  ---
+  duration_ms: 0.471487
+  type: 'test'
+  ...
+# Subtest: S-ar
+ok 151 - S-ar
+  ---
+  duration_ms: 0.218833
+  type: 'test'
+  ...
+# Subtest: S-cm
+ok 152 - S-cm
+  ---
+  duration_ms: 0.171343
+  type: 'test'
+  ...
+# Subtest: S-min
+ok 153 - S-min
+  ---
+  duration_ms: 0.247075
+  type: 'test'
+  ...
+# Subtest: S-max
+ok 154 - S-max
+  ---
+  duration_ms: 0.21004
+  type: 'test'
+  ...
+# Subtest: S-invalid-0
+ok 155 - S-invalid-0
+  ---
+  duration_ms: 0.275487
+  type: 'test'
+  ...
+# Subtest: S-invalid-1
+ok 156 - S-invalid-1
+  ---
+  duration_ms: 0.131544
+  type: 'test'
+  ...
+# Subtest: S-invalid-2
+ok 157 - S-invalid-2
+  ---
+  duration_ms: 0.266203
+  type: 'test'
+  ...
+# Subtest: S-invalid-3
+ok 158 - S-invalid-3
+  ---
+  duration_ms: 0.220476
+  type: 'test'
+  ...
+# Subtest: S-invalid-4
+ok 159 - S-invalid-4
+  ---
+  duration_ms: 0.623181
+  type: 'test'
+  ...
+# Subtest: S-invalid-5
+ok 160 - S-invalid-5
+  ---
+  duration_ms: 0.113849
+  type: 'test'
+  ...
+# Subtest: S-invalid-6
+ok 161 - S-invalid-6
+  ---
+  duration_ms: 0.059227
+  type: 'test'
+  ...
+# Subtest: S-invalid-7
+ok 162 - S-invalid-7
+  ---
+  duration_ms: 0.138135
+  type: 'test'
+  ...
+# Subtest: S-invalid-8
+ok 163 - S-invalid-8
+  ---
+  duration_ms: 0.092867
+  type: 'test'
+  ...
+# Subtest: S-invalid-9
+ok 164 - S-invalid-9
+  ---
+  duration_ms: 0.154628
+  type: 'test'
+  ...
+# Subtest: S-round-0.004
+ok 165 - S-round-0.004
+  ---
+  duration_ms: 0.238423
+  type: 'test'
+  ...
+# Subtest: S-round-0.005
+ok 166 - S-round-0.005
+  ---
+  duration_ms: 0.060459
+  type: 'test'
+  ...
+# Subtest: S-round-1.005
+ok 167 - S-round-1.005
+  ---
+  duration_ms: 0.223991
+  type: 'test'
+  ...
+# Subtest: S-round-10000
+ok 168 - S-round-10000
+  ---
+  duration_ms: 0.111906
+  type: 'test'
+  ...
+# Subtest: S-round-10000.005
+ok 169 - S-round-10000.005
+  ---
+  duration_ms: 0.071025
+  type: 'test'
+  ...
+# Subtest: Bain net
+ok 170 - Bain net
+  ---
+  duration_ms: 25.506592
+  type: 'test'
+  ...
+# Subtest: Bain achats
+ok 171 - Bain achats
+  ---
+  duration_ms: 3.848797
+  type: 'test'
+  ...
+# Subtest: Bain pose à 2,10
+ok 172 - Bain pose à 2,10
+  ---
+  duration_ms: 1.191051
+  type: 'test'
+  ...
+# Subtest: Bain plafond inchangé
+ok 173 - Bain plafond inchangé
+  ---
+  duration_ms: 2.245278
+  type: 'test'
+  ...
+# Subtest: Bain déduction seule
+ok 174 - Bain déduction seule
+  ---
+  duration_ms: 1.322304
+  type: 'test'
+  ...
+# Subtest: Bain ouverture et pose tangentes
+ok 175 - Bain ouverture et pose tangentes
+  ---
+  duration_ms: 1.174525
+  type: 'test'
+  ...
+# Subtest: Bain plafond inconnu
+ok 176 - Bain plafond inconnu
+  ---
+  duration_ms: 0.970865
+  type: 'test'
+  ...
+# Subtest: Bain pose supérieure au plafond
+ok 177 - Bain pose supérieure au plafond
+  ---
+  duration_ms: 0.63574
+  type: 'test'
+  ...
+# Subtest: Bain allège inconnue
+ok 178 - Bain allège inconnue
+  ---
+  duration_ms: 0.359061
+  type: 'test'
+  ...
+# Subtest: Bain brut seul malgré allège inconnue
+ok 179 - Bain brut seul malgré allège inconnue
+  ---
+  duration_ms: 1.672111
+  type: 'test'
+  ...
+# Subtest: Bain deux ouvertures superposées
+ok 180 - Bain deux ouvertures superposées
+  ---
+  duration_ms: 0.606837
+  type: 'test'
+  ...
+# Subtest: Bain ouvertures jointives
+ok 181 - Bain ouvertures jointives
+  ---
+  duration_ms: 3.93847
+  type: 'test'
+  ...
+# Subtest: Bain murs dédupliqués
+ok 182 - Bain murs dédupliqués
+  ---
+  duration_ms: 0.621107
+  type: 'test'
+  ...
+# Subtest: L sol exact
+ok 183 - L sol exact
+  ---
+  duration_ms: 1.298609
+  type: 'test'
+  ...
+# Subtest: L sol non fermé
+ok 184 - L sol non fermé
+  ---
+  duration_ms: 0.206855
+  type: 'test'
+  ...
+# Subtest: L murs nets
+ok 185 - L murs nets
+  ---
+  duration_ms: 0.606386
+  type: 'test'
+  ...
+# Subtest: Plinthes brutes
+ok 186 - Plinthes brutes
+  ---
+  duration_ms: 0.664021
+  type: 'test'
+  ...
+# Subtest: Plinthes nettes
+ok 187 - Plinthes nettes
+  ---
+  duration_ms: 0.659555
+  type: 'test'
+  ...
+# Subtest: Plinthes fenêtre seule
+ok 188 - Plinthes fenêtre seule
+  ---
+  duration_ms: 0.587107
+  type: 'test'
+  ...
+# Subtest: Porte hors du mur
+ok 189 - Porte hors du mur
+  ---
+  duration_ms: 0.200697
+  type: 'test'
+  ...
+# Subtest: m + m²
+ok 190 - m + m²
+  ---
+  duration_ms: 0.247476
+  type: 'test'
+  ...
+# Subtest: volume
+ok 191 - volume
+  ---
+  duration_ms: 0.205153
+  type: 'test'
+  ...
+# Subtest: division par zéro
+ok 192 - division par zéro
+  ---
+  duration_ms: 0.207517
+  type: 'test'
+  ...
+# Subtest: résultat négatif
+ok 193 - résultat négatif
+  ---
+  duration_ms: 0.068732
+  type: 'test'
+  ...
+# Subtest: valeur non finie
+ok 194 - valeur non finie
+  ---
+  duration_ms: 0.055072
+  type: 'test'
+  ...
+# Subtest: valeur NaN
+ok 195 - valeur NaN
+  ---
+  duration_ms: 0.043604
+  type: 'test'
+  ...
+# Subtest: instruction inconnue
+ok 196 - instruction inconnue
+  ---
+  duration_ms: 0.037285
+  type: 'test'
+  ...
+# Subtest: clé superflue
+ok 197 - clé superflue
+  ---
+  duration_ms: 0.037045
+  type: 'test'
+  ...
+# Subtest: référence étrangère
+ok 198 - référence étrangère
+  ---
+  duration_ms: 0.04066
+  type: 'test'
+  ...
+# Subtest: longueur sur plan incomplet
+ok 199 - longueur sur plan incomplet
+  ---
+  duration_ms: 2.894307
+  type: 'test'
+  ...
+# Subtest: 63 nœuds
+ok 200 - 63 nœuds
+  ---
+  duration_ms: 0.819391
+  type: 'test'
+  ...
+# Subtest: 65 nœuds
+ok 201 - 65 nœuds
+  ---
+  duration_ms: 0.255848
+  type: 'test'
+  ...
+# Subtest: 12 niveaux
+ok 202 - 12 niveaux
+  ---
+  duration_ms: 2.015488
+  type: 'test'
+  ...
+# Subtest: 13 niveaux
+ok 203 - 13 niveaux
+  ---
+  duration_ms: 0.259253
+  type: 'test'
+  ...
+# Subtest: la saisie ne modifie pas la cote numérique après un refus
+ok 204 - la saisie ne modifie pas la cote numérique après un refus
+  ---
+  duration_ms: 1.344977
+  type: 'test'
+  ...
+# Subtest: la modification pertinente exige une nouvelle confirmation sans toucher au prix
+ok 205 - la modification pertinente exige une nouvelle confirmation sans toucher au prix
+  ---
+  duration_ms: 3.432702
+  type: 'test'
+  ...
+# Subtest: la hauteur de pose sans plafond donne un aperçu et demande confirmation
+ok 206 - la hauteur de pose sans plafond donne un aperçu et demande confirmation
+  ---
+  duration_ms: 0.895784
+  type: 'test'
+  ...
+# Subtest: seules les dépendances consommées affectent un calcul et les achats restent à part
+ok 207 - seules les dépendances consommées affectent un calcul et les achats restent à part
+  ---
+  duration_ms: 2.350874
+  type: 'test'
+  ...
+# Subtest: le calcul confirmé du L est reporté à 33,31 et zéro reste non transférable
+ok 208 - le calcul confirmé du L est reporté à 33,31 et zéro reste non transférable
+  ---
+  duration_ms: 1.905676
+  type: 'test'
+  ...
+# Subtest: un changement de source invalide aussi un report dont la quantité affichée est identique
+ok 209 - un changement de source invalide aussi un report dont la quantité affichée est identique
+  ---
+  duration_ms: 1.802303
+  type: 'test'
+  ...
+# Subtest: le scénario DS-06 correspond au fichier reçu
+ok 210 - le scénario DS-06 correspond au fichier reçu
+  ---
+  duration_ms: 4.959173
+  type: 'test'
+  ...
+# Subtest: la persistance refusée ne fait pas passer le navigateur pour durable
+ok 211 - la persistance refusée ne fait pas passer le navigateur pour durable
+  ---
+  duration_ms: 2.972543
+  type: 'test'
+  ...
+# Subtest: les routes fictives contrôlent le compte, la preuve en mémoire et la révocation
+ok 212 - les routes fictives contrôlent le compte, la preuve en mémoire et la révocation
+  ---
+  duration_ms: 93.04718
+  type: 'test'
+  ...
+# Subtest: la synchronisation SQLite vérifie les rejeux, la charge et la concurrence
+ok 213 - la synchronisation SQLite vérifie les rejeux, la charge et la concurrence
+  ---
+  duration_ms: 1015.576715
+  type: 'test'
+  ...
+# Subtest: la temporisation est bornée à cinq reprises automatiques
+ok 214 - la temporisation est bornée à cinq reprises automatiques
+  ---
+  duration_ms: 0.364579
+  type: 'test'
+  ...
+# Subtest: le métré lié à deux devis est confirmé séparément et reste privé
+ok 215 - le métré lié à deux devis est confirmé séparément et reste privé
+  ---
+  duration_ms: 48.586558
+  type: 'test'
+  ...
+# Subtest: les clés survivent à la permutation et la copie se fait sans provenance
+ok 216 - les clés survivent à la permutation et la copie se fait sans provenance
+  ---
+  duration_ms: 35.95323
+  type: 'test'
+  ...
+# Subtest: les trois éditeurs peuvent délier après confirmation et Lecture ne peut que lire
+ok 217 - les trois éditeurs peuvent délier après confirmation et Lecture ne peut que lire
+  ---
+  duration_ms: 22.431603
+  type: 'test'
+  ...
+# Subtest: le serveur vérifie la source, le prix, les unités, les droits et les versions
+ok 218 - le serveur vérifie la source, le prix, les unités, les droits et les versions
+  ---
+  duration_ms: 18.950495
+  type: 'test'
+  ...
+# Subtest: quatre points de panne annulent intégralement le report et le reçu
+ok 219 - quatre points de panne annulent intégralement le report et le reçu
+  ---
+  duration_ms: 22.716825
+  type: 'test'
+  ...
+# Subtest: le cycle commercial préserve les métrés privés et la preuve sur les routes Rivqo
+ok 220 - le cycle commercial préserve les métrés privés et la preuve sur les routes Rivqo
+  ---
+  duration_ms: 3054.957667
+  type: 'test'
+  ...
+# Subtest: DS-10 distingue les tirs égaux, rejette les parasites et affecte les 50 tirs légitimes
+ok 221 - DS-10 distingue les tirs égaux, rejette les parasites et affecte les 50 tirs légitimes
+  ---
+  duration_ms: 6.988146
+  type: 'test'
+  ...
+# Subtest: le guidage horaire part du mur choisi, même si le contour a été tracé en sens inverse
+ok 222 - le guidage horaire part du mur choisi, même si le contour a été tracé en sens inverse
+  ---
+  duration_ms: 0.190181
+  type: 'test'
+  ...
+# Subtest: la charge HTTP conserve les révisions et reçus avec et sans index et rejoue après un verrou SQLite
+ok 223 - la charge HTTP conserve les révisions et reçus avec et sans index et rejoue après un verrou SQLite
+  ---
+  duration_ms: 2122.816525
+  type: 'test'
+  ...
+# Subtest: la migration est atomique et le vrai serveur relit preuves, liens et reçus après restauration
+ok 224 - la migration est atomique et le vrai serveur relit preuves, liens et reçus après restauration
+  ---
+  duration_ms: 1549.093049
+  type: 'test'
+  ...
+# Subtest: le parcours vertical emploie les oracles figés pour L, Bain, plafond et achat
+ok 225 - le parcours vertical emploie les oracles figés pour L, Bain, plafond et achat
+  ---
+  duration_ms: 13.061084
+  type: 'test'
+  ...
+# Subtest: la file de synchronisation conserve le relevé acquitté, version et reçu dans une transaction
+ok 226 - la file de synchronisation conserve le relevé acquitté, version et reçu dans une transaction
+  ---
+  duration_ms: 4.070917
+  type: 'test'
+  ...
+# Subtest: restauration séparée du devis, des révisions et du catalogue depuis une base active
+ok 227 - restauration séparée du devis, des révisions et du catalogue depuis une base active
+  ---
+  duration_ms: 89.033547
+  type: 'test'
+  ...
+# Subtest: envoi Gmail simulé avec PDF, rappel modifiable et absence de double envoi
+ok 228 - envoi Gmail simulé avec PDF, rappel modifiable et absence de double envoi
+  ---
+  duration_ms: 39.252863
+  type: 'test'
+  ...
+# Subtest: envoi d’une facture à son destinataire figé et protection contre les renvois
+ok 229 - envoi d’une facture à son destinataire figé et protection contre les renvois
+  ---
+  duration_ms: 30.139003
+  type: 'test'
+  ...
+# Subtest: devis signé puis facturé en trois fois, TVA mixte et règlements partiels
+ok 230 - devis signé puis facturé en trois fois, TVA mixte et règlements partiels
+  ---
+  duration_ms: 39.420261
+  type: 'test'
+  ...
+# Subtest: échéances : les arrondis laissent un solde exact, même au centime
+ok 231 - échéances : les arrondis laissent un solde exact, même au centime
+  ---
+  duration_ms: 1.207495
+  type: 'test'
+  ...
+# Subtest: nouveau modèle conservé en base et à la relecture ; ancien devis conservé
+ok 232 - nouveau modèle conservé en base et à la relecture ; ancien devis conservé
+  ---
+  duration_ms: 31.507005
+  type: 'test'
+  ...
+# Subtest: mise à jour du catalogue sur une base existante et tarifs locaux préservés
+ok 233 - mise à jour du catalogue sur une base existante et tarifs locaux préservés
+  ---
+  duration_ms: 6.279661
+  type: 'test'
+  ...
+# Subtest: reformulation locale : quantités et exclusions conservées
+ok 234 - reformulation locale : quantités et exclusions conservées
+  ---
+  duration_ms: 0.794745
+  type: 'test'
+  ...
+# Subtest: la proposition IA utilise exclusivement les références et tarifs du catalogue
+ok 235 - la proposition IA utilise exclusivement les références et tarifs du catalogue
+  ---
+  duration_ms: 7.257106
+  type: 'test'
+  ...
+# Subtest: la rédaction Gemini conserve le texte et la consigne et ignore les parties de réflexion
+ok 236 - la rédaction Gemini conserve le texte et la consigne et ignore les parties de réflexion
+  ---
+  duration_ms: 43.008809
+  type: 'test'
+  ...
+# Subtest: les erreurs de Gemini sont exploitables sans transmettre le détail de Google
+ok 237 - les erreurs de Gemini sont exploitables sans transmettre le détail de Google
+  ---
+  duration_ms: 3.308871
+  type: 'test'
+  ...
+# Subtest: une surcharge du modèle par défaut bascule une fois vers le modèle de secours
+ok 238 - une surcharge du modèle par défaut bascule une fois vers le modèle de secours
+  ---
+  duration_ms: 1.744598
+  type: 'test'
+  ...
+# Subtest: Gemini garde le modèle choisi et distingue un quota d’une indisponibilité
+ok 239 - Gemini garde le modèle choisi et distingue un quota d’une indisponibilité
+  ---
+  duration_ms: 5.532141
+  type: 'test'
+  ...
+# Subtest: authentification, révocation, isolation des rôles et des origines
+ok 240 - authentification, révocation, isolation des rôles et des origines
+  ---
+  duration_ms: 530.599874
+  type: 'test'
+  ...
+# Subtest: le chantier carrelage d’Ali reprend les seules informations indiquées
+ok 241 - le chantier carrelage d’Ali reprend les seules informations indiquées
+  ---
+  duration_ms: 10.297009
+  type: 'test'
+  ...
+# Subtest: le carrelage reprend une surface décimale et des exclusions coordonnées
+ok 242 - le carrelage reprend une surface décimale et des exclusions coordonnées
+  ---
+  duration_ms: 1.923533
+  type: 'test'
+  ...
+# Subtest: les négations suivent les travaux concernés
+ok 243 - les négations suivent les travaux concernés
+  ---
+  duration_ms: 2.169557
+  type: 'test'
+  ...
+# Subtest: les travaux, zones et mesures ambigus restent hors du chiffrage local
+ok 244 - les travaux, zones et mesures ambigus restent hors du chiffrage local
+  ---
+  duration_ms: 0.413571
+  type: 'test'
+  ...
+# Subtest: la gamme, le support et les préparations restent à préciser quand ils sont incertains
+ok 245 - la gamme, le support et les préparations restent à préciser quand ils sont incertains
+  ---
+  duration_ms: 0.450696
+  type: 'test'
+  ...
+# Subtest: Nilo lance le chiffrage local du carrelage malgré une réponse 503 de Gemini
+ok 246 - Nilo lance le chiffrage local du carrelage malgré une réponse 503 de Gemini
+  ---
+  duration_ms: 49.4603
+  type: 'test'
+  ...
+# Subtest: un devis de carrelage passe par le même parcours quand Gemini reconnaît la demande
+ok 247 - un devis de carrelage passe par le même parcours quand Gemini reconnaît la demande
+  ---
+  duration_ms: 0.919779
+  type: 'test'
+  ...
+# Subtest: la préparation locale pendant une panne respecte le statut et les droits
+ok 248 - la préparation locale pendant une panne respecte le statut et les droits
+  ---
+  duration_ms: 3.663734
+  type: 'test'
+  ...
+# Subtest: un règlement référencé et une remise explicite restent préparables en cas de panne
+ok 249 - un règlement référencé et une remise explicite restent préparables en cas de panne
+  ---
+  duration_ms: 5.250841
+  type: 'test'
+  ...
+# Subtest: Nilo retrouve les deux devis admissibles malgré un prénom mal saisi
+ok 250 - Nilo retrouve les deux devis admissibles malgré un prénom mal saisi
+  ---
+  duration_ms: 2.044832
+  type: 'test'
+  ...
+# Subtest: Gemini interprète la demande d’acompte et Rivqo vérifie le devis courant et les droits
+ok 251 - Gemini interprète la demande d’acompte et Rivqo vérifie le devis courant et les droits
+  ---
+  duration_ms: 1.992235
+  type: 'test'
+  ...
+# Subtest: une demande d’acompte qui désigne un client cherche son dossier et ignore le devis ouvert
+ok 252 - une demande d’acompte qui désigne un client cherche son dossier et ignore le devis ouvert
+  ---
+  duration_ms: 1.976912
+  type: 'test'
+  ...
+# Subtest: Nilo résout une référence exacte et refuse les actions hors du rôle
+ok 253 - Nilo résout une référence exacte et refuse les actions hors du rôle
+  ---
+  duration_ms: 1.548368
+  type: 'test'
+  ...
+# Subtest: Nilo distingue une cible inconnue du brouillon courant et d’un nouveau devis
+ok 254 - Nilo distingue une cible inconnue du brouillon courant et d’un nouveau devis
+  ---
+  duration_ms: 1.73914
+  type: 'test'
+  ...
+# Subtest: Nilo demande une précision et reprend l’intention au tour suivant
+ok 255 - Nilo demande une précision et reprend l’intention au tour suivant
+  ---
+  duration_ms: 1.259872
+  type: 'test'
+  ...
+# Subtest: une cible doit provenir d’un message utilisateur et non d’une réponse de Nilo
+ok 256 - une cible doit provenir d’un message utilisateur et non d’une réponse de Nilo
+  ---
+  duration_ms: 0.937135
+  type: 'test'
+  ...
+# Subtest: Nilo limite les échanges transmis à Gemini au texte des derniers tours
+ok 257 - Nilo limite les échanges transmis à Gemini au texte des derniers tours
+  ---
+  duration_ms: 0.587698
+  type: 'test'
+  ...
+# Subtest: Nilo demande de préciser la recherche quand trop de dossiers correspondent
+ok 258 - Nilo demande de préciser la recherche quand trop de dossiers correspondent
+  ---
+  duration_ms: 0.810307
+  type: 'test'
+  ...
+# Subtest: le diagnostic teste la réponse structurée de Nilo et identifie le modèle qui a répondu
+ok 259 - le diagnostic teste la réponse structurée de Nilo et identifie le modèle qui a répondu
+  ---
+  duration_ms: 0.235618
+  type: 'test'
+  ...
+# Subtest: Nilo vérifie la rubrique, le rôle et les options de l’espace de travail
+ok 260 - Nilo vérifie la rubrique, le rôle et les options de l’espace de travail
+  ---
+  duration_ms: 1.897294
+  type: 'test'
+  ...
+# Subtest: Nilo cherche dans les fiches locales et prépare seulement les valeurs dictées
+ok 261 - Nilo cherche dans les fiches locales et prépare seulement les valeurs dictées
+  ---
+  duration_ms: 3.190946
+  type: 'test'
+  ...
+# Subtest: Nilo prépare une remise explicite en points de base pour un brouillon
+ok 262 - Nilo prépare une remise explicite en points de base pour un brouillon
+  ---
+  duration_ms: 1.031534
+  type: 'test'
+  ...
+# Subtest: Nilo privilégie le libellé précis du catalogue et conserve les homonymes
+ok 263 - Nilo privilégie le libellé précis du catalogue et conserve les homonymes
+  ---
+  duration_ms: 0.685222
+  type: 'test'
+  ...
+# Subtest: Nilo résout le devis de la facture explicitement mentionnée et vérifie le montant du règlement
+ok 264 - Nilo résout le devis de la facture explicitement mentionnée et vérifie le montant du règlement
+  ---
+  duration_ms: 2.00236
+  type: 'test'
+  ...
+# Subtest: file de notifications persistante, reprise après échec, contenu minimal
+ok 265 - file de notifications persistante, reprise après échec, contenu minimal
+  ---
+  duration_ms: 8.420926
+  type: 'test'
+  ...
+# Subtest: le fichier autonome démarre et recalcule son aperçu après la saisie
+ok 266 - le fichier autonome démarre et recalcule son aperçu après la saisie
+  ---
+  duration_ms: 48.318712
+  type: 'test'
+  ...
+# Subtest: la dépose et les autres postes fixes affichent un seul tarif dans les nouveaux devis
+ok 267 - la dépose et les autres postes fixes affichent un seul tarif dans les nouveaux devis
+  ---
+  duration_ms: 15.833861
+  type: 'test'
+  ...
+# Subtest: historique figé, répétition idempotente et nouveau tarif
+ok 268 - historique figé, répétition idempotente et nouveau tarif
+  ---
+  duration_ms: 10.772881
+  type: 'test'
+  ...
+# Subtest: questions conditionnelles, gamme et surface décimale
+ok 269 - questions conditionnelles, gamme et surface décimale
+  ---
+  duration_ms: 2.824845
+  type: 'test'
+  ...
+# Subtest: montants décimaux, remise puis TVA groupée et acompte
+ok 270 - montants décimaux, remise puis TVA groupée et acompte
+  ---
+  duration_ms: 1.959726
+  type: 'test'
+  ...
+# Subtest: conflit de saisie, émission figée, partage révocable et décision unique
+ok 271 - conflit de saisie, émission figée, partage révocable et décision unique
+  ---
+  duration_ms: 11.052835
+  type: 'test'
+  ...
+# Subtest: reprise des anciens prix et devis
+ok 272 - reprise des anciens prix et devis
+  ---
+  duration_ms: 7.2129
+  type: 'test'
+  ...
+# Subtest: données incomplètes et reprise après refus
+ok 273 - données incomplètes et reprise après refus
+  ---
+  duration_ms: 6.862142
+  type: 'test'
+  ...
+1..273
+# tests 273
+# suites 0
+# pass 273
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11827.349018

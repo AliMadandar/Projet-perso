@@ -32,3 +32,5 @@ Pour le compte d’essai, utiliser **A** et le code **test-A**.
 ## Relever les observations
 
 Consigner le modèle, la version d’iOS, Safari, l’orientation et le mode navigateur ou PWA. Sur 20 tracés, compter les contours acceptés, corrigés ou à reprendre et relever les moments où un geste a été difficile. Rejouer aussi les dix gestes d’échauffement et les cent interactions du [protocole tactile](../EXP-004/iphone.md) sur la pièce d’essai. Distinguer les durées mesurées des impressions. Limiter les captures aux données fictives.
+
+Pour transmettre le retour, indiquer **modèle et version iOS**, **L**, **Bain**, **coupure et reconnexion**, **geste le plus difficile**. Pour chaque parcours, préciser terminé, bloqué ou non essayé et relever l’étape exacte en cas de problème.

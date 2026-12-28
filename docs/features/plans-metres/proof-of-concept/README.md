@@ -95,6 +95,10 @@ npx.cmd --yes --package=node@24 -- node docs/features/plans-metres/proof-of-conc
 
 Ouvrir la visite, se connecter avec **A / test-A** et préparer P1 et P2. Le parcours réunit le croquis, le calcul, le relevé hors ligne, le conflit et le report de la faïence. [Visite et devis d’essai](http://127.0.0.1:3401/essai/) · [Recette iPhone et HTTPS](evidence/EXP-015/iphone.md) · [Résultats Chromium](evidence/EXP-015/results.md)
 
+## Audit C · Passage à l’implémentation
+
+Le bilan rassemble les résultats des 15 expériences, le nouveau rejeu Chromium et les décisions encore ouvertes. [Rapport et portes de passage](15-GO-NO-GO-REPORT.md) · [Arbitrages métier](evidence/audit-c/decisions.md)
+
 ## Rejouer
 
 Depuis ce dossier, avec Node 24 et sans dépendance npm supplémentaire, exécuter les commandes suivantes. Le dernier argument du runner désigne un nouveau dossier dont le parent existe. Il conserve les entrées générées, les observations et leurs empreintes.

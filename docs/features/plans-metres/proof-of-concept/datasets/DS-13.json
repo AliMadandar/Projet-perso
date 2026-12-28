@@ -1,0 +1,47 @@
+{
+  "dataset_id": "DS-13",
+  "version": "0.1.0",
+  "status": "DESIGN_FIXTURE_NOT_EXECUTED",
+  "name": "Parcours vertical synthétique sur téléphone",
+  "origin": "SRS jeu L/Bain et amendements",
+  "format": "checklist de tâche",
+  "cases": [
+    {
+      "id": "E2E-L",
+      "actions": [
+        "manual choose",
+        "draw L",
+        "correct corner",
+        "measure 6 walls",
+        "ceiling",
+        "add door",
+        "open details",
+        "floor 11m²",
+        "named purchase",
+        "open offline",
+        "save correction",
+        "restore network",
+        "reconcile",
+        "quote A",
+        "change source",
+        "block stale validate",
+        "confirm update",
+        "quote B unchanged"
+      ],
+      "expected": "règles locales/serveur concordantes, écarts distincts, aucune fuite ni régression; mesurer latence"
+    },
+    {
+      "id": "E2E-Bain",
+      "actions": [
+        "2 walls",
+        "ceiling 2.5",
+        "pose 1.8",
+        "window with sill",
+        "result 8.94",
+        "pose 2.1",
+        "result 10.35"
+      ],
+      "expected": "plafond intact, net cohérent; confirmation et source privées"
+    }
+  ]
+}

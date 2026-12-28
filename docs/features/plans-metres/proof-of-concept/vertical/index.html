@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visite et devis · Rivqo</title>
+  <link rel="stylesheet" href="/sketch/sketch.css">
+  <link rel="stylesheet" href="/essai/essai.css">
+  <script type="module" src="/essai/essai.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Visite et devis d’essai</h1>
+    <p id="network" role="status"></p>
+    <section class="panel">
+      <form id="login">
+        <div class="fields">
+          <div><label for="account-select">Compte</label><select name="account" id="account-select"><option>A</option><option>B</option></select></div>
+          <label>Code d’essai <input name="pin" type="password" required autocomplete="off"></label>
+        </div>
+        <button class="primary">Se connecter</button>
+      </form>
+      <button type="button" id="logout" hidden>Se déconnecter</button>
+      <p id="message" role="status"></p>
+    </section>
+    <div id="visit" hidden>
+      <section class="panel">
+        <h2>Visite V1</h2>
+        <div class="tools">
+          <button type="button" id="prepare">Préparer P1 et P2</button>
+          <button type="button" id="sync">Synchroniser</button>
+          <button type="button" id="p3">Consulter P3 en ligne</button>
+          <button type="button" disabled>Créer une pièce P4</button>
+        </div>
+        <p id="pending" role="status"></p>
+        <p id="storage"></p>
+        <div id="conflict" hidden>
+          <p>Cette pièce a changé au bureau. La version locale est conservée.</p>
+          <button type="button" id="compare">Comparer les relevés</button>
+          <p id="comparison"></p>
+          <button type="button" id="export" hidden>Télécharger mon relevé</button>
+          <button type="button" id="rebase" hidden>Confirmer ma version</button>
+        </div>
+      </section>
+      <section id="pieces" class="panel" hidden>
+        <div class="tools" aria-label="Pièces préparées">
+          <button type="button" id="P1" aria-pressed="false">P1 · Pièce en L</button>
+          <button type="button" id="P2" aria-pressed="false">P2 · Bain</button>
+        </div>
+        <form id="piece" hidden>
+          <div class="fields">
+            <label>Hauteur sous plafond (mm) <input name="ceilingMm" type="number" min="1" max="200000" required></label>
+          </div>
+          <iframe id="sketch" title="Croquis manuel de la pièce en L" hidden></iframe>
+          <div id="bath" hidden>
+            <div class="fields">
+              <label>Mur 1 (mm) <input name="leftMm" type="number" min="1" max="200000"></label>
+              <label>Mur 2 (mm) <input name="rightMm" type="number" min="1" max="200000"></label>
+              <label>Hauteur de pose (mm) <input name="poseMm" type="number" min="1" max="200000"></label>
+            </div>
+            <details>
+              <summary>Fenêtre du mur 1</summary>
+              <div class="fields">
+                <label>Largeur (mm) <input name="widthMm" type="number" min="1" max="200000"></label>
+                <label>Hauteur (mm) <input name="heightMm" type="number" min="1" max="200000"></label>
+                <label>Distance du bord (mm) <input name="offsetMm" type="number" min="0" max="200000"></label>
+                <label>Allège (mm) <input name="sillMm" type="number" min="0" max="200000"></label>
+              </div>
+            </details>
+          </div>
+          <div class="tools"><button type="button" id="calculate">Calculer les métrés</button>
+            <button type="submit" class="primary" id="save">Enregistrer sur cet appareil</button></div>
+          <dl id="quantities" aria-live="polite"></dl>
+        </form>
+      </section>
+      <section class="panel" id="commercial">
+        <h2>Report au devis</h2>
+        <p id="source"></p>
+        <p id="quote-message" role="status"></p>
+        <div id="drafts"></div>
+        <a id="witness" href="/essai/temoin" target="_blank" rel="noopener" hidden>Voir le témoin signé</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

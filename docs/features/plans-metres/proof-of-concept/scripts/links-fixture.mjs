@@ -57,12 +57,13 @@ const area = pose => ({
   right: { op: 'literal', value: pose, unit: 'mm' }
 });
 
-export function lab(clone, { checkpoint, filename = ':memory:' } = {}) {
+export function lab(clone, { checkpoint, carryRevisionBindings = false, filename = ':memory:' } = {}) {
   const store = clone.openStore(filename);
   store.db.exec('PRAGMA foreign_keys=ON');
   const w = clone.workspace(store.db);
   const sql = read('experiments/EXP-008-009.sql').toString('utf8');
   store.db.exec(sql);
+  if (carryRevisionBindings) store.db.exec(read('experiments/EXP-009-revisions.sql').toString('utf8'));
   w.run('UPDATE settings SET data=? WHERE id=1', JSON.stringify({ name: 'Entreprise fictive EXP-008' }));
   const roles = ['Administrateur', 'Bureau', 'Terrain', 'Lecture'];
   const actors = Object.fromEntries(roles.map((role, index) => {
@@ -70,7 +71,7 @@ export function lab(clone, { checkpoint, filename = ':memory:' } = {}) {
       'Utilisateur fictif ' + role, 'test-exp008-' + index, 'aucune-session', role).lastInsertRowid);
     return [role, id];
   }));
-  const p = linksProbe(w, { document: clone.document, uuid: clone.uuid, fixedTier: clone.fixedTier, checkpoint });
+  const p = linksProbe(w, { document: clone.document, uuid: clone.uuid, fixedTier: clone.fixedTier, checkpoint, carryRevisionBindings });
   const surveyId = randomUUID(), roomId = randomUUID(), calcId = randomUUID();
   w.run('INSERT INTO surveys VALUES(?,?)', surveyId, secretNote);
   const data = { roomId, ceilingMm: 2500, walls: [{ id: 'a', mm: 3000 }, { id: 'b', mm: 2500 }], secretNote };

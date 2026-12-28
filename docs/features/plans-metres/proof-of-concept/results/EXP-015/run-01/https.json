@@ -1,0 +1,6 @@
+{
+  "source": "SYNTHETIC",
+  "client": "local HTTPS with pinned fixture certificate",
+  "app200": true,
+  "secureCookie": true
+}

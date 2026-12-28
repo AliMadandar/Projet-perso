@@ -7,7 +7,7 @@ export const syncVisit = 'visite-essai';
 const prepared = ['P1', 'P2'];
 const fail = (status, code, info = {}) => ({ status, body: { code, ...info } });
 
-export function openSyncStore(filename = ':memory:') {
+export function openSyncStore(filename = ':memory:', { installation = syncInstallation, validatePlan } = {}) {
   const db = new DatabaseSync(filename);
   db.exec(`
     PRAGMA foreign_keys=ON;
@@ -31,7 +31,18 @@ export function openSyncStore(filename = ':memory:') {
     ) STRICT;
   `);
   const room = db.prepare('SELECT id,version,mm,calculation FROM rooms WHERE id=?');
-  const getRoom = id => room.get(id);
+  if (validatePlan) db.exec(`CREATE TABLE IF NOT EXISTS plans (
+    room TEXT NOT NULL, version INTEGER NOT NULL, snapshot TEXT NOT NULL CHECK(json_valid(snapshot)),
+    PRIMARY KEY (room, version), FOREIGN KEY (room, version) REFERENCES history(room, version)
+  ) STRICT`);
+  const planAt = validatePlan && db.prepare('SELECT snapshot FROM plans WHERE room=? AND version=?');
+  const insertPlan = validatePlan && db.prepare('INSERT INTO plans VALUES (?,?,?)');
+  const getRoom = id => {
+    const current = room.get(id);
+    if (!current || !planAt) return current;
+    const plan = planAt.get(id, current.version)?.snapshot;
+    return plan === undefined ? current : { ...current, plan };
+  };
   const known = id => prepared.includes(id);
   const mutate = db.prepare('UPDATE rooms SET version=?, mm=?, calculation=? WHERE id=? AND version=?');
   const previous = db.prepare('SELECT request_id AS requestId, hash, room AS roomId, version FROM receipts WHERE actor=? AND request_id=?');
@@ -41,10 +52,11 @@ export function openSyncStore(filename = ':memory:') {
 
   function save(actor, input) {
     // L'API a vérifié l'identité et l'habilitation de visite avant d'appeler le magasin.
-    if (!input || input.installation !== syncInstallation || input.visitId !== syncVisit || !known(input.roomId))
+    if (!input || input.installation !== installation || input.visitId !== syncVisit || !known(input.roomId))
       return fail(403, 'ROOM_SCOPE');
     const command = canonicalCommand(input);
-    if (!command) return fail(422, 'INVALID_COMMAND');
+    if (!command || (command.changes.plan !== undefined && !validatePlan?.(command.roomId, command.changes.plan)))
+      return fail(422, 'INVALID_COMMAND');
     const hash = createHash('sha256').update(commandFingerprintInput(command)).digest('hex');
     const { requestId, roomId, baseVersion, changes } = command;
     let transaction = false;
@@ -65,6 +77,7 @@ export function openSyncStore(filename = ':memory:') {
       if (mutate.run(next.version, next.mm, next.calculation, roomId, baseVersion).changes !== 1)
         throw new Error('inconsistent version');
       history.run(roomId, next.version, next.mm, next.calculation);
+      if (next.plan !== undefined) insertPlan.run(roomId, next.version, next.plan);
       memo.run(actor, requestId, hash, roomId, next.version);
       event.run(actor, requestId, roomId, next.version);
       db.exec('COMMIT');

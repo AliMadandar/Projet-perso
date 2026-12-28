@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { syncInstallation as installation, syncVisit as visitId } from './sync-store.mjs';
+import { syncInstallation, syncVisit as visitId } from './sync-store.mjs';
 
 // Installation fictive distincte de l'atelier. A possède la visite, B n'y a pas accès.
 const ttlMs = 30 * 60 * 1000;
@@ -16,14 +16,16 @@ function json(res, status, data, headers = {}) {
   res.end(JSON.stringify(data));
 }
 
-async function body(req) {
+async function body(req, limit = 1024) {
   if (req.headers['content-type'] !== 'application/json') throw new Error('format');
-  let payload = '';
+  const chunks = [];
+  let size = 0;
   for await (const chunk of req) {
-    payload += chunk.toString('utf8');
-    if (payload.length > 1024) throw new Error('size');
+    size += chunk.length;
+    if (size > limit) throw new Error('size');
+    chunks.push(chunk);
   }
-  return JSON.parse(payload);
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)));
 }
 
 function cookie(req) {
@@ -31,18 +33,19 @@ function cookie(req) {
     ?.slice(cookieName.length + 1);
 }
 
-function replyCookie(value, maxAge) {
-  return cookieName + '=' + value + '; Path=/offline/; HttpOnly; SameSite=Strict; Max-Age=' + maxAge;
+function replyCookie(value, maxAge, secure) {
+  return cookieName + '=' + value + '; Path=/offline/; HttpOnly; SameSite=Strict; Max-Age=' + maxAge + (secure ? '; Secure' : '');
 }
 
-export function offlineApi({ store, shareFixture = false, fault } = {}) {
+export function offlineApi({ store, shareFixture = false, fault, installation = syncInstallation,
+  planBytes = 1024, secure = false, extra } = {}) {
   const sessions = new Map();
   const canVisit = owner => owner === 'A' || (shareFixture && owner === 'B');
 
   return async (req, res, path) => {
     if (!path.startsWith('/offline/api/')) return false;
     const route = path.slice('/offline/api/'.length);
-    if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) {
+    if (req.headers.origin && req.headers.origin !== (secure ? 'https://' : 'http://') + req.headers.host) {
       json(res, 403, { code: 'origin' });
       return true;
     }
@@ -60,7 +63,7 @@ export function offlineApi({ store, shareFixture = false, fault } = {}) {
       const key = randomUUID(), proof = randomUUID(), expiresAt = now + ttlMs;
       sessions.set(key, { owner, proof, expiresAt });
       json(res, 200, { owner, proof, expiresAt, installation, ...(canVisit(owner) && { visitId, syncEnabled: Boolean(store) }) },
-        { 'Set-Cookie': replyCookie(key, ttlMs / 1000) });
+        { 'Set-Cookie': replyCookie(key, ttlMs / 1000, secure) });
       return true;
     }
 
@@ -71,7 +74,7 @@ export function offlineApi({ store, shareFixture = false, fault } = {}) {
     }
     if (route === 'logout' && req.method === 'POST') {
       sessions.delete(key);
-      json(res, 200, { ok: true }, { 'Set-Cookie': replyCookie('', 0) });
+      json(res, 200, { ok: true }, { 'Set-Cookie': replyCookie('', 0, secure) });
       return true;
     }
     if (route === 'session' && req.method === 'GET') {
@@ -84,7 +87,7 @@ export function offlineApi({ store, shareFixture = false, fault } = {}) {
     }
     if (store && route === 'rooms' && req.method === 'POST') {
       let command;
-      try { command = await body(req); } catch { json(res, 422, { code: 'INVALID_COMMAND' }); return true; }
+      try { command = await body(req, planBytes); } catch { json(res, 422, { code: 'INVALID_COMMAND' }); return true; }
       // La session peut avoir changé pendant la lecture du corps.
       if (sessions.get(key) !== session || session.expiresAt <= Date.now()) {
         json(res, 401, { code: 'session' });
@@ -103,6 +106,18 @@ export function offlineApi({ store, shareFixture = false, fault } = {}) {
       json(res, 200, { visitId, rooms: store ? store.listPrepared() : rooms.slice(0, 2), unprepared: ['P3'] });
     } else if (route === 'p3' && req.method === 'GET') {
       json(res, 200, { room: rooms[2] });
+    } else if (extra) {
+      let input;
+      if (req.method === 'POST') {
+        try { input = await body(req); } catch { json(res, 400, { code: 'json' }); return true; }
+        if (sessions.get(key) !== session || session.expiresAt <= Date.now()) {
+          json(res, 401, { code: 'session' });
+          return true;
+        }
+      }
+      const current = () => sessions.get(key) === session && session.expiresAt > Date.now();
+      const result = await extra(route, req.method, input, current);
+      json(res, result.status, result.body);
     } else {
       json(res, 404, { code: 'route' });
     }

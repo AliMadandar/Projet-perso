@@ -176,3 +176,4 @@ dialog .fields { margin-block-start: .75rem }
 .capture-panel details { margin-block: .4rem .7rem }
 .capture-panel details .fields { margin-block-start: .55rem }
 .capture-panel summary { cursor: pointer; min-height: 44px; align-content: center }
+[data-manual] :is(#arm-capture, #start-guide, #capture-form details) { display: none }

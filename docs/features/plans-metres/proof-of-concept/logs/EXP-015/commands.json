@@ -1,0 +1,33 @@
+{
+  "node": "v24.22.3",
+  "chromium": "156.0.8078.79",
+  "commands": [
+    {
+      "directory": ".",
+      "command": "node --test --test-reporter=tap",
+      "passed": 273,
+      "exitCode": 0
+    },
+    {
+      "directory": "docs/features/plans-metres/proof-of-concept",
+      "command": "node --test --test-reporter=tap tests/exp-015.test.mjs",
+      "passed": 2,
+      "exitCode": 0
+    },
+    {
+      "directory": "docs/features/plans-metres/proof-of-concept",
+      "command": "python3 scripts/check-vertical-browser.py /workspace/scratch/rivqo-exp015-browser-verified /usr/bin/chromium",
+      "exitCode": 0
+    },
+    {
+      "directory": "docs/features/plans-metres/proof-of-concept",
+      "command": "python3 scripts/check-sketch-browser.py /workspace/scratch/rivqo-exp015-sketch-01 /usr/bin/chromium",
+      "exitCode": 0
+    },
+    {
+      "directory": "docs/features/plans-metres/proof-of-concept",
+      "command": "python3 scripts/check-replay-browser.py /workspace/scratch/rivqo-exp015-replay-regression /usr/bin/chromium",
+      "exitCode": 0
+    }
+  ]
+}

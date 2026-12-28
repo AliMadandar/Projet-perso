@@ -85,6 +85,16 @@ Le rejeu ajoute les migrations privées à une copie de Rivqo avec données fict
 
 Depuis ce dossier, avec Node 24, Git et tar, lancer `node scripts/run-exp.mjs EXP-014 ./rejeu-exp-014 --test-db`. Le script crée ses bases temporaires dans le nouveau dossier de sortie. [Résultats et protocole](evidence/EXP-014/results.md)
 
+## EXP-015 · Visite, relevé et devis
+
+Depuis la racine du dépôt sous PowerShell, lancer le démonstrateur avec les données fictives L et Bain.
+
+```powershell
+npx.cmd --yes --package=node@24 -- node docs/features/plans-metres/proof-of-concept/scripts/serve-poc.mjs --port 3401 --vertical
+```
+
+Ouvrir la visite, se connecter avec **A / test-A** et préparer P1 et P2. Le parcours réunit le croquis, le calcul, le relevé hors ligne, le conflit et le report de la faïence. [Visite et devis d’essai](http://127.0.0.1:3401/essai/) · [Recette iPhone et HTTPS](evidence/EXP-015/iphone.md) · [Résultats Chromium](evidence/EXP-015/results.md)
+
 ## Rejouer
 
 Depuis ce dossier, avec Node 24 et sans dépendance npm supplémentaire, exécuter les commandes suivantes. Le dernier argument du runner désigne un nouveau dossier dont le parent existe. Il conserve les entrées générées, les observations et leurs empreintes.

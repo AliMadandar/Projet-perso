@@ -1,9 +1,10 @@
+import { isSyncValue } from './sync-contract.mjs';
+
 // IndexedDB expérimental. Les identités proviennent de la session en mémoire.
 export const localDatabase = 'rivqo-poc-offline-v1';
-const publicRoom = ({ id, version, mm, calculation }) => ({ id, version, mm, calculation });
+const publicRoom = ({ id, version, mm, calculation, plan }) => ({ id, version, mm, calculation, ...(plan !== undefined && { plan }) });
 const leaseMs = 15000;
 export const retryDelaysMs = Object.freeze([2000, 5000, 15000, 30000, 60000]);
-const validValue = value => Number.isInteger(value) && value >= 1 && value <= 200000;
 export const localError = code => Object.assign(new Error(code), { code });
 
 function openDatabase() {
@@ -118,7 +119,8 @@ export async function openLocalVisit({ owner, installation, visitId }) {
   function prepare(rooms) {
     if (!Array.isArray(rooms) || !rooms.length ||
         rooms.some(room => !room?.id || !Number.isInteger(room.version) || room.version < 1 ||
-          (room.mm !== null && !validValue(room.mm)))) throw localError('fixture');
+          (room.mm !== null && !isSyncValue('mm', room.mm)) ||
+          (room.plan !== undefined && !isSyncValue('plan', room.plan)))) throw localError('fixture');
     return write(['rooms'], (tx, _, fail) => {
       const store = tx.objectStore('rooms');
       for (const room of rooms) {
@@ -136,7 +138,7 @@ export async function openLocalVisit({ owner, installation, visitId }) {
   }
 
   function save(roomId, field, value) {
-    if (!['mm', 'calculation'].includes(field) || !validValue(value)) throw localError('invalid-value');
+    if (!isSyncValue(field, value)) throw localError('invalid-value');
     return write(['rooms', 'journal'], (tx, done, fail) => {
       const store = tx.objectStore('rooms');
       const get = store.get([...scope, roomId]);
@@ -310,7 +312,8 @@ export async function openLocalVisit({ owner, installation, visitId }) {
           const { blocked, dispatch, ...state } = room;
           store.put({ ...state, version: remote.version,
             mm: pendingFields.has('mm') ? state.mm : remote.mm,
-            calculation: pendingFields.has('calculation') ? state.calculation : remote.calculation });
+            calculation: pendingFields.has('calculation') ? state.calculation : remote.calculation,
+            plan: pendingFields.has('plan') ? state.plan : remote.plan });
         });
       });
     });

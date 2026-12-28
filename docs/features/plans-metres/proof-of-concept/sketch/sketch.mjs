@@ -729,3 +729,29 @@ svg.onclick = event => {
 
 render();
 message('Tracez un contour ou ouvrez l’exemple en L.');
+
+// Le démonstrateur réemploie le croquis, avec des messages limités à sa page parente.
+if (window.parent !== window) {
+  addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== window.parent) return;
+    if (event.data?.type === 'terrain-read') {
+      const { vertices, measurements, openings, demoLengths } = plan;
+      event.source.postMessage({ type: 'terrain-plan', requestId: event.data.requestId,
+        sketch: draft ? null : { vertices, measurements, openings, demoLengths } }, location.origin);
+    }
+    if (event.data?.type === 'terrain-open') {
+      document.body.dataset.manual = 'true';
+      capture.cancel();
+      const saved = event.data.sketch;
+      if (!saved) return;
+      serial = Math.max(serial, ...saved.vertices.map(v => Number(v.id)), ...saved.openings.map(o => Number(o.id)));
+      plan = { ...emptyPlan(), ...saved };
+      draft = null;
+      selected = plan.vertices[0]?.id ?? null;
+      history.length = 0;
+      redo.length = 0;
+      setMode(plan.vertices.length ? 'inspect' : 'draw');
+      fit();
+    }
+  });
+}

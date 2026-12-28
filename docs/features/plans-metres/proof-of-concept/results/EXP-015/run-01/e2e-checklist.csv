@@ -1,0 +1,12 @@
+case,environment,observation,status
+E2E-L,Chromium 390px,Tracé tactile et sommet corrigé avec six cotes manuelles,PASS
+E2E-L,Chromium 390px,"11,00 m² et 14 ml sous hypothèse orthogonale. Achat du sol à 10 % et porte déduite",PASS
+E2E-Bain,Chromium 390px,"Faïence nette 8,94 puis 10,35 m² avec plafond intact",PASS
+hors-ligne,Chromium 390px,"Commit local puis fermeture et reprise A. Lecture privée refusée à B",PASS
+conflit,Chromium 390px,Deux clients. Comparaison et export. Rejeu du relevé confirmé,PASS
+devis,Chromium 390px,"Validation obsolète refusée. A actualisé et B détaché à 8,94 m²",PASS
+preuve,Chromium 390px,Témoin signé identique et aucune donnée privée dans les réponses publiques et le cache observés,PASS
+réconciliation,Node 24 / SQLite,Quatre plans et quatre reçus. Intégrité et clés étrangères vérifiées,PASS
+latence,Chromium 390px,"100 sélections après 10 échauffements. p95 29,6 ms au double rAF",PASS
+connexion,Client HTTPS local,Certificat de test explicitement approuvé et cookie Secure,PASS
+iPhone,Safari iOS physique,Parcours utilisateur et mesures physiques à collecter,BLOCKED

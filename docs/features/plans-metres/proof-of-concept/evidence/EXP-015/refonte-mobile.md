@@ -17,3 +17,9 @@ Dans un navigateur, `touch-action` doit être en place avant le premier contact.
 | Devis | Vérifier les quantités reportées et confirmer l’action voulue. |
 
 Cette évolution cible la visite mobile de l’EXP-015. Le [protocole iPhone](iphone.md) sert à vérifier la prise du trait dans Safari, l’accès aux actions d’une seule main et les changements de taille avec la barre d’adresse. Les tests de navigateur du dépôt couvrent le parcours automatisé.
+
+## Style de la visite et du croquis
+
+Le fond bleu nuit du plan reste identique dans les deux apparences. Le trait clair et le remplissage léger rendent la pièce lisible. Pendant la cotation, le trait ambre plus épais indique le mur sélectionné. Les commandes de navigation et de dessin utilisent du verre dépoli. Les champs et les résultats utilisent des fonds uniformes et des chiffres de largeur constante. Les préférences système règlent l’apparence de la visite. [Skill frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
+
+[Connexion](../../results/EXP-015/atelier/connexion.png) · [Tracé clair](../../results/EXP-015/atelier/trace-clair.png) · [Tracé sombre](../../results/EXP-015/atelier/trace-sombre.png)

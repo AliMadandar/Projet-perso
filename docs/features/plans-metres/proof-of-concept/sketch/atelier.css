@@ -1,0 +1,167 @@
+/* Le fond de plan conserve les mêmes encres en apparence claire et sombre. */
+:root:not([data-theme]), :root[data-theme] {
+  --bg: #edf0f6;
+  --paper: #fcfcff;
+  --ink: #23243b;
+  --muted: #545970;
+  --line: #bbc2d2;
+  --surface: #e6eaf3;
+  --accent: #513b89;
+  --accent-text: #fff;
+  --selected: #935229;
+  --focus: #7a41c3;
+  --shine: #ffffffb8;
+  --shade: #3330501c;
+  --field: #f9faff;
+  --glass: #ffffff80;
+  --sky: #d7dfee;
+  --action-light: #735da4;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark }
+}
+@supports (color: light-dark(black, white)) {
+  :root:not([data-theme]), :root[data-theme] {
+    --bg: light-dark(#edf0f6, #171b2a);
+    --paper: light-dark(#fcfcff, #252b3e);
+    --ink: light-dark(#23243b, #f1effd);
+    --muted: light-dark(#545970, #c0c6d9);
+    --line: light-dark(#bbc2d2, #505973);
+    --surface: light-dark(#e6eaf3, #202638);
+    --accent: light-dark(#513b89, #d5c6ff);
+    --accent-text: light-dark(white, #25193e);
+    --selected: light-dark(#935229, #ffbc89);
+    --focus: light-dark(#7a41c3, #e1b5ff);
+    --shine: light-dark(#ffffffb8, #ffffff35);
+    --shade: light-dark(#3330501c, #080c1a54);
+    --field: light-dark(#f9faff, #1a2030);
+    --glass: light-dark(#ffffff80, #69749926);
+    --sky: light-dark(#d7dfee, #252b41);
+    --action-light: light-dark(#735da4, #e9dfff);
+  }
+}
+body {
+  min-height: 100vh;
+  background: linear-gradient(155deg, var(--sky), var(--bg) 26rem) no-repeat var(--bg);
+}
+.brand { display: inline-flex; gap: .45em; align-items: center; font-weight: 780; letter-spacing: -.055em }
+.brand::before, #stage-nav::after {
+  content: ""; height: .85em; width: .85em; border-radius: .36em 0 0 0;
+  background: linear-gradient(#ffba91 0 0) right bottom / 43% 43% no-repeat,
+    linear-gradient(currentColor 0 0) left top / 100% 32% no-repeat,
+    linear-gradient(currentColor 0 0) left top / 32% 100% no-repeat;
+}
+.panel, dialog {
+  border-radius: 1.15rem; background: var(--paper);
+  box-shadow: inset 0 1px var(--shine), 0 5px 18px var(--shade);
+}
+button, select, input:not([type="checkbox"]) { border-radius: .75rem }
+input:not([type="checkbox"]), select { background: var(--field) }
+button, summary { -webkit-tap-highlight-color: transparent }
+summary:active { color: var(--accent) }
+button {
+  background: linear-gradient(165deg, var(--glass), transparent 70%) var(--paper);
+  box-shadow: inset 0 1px var(--shine), 0 2px 4px var(--shade);
+  font-weight: 610; line-height: 1.23;
+}
+button.primary, button[aria-pressed="true"], #prepare, #calculate, body[data-step="measure"] #manual-capture {
+  background: linear-gradient(170deg, #ffffff1a, transparent 46%),
+    linear-gradient(175deg, var(--action-light), var(--accent) 72%) var(--accent);
+  color: var(--accent-text); border-color: var(--accent);
+  box-shadow: inset 0 1px var(--shine), 0 3px 8px var(--shade);
+}
+button:active:not(:disabled) { box-shadow: inset 0 2px 5px var(--shade) }
+@media (hover: hover) { button:hover:not(:disabled) { border-color: var(--accent) } }
+button:disabled { opacity: .63; box-shadow: none }
+dialog::backdrop { background: #10172db0 }
+#entry-heading {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 1.35rem;
+  padding: clamp(1.25rem, 3vw, 2.4rem); color: #f1f5ff;
+  background-color: #203150;
+  background-image: linear-gradient(90deg, #203150 20%, transparent 85%),
+    repeating-linear-gradient(0deg, #a9c8ed16 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(90deg, #a9c8ed16 0 1px, transparent 1px 18px);
+}
+#entry-heading .brand { font-size: 1.3rem }
+#page-title { max-width: 13ch; margin-top: 1em; font-weight: 680; letter-spacing: -.055em }
+.entry-plan { position: absolute; z-index: -1; color: #c3dffb; right: -1rem; top: -.5rem; height: 100%; max-width: 47% }
+main:has(#stage-nav:not([hidden])) > #entry-heading { display: none }
+#account:has(#login:not([hidden])) { padding: clamp(1rem, 3vw, 2rem) }
+#login .fields { align-items: end; gap: .85rem }
+#login select { display: block; min-width: 5rem }
+#login button { margin-top: 1.15rem; min-width: 10rem }
+#account:has(#logout:not([hidden])) { padding: 0; border: 0; background: none; box-shadow: none }
+#logout { font-size: .88rem }
+#stage-nav { border-block-end: 1px solid var(--line); padding-block: .2rem .4rem }
+#stage-nav::after { margin-inline-start: auto; margin-inline-end: .25rem; color: var(--accent); flex: 0 0 .85em }
+#stage-title { font-weight: 730; letter-spacing: -.05em }
+#back-step { border-radius: 50%; width: 44px }
+#room-picker button {
+  display: grid; align-content: space-between; justify-items: start; text-align: start;
+  gap: .65rem; padding: .85rem; min-width: 0;
+}
+.room-profile { width: 3.25rem; height: 2.4rem; stroke: currentColor; fill: var(--glass); stroke-width: 2 }
+#surface {
+  --wall: #d9eaff; --raw: #ffd1a4; --selected: #ffc286; --paper: #243959; --accent: #b7e7fc;
+  border-color: #354765; border-radius: 1rem;
+  background-color: #203150;
+  background-image: linear-gradient(#c1d9ff14 1px, transparent 1px),
+    linear-gradient(90deg, #c1d9ff14 1px, transparent 1px),
+    radial-gradient(#c1d9ff38 .9px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px;
+  box-shadow: inset 0 2px 9px #0f1c333b;
+}
+.room-interior { fill: #aacafa1f }
+#remove-on-plan { background: #ffe4c8; color: #623218; border-color: #ffe5d4; box-shadow: 0 3px 12px #11192f5c }
+#gesture-hint { border-radius: 1rem }
+#quantities { gap: 0; align-items: stretch }
+#quantities > * { border-block-end: 1px solid var(--line); padding-block: .75rem }
+#quantities dt { color: var(--muted); padding-inline-end: 1rem }
+#quantities dd { text-align: end; letter-spacing: -.035em; font-size: 1.14rem }
+#quantities > :nth-last-child(-n+2) { border: 0 }
+#drafts article { border-inline-start: .25rem solid var(--accent); border-radius: .65rem }
+#drafts article h3 { letter-spacing: -.035em }
+@media (max-width: 53rem), (pointer: coarse) and (hover: none) {
+  #login button { width: 100% }
+  #room-picker { gap: .6rem }
+  body[data-step="visit"] #pieces, body[data-step="measure"] #pieces,
+  body[data-step="outline"] :is(#pieces, .board) { border: 0; box-shadow: none; background: transparent }
+  body[data-step="visit"] #pieces { padding: 0 }
+  #review-actions > .primary { flex-basis: 100% }
+  #pieces #piece > .fields { padding-block: .6rem }
+  body[data-step="outline"] #sketch .plan-modes { gap: 0 }
+  .plan-modes button:first-child { border-start-end-radius: 0; border-end-end-radius: 0 }
+  .plan-modes button:last-child { border-start-start-radius: 0; border-end-start-radius: 0 }
+  #stage-nav, #sketch .capture-panel {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px var(--shine), 0 3px 8px var(--shade);
+    border-radius: 1rem; padding: .35rem;
+  }
+  #stage-nav { margin-block-end: .45rem; padding-inline: .4rem .8rem }
+  #stage-nav:has(#back-step[hidden]) { padding-inline-start: .85rem }
+  #sketch .capture-panel { padding: .8rem }
+  #sketch .capture-panel h3 { font-size: 1.18rem; letter-spacing: -.035em }
+  #manual-capture { width: 100% }
+  @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    #stage-nav, #remove-on-plan, #back-step, #undo, #modify-sketch,
+    .wall-navigation button, .plan-modes button[aria-pressed="false"] {
+      -webkit-backdrop-filter: saturate(135%) blur(10px);
+      backdrop-filter: saturate(135%) blur(10px);
+    }
+    #back-step, #undo, #modify-sketch, .wall-navigation button, .plan-modes button[aria-pressed="false"] {
+      background: linear-gradient(155deg, var(--shine), transparent 68%),
+        color-mix(in srgb, var(--paper) 60%, transparent);
+    }
+    #remove-on-plan { background: #ffe4c8e8 }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #stage-nav, #sketch .capture-panel { background: var(--paper) }
+  #stage-nav, #remove-on-plan, #back-step, #undo, #modify-sketch,
+  .wall-navigation button, .plan-modes button[aria-pressed="false"] {
+    -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--paper);
+  }
+}

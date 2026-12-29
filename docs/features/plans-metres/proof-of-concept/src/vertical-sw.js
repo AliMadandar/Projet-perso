@@ -1,12 +1,12 @@
 const shell = new Set([
   '/essai/', '/essai/essai.mjs', '/essai/essai.css',
-  '/sketch/', '/sketch/sketch.css', '/sketch/sketch.mjs', '/sketch/capture.mjs',
+  '/sketch/', '/sketch/sketch.css', '/sketch/atelier.css', '/sketch/sketch.mjs', '/sketch/capture.mjs',
   '/src/local-session.mjs', '/src/replay.mjs', '/src/sync-contract.mjs', '/src/vertical-model.mjs',
   '/src/geometry.mjs', '/src/sketch.mjs', '/src/acquisition-contract.mjs', '/src/units.mjs',
   '/src/quantities.mjs', '/src/fractions.mjs', '/datasets/DS-02.json', '/datasets/DS-04.json', '/datasets/DS-05.json'
 ]);
 const prefix = 'rivqo-exp015-shell-';
-const name = prefix + '2';
+const name = prefix + '3';
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(name);
   await cache.addAll([...shell].map(path => new Request(path, { cache: 'reload', credentials: 'omit' })));

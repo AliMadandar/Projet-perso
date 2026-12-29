@@ -20,6 +20,7 @@ if (Boolean(cert) !== Boolean(key) || (host !== '127.0.0.1' && (!vertical || !se
 const tls = secure ? { cert: await readFile(cert), key: await readFile(key) } : null;
 const files = new Map([
   ['/sketch/', ['sketch/index.html', 'text/html']],
+  ['/sketch/atelier.css', ['sketch/atelier.css', 'text/css']],
   ['/sketch/sketch.css', ['sketch/sketch.css', 'text/css']],
   ['/sketch/sketch.mjs', ['sketch/sketch.mjs', 'text/javascript']],
   ['/sketch/capture.mjs', ['sketch/capture.mjs', 'text/javascript']],

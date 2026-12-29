@@ -130,6 +130,10 @@ function paint() {
   const showOriginal = !integrated || !compact.matches || draft?.review || proposal?.status !== 'proposal';
   const trace = stroke?.points ?? (placing ? cornerPath : showOriginal ? draft?.raw : null);
   const drawRawOnly = ['open', 'crossing'].includes(proposal?.reason) && draft?.raw?.length;
+  if (!placing && !stroke && preview.length && (!draft || proposal?.status === 'proposal')) {
+    nodes.push(svgNode('polygon', { points: preview.map(point => screen(point).join(',')).join(' '),
+      class: 'room-interior', 'pointer-events': 'none' }));
+  }
   for (const [i, point] of (placing || stroke ? [] : preview).entries()) {
     const [x1, y1] = screen(point);
     const [x2, y2] = screen(preview[(i + 1) % preview.length]);

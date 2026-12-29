@@ -6,11 +6,23 @@
   <title>Visite et devis · Rivqo</title>
   <link rel="stylesheet" href="/sketch/sketch.css">
   <link rel="stylesheet" href="/essai/essai.css">
+  <link rel="stylesheet" href="/sketch/atelier.css">
   <script type="module" src="/essai/essai.mjs"></script>
 </head>
 <body>
   <main>
-    <h1 id="page-title">Visite et devis d’essai</h1>
+    <div id="entry-heading">
+      <span class="brand">Rivqo</span>
+      <h1 id="page-title">Visite et devis d’essai</h1>
+      <svg class="entry-plan" viewBox="0 0 170 142" aria-hidden="true" focusable="false">
+        <g transform="translate(24 9) rotate(12 60 60)" fill="none" stroke="currentColor">
+          <path d="M25 14h80v94H4V54h21z" stroke-width="3" fill="currentColor" fill-opacity=".08"/>
+          <path d="M29 18h72v86H8V58h21z" stroke-width="1"/>
+          <path d="M0 119h109m-105-5v10m101-10v10M117 10v102m-5-98h10m-10 94h10" opacity=".6"/>
+          <path d="M4 54h21V14" stroke="#ffba91" stroke-width="4"/>
+        </g>
+      </svg>
+    </div>
     <header id="stage-nav" hidden>
       <button type="button" id="back-step" aria-label="Retour">‹</button>
       <h1 id="stage-title" tabindex="-1">Visite V1</h1>
@@ -54,8 +66,8 @@
       </section>
       <section id="pieces" class="panel" hidden>
         <div class="tools" id="room-picker" aria-label="Pièces préparées">
-          <button type="button" id="P1" aria-pressed="false">P1 · Pièce en L</button>
-          <button type="button" id="P2" aria-pressed="false">P2 · Bain</button>
+          <button type="button" id="P1" aria-pressed="false"><svg class="room-profile" viewBox="0 0 52 38" aria-hidden="true"><path d="M16 5h31v28H5V16h11Z"/></svg><span>P1 · Pièce en L</span></button>
+          <button type="button" id="P2" aria-pressed="false"><svg class="room-profile" viewBox="0 0 52 38" aria-hidden="true"><path d="M6 4v29h41" fill="none"/><path d="M6 25h8v8" fill="none" stroke-width="1"/></svg><span>P2 · Bain</span></button>
         </div>
         <button type="button" id="modify-sketch" class="mobile-terrain" hidden>Modifier le tracé</button>
         <div id="sketch" hidden></div>

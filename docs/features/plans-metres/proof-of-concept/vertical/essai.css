@@ -4,8 +4,13 @@ h2 { margin: 0 0 .65rem }
 .panel + .panel, #visit { margin-top: .9rem }
 #network, #message, #source, #storage { color: var(--muted) }
 #message:empty, #source:empty, #quote-message:empty { display: none }
-#sketch { display: block; width: 100%; height: 75vh; min-height: 31rem; margin-block: .7rem; border: 1px solid var(--line); border-radius: .55rem }
+#sketch { min-inline-size: 0; margin-block: .7rem }
+#sketch .masthead, #sketch .sketch-main > h1, #review-pending, .mobile-terrain { display: none }
+#sketch .sketch-main { padding: 0 }
+#review-metrics { margin-block-start: 1rem }
 #bath { margin-block: .7rem }
+#visit-options > summary { display: none }
+#storage:empty { display: none }
 summary { cursor: pointer; min-height: 44px; align-content: center }
 #quantities { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: .45rem .8rem; margin-bottom: 0 }
 #quantities dd { margin: 0; font-weight: 650 }
@@ -14,3 +19,126 @@ summary { cursor: pointer; min-height: 44px; align-content: center }
 #drafts h3, #drafts p { margin: 0 0 .45rem }
 #conflict { border-left: 3px solid var(--selected); padding: .5rem .85rem; margin-block: .65rem }
 a { color: var(--accent) }
+
+@media (max-width: 53rem), (pointer: coarse) and (hover: none) {
+  body > main {
+    padding: max(.75rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right))
+      max(1rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left));
+  }
+  main:has(#stage-nav:not([hidden])) > #page-title { display: none }
+  #stage-nav { display: flex; align-items: center; gap: .75rem; min-block-size: 44px }
+  #stage-title { font-size: 1.4rem; overflow-wrap: anywhere }
+  #stage-title:focus { outline: none }
+  #back-step { font-size: 1.7rem; line-height: 1; padding: 0 }
+  #network, #message, #review-pending { font-size: .9rem }
+  body[data-offline="false"]:has(#stage-nav:not([hidden])) #network { display: none }
+  #visit { margin-block-start: .65rem }
+  body[data-step="visit"] #visit {
+    display: flex;
+    flex-direction: column;
+  }
+  body[data-step="visit"] #pieces { order: -1; margin: 0 0 .65rem }
+  #visit-actions > h2 { display: none }
+  #visit-options > summary { display: list-item }
+  #visit-options > .tools { margin-block-end: .45rem }
+  #visit-actions .tools, #room-picker { margin-block: 0 }
+  #room-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)) }
+
+  body[data-step="visit"] :is(#sketch, #piece, #commercial, #review-metrics, #modify-sketch) { display: none }
+  body[data-step="visit"] #open-quotes { display: block }
+  body:not([data-step="visit"]) :is(#account, #visit-actions, #room-picker) { display: none }
+  body:not([data-step="quotes"]) #commercial { display: none }
+  body[data-step="quotes"] #pieces { display: none }
+  body:is([data-step="outline"], [data-step="measure"]) #review-metrics { display: none }
+  body[data-step="review"] :is(#piece, #sketch) { display: none }
+  body[data-step="review"] #review-metrics { margin: 0 }
+  body[data-step="review"] #metrics-title { display: none }
+  body[data-step="review"] #review-actions { display: flex }
+  body[data-step="review"] #review-pending { display: block; margin-block-end: 0 }
+
+  body:is([data-step="measure"], [data-step="outline"]) #pieces { padding: 0; border: 0; background: transparent }
+  body[data-step="measure"] #modify-sketch { display: block; margin-inline-start: auto }
+  body[data-step="measure"] #save { display: none }
+  #calculate { background: var(--accent); color: var(--accent-text); border-color: var(--accent) }
+  #sketch :is(#plan-title, #list-title, .view-tools) { display: none }
+  #sketch .workspace { gap: .55rem }
+  #sketch .wall-navigation button { flex: 1 1 7rem }
+  body[data-step="measure"] #sketch :is(.board > .panel-head, .plan-modes, #status, #instructions, .inspector > .tools,
+      #wall-title, #wall-state, #calc-count, #edit, #remove, #split, #corner-form, #keyboard-capture) { display: none }
+  body[data-step="measure"] #sketch :is(#canvas-wrap, #surface) { touch-action: pan-y }
+  body[data-step="measure"] #sketch #surface { block-size: clamp(165px, 30svh, 255px) }
+  body[data-step="measure"] #sketch .wall-navigation { display: flex; margin-block: .5rem }
+  body[data-step="measure"] #wall-list > summary { display: list-item }
+  body[data-step="measure"] #wall-detail { margin-block-start: 0 }
+  body[data-step="measure"] #measured-overview { margin-block: .5rem 0 }
+  body[data-step="measure"] #closure-details { margin-block: .5rem 0 }
+  body[data-step="measure"] #manual-capture { background: var(--accent); color: var(--accent-text); border-color: var(--accent) }
+
+  html:has(body[data-step="outline"]), body[data-step="outline"] {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body[data-step="outline"] > main {
+    display: flex;
+    flex-direction: column;
+    block-size: 100vh;
+    block-size: 100dvh;
+    padding-block: max(.4rem, env(safe-area-inset-top)) max(.45rem, env(safe-area-inset-bottom));
+  }
+  body[data-step="outline"] :is(#visit, #pieces, #sketch, [data-sketch], .sketch-main, .workspace, .board) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-block-size: 0;
+    margin: 0;
+  }
+  body[data-step="outline"] #sketch .workspace { gap: 0; align-items: stretch }
+  body[data-step="outline"] #sketch .board { position: relative; padding: 0; border: 0; background: transparent }
+  body[data-step="outline"] :is(#network, #message, #piece, #sketch .inspector, #capture-panel, #measured-overview,
+      #closure-details, #redo, #cancel-draft) { display: none }
+  body[data-step="outline"] #sketch .board > .panel-head {
+    position: absolute;
+    inset-block-start: .3rem;
+    inset-inline-end: 0;
+  }
+  body[data-step="outline"] #sketch .plan-modes {
+    margin: .3rem 0 0;
+    padding-inline-end: 5.2rem;
+    gap: .3rem;
+  }
+  body[data-step="outline"] #sketch .plan-modes button,
+  body[data-step="outline"] #undo { font-size: .9rem; padding-inline: .5rem }
+  #sketch #outline-options { display: block; position: relative; align-self: flex-start; z-index: 3 }
+  body:not([data-step="outline"]) #sketch #outline-options { display: none }
+  #outline-options > summary { min-block-size: 44px; padding-inline: .35rem; font-size: .9rem }
+  #outline-options > div {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 100%;
+    margin: 0;
+    inline-size: min(287px, calc(100vw - 2rem));
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    padding: .5rem;
+  }
+  #outline-options > #outline-corners {
+    inset-block-start: calc(100% + 3.75rem);
+    max-block-size: min(14rem, 27dvh);
+    overflow: auto;
+  }
+  body[data-step="outline"] #instructions { margin: 0 0 .4rem; font-size: .875rem; line-height: 1.25 }
+  body[data-step="outline"] #canvas-wrap { flex: 1; min-block-size: 0 }
+  body[data-step="outline"] #surface { block-size: 100% }
+  body[data-step="outline"] #remove-on-plan { display: block }
+  body[data-step="outline"] #status { margin: .25rem 0 0; min-block-size: 0; font-size: .875rem; line-height: 1.25 }
+  body[data-step="outline"] #status:empty,
+  body[data-step="outline"] #sketch .board > .tools:not(:has(> button:not([hidden]))) { display: none }
+  body[data-step="outline"] #sketch .board > .tools:not(.plan-modes) { margin: .35rem 0 0; gap: .35rem }
+  body[data-step="outline"] #sketch .board button.primary { flex: 1 1 11rem }
+}
+
+@media (max-height: 470px) and (max-width: 53rem), (max-height: 470px) and (pointer: coarse) and (hover: none) {
+  body[data-step="outline"] #instructions { display: none }
+  body[data-step="outline"] #review-label { min-block-size: 32px }
+}

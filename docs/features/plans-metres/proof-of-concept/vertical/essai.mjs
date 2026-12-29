@@ -5,7 +5,9 @@ import { bathExample, bathFields, decodePlan, planResults } from '/src/vertical-
 const $ = id => document.getElementById(id);
 const show = text => { $('message').textContent = text; };
 const format = value => String(value).replace('.', ',');
-const form = $('piece'), frame = $('sketch');
+const form = $('piece'), sketchHost = $('sketch');
+const mobile = matchMedia('(max-width: 53rem), (pointer: coarse) and (hover: none)');
+let sketch, step = 'visit', editingAcceptedOutline = false;
 const authChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('rivqo-exp015-auth') : null;
 let identity, local, snapshot, activeRoom, compared, quoteState, deadline, working = false, shellReady = false;
 
@@ -22,9 +24,14 @@ async function request(path, data, session = identity) {
 
 function controls() {
   $('network').textContent = navigator.onLine ? 'Réseau disponible' : 'Hors connexion';
+  document.body.dataset.offline = String(!navigator.onLine);
   $('login').querySelector('button').disabled = working || !navigator.onLine || !shellReady;
   $('prepare').disabled = working || !navigator.onLine;
   $('sync').disabled = working || !navigator.onLine || !snapshot?.journalCount || Boolean(snapshot.blocked.length);
+  $('review-sync').disabled = $('sync').disabled;
+  $('review-save').disabled = working;
+  $('open-quotes').disabled = !navigator.onLine;
+  $('review-quotes').disabled = !navigator.onLine;
   $('p3').disabled = working || !navigator.onLine;
   $('compare').disabled = working || !navigator.onLine;
   $('rebase').disabled = working || !navigator.onLine;
@@ -41,8 +48,10 @@ function lock(message = 'Connectez-vous en ligne pour reprendre.') {
   $('login').hidden = false;
   $('login').reset();
   $('visit').hidden = $('logout').hidden = $('pieces').hidden = $('conflict').hidden = true;
-  form.hidden = frame.hidden = true;
-  frame.removeAttribute('src');
+  form.hidden = sketchHost.hidden = true;
+  $('modify-sketch').hidden = $('review-metrics').hidden = true;
+  sketch?.loadSketch();
+  showStep('visit', false);
   form.reset();
   for (const id of ['quantities', 'drafts', 'comparison', 'source', 'quote-message', 'pending', 'storage']) $(id).replaceChildren();
   $('witness').hidden = true;
@@ -78,29 +87,60 @@ async function perform(work) {
   } finally { working = false; controls(); }
 }
 
-function openFrame(saved) {
-  const send = () => frame.contentWindow.postMessage({ type: 'terrain-open', sketch: saved }, location.origin);
-  if (!frame.hasAttribute('src')) {
-    frame.addEventListener('load', send, { once: true });
-    frame.src = '/sketch/';
-  } else send();
+function showStep(next, focus = true) {
+  if (next !== step) show('');
+  if (next !== 'outline') editingAcceptedOutline = false;
+  step = next;
+  document.body.dataset.step = next;
+  const name = activeRoom === 'P2' ? 'Bain' : 'Pièce en L';
+  const titles = { visit: 'Visite V1', outline: 'Tracé', measure: 'Cotes · ' + name, review: 'Métrés · ' + name, quotes: 'Devis' };
+  const nav = $('stage-nav');
+  nav.hidden = !identity || !mobile.matches;
+  $('stage-title').textContent = titles[next];
+  $('back-step').hidden = next === 'visit';
+  $('back-step').setAttribute('aria-label', next === 'review' || editingAcceptedOutline ? 'Retour aux cotes' : 'Retour à la visite');
+  if (focus && !nav.hidden) {
+    window.scrollTo(0, 0);
+    $('stage-title').focus({ preventScroll: true });
+  }
+  if (sketch && !sketchHost.hidden && (next === 'outline' || next === 'measure')) {
+    requestAnimationFrame(sketch.fit);
+  }
 }
-function readSketch() {
-  const requestId = crypto.randomUUID();
-  return new Promise((resolve, reject) => {
-    const stop = () => { clearTimeout(timer); removeEventListener('message', receive); };
-    const timer = setTimeout(() => { stop(); reject(localError('no-sketch')); }, 2500);
-    function receive(event) {
-      if (event.origin !== location.origin || event.source !== frame.contentWindow ||
-          event.data?.type !== 'terrain-plan' || event.data.requestId !== requestId) return;
-      stop();
-      if (event.data.sketch) resolve(event.data.sketch);
-      else reject(localError('no-sketch'));
-    }
-    addEventListener('message', receive);
-    frame.contentWindow.postMessage({ type: 'terrain-read', requestId }, location.origin);
+
+async function loadEditor() {
+  if (sketch) return;
+  const response = await fetch('/sketch/');
+  if (!response.ok) throw localError('no-sketch');
+  const template = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('[data-sketch]');
+  if (!template) throw localError('no-sketch');
+  const editor = document.importNode(template, true);
+  editor.dataset.manual = 'true';
+  const main = editor.querySelector('main');
+  const content = document.createElement('div');
+  content.className = main.className;
+  content.append(...main.childNodes);
+  main.replaceWith(content);
+  sketchHost.append(editor);
+  try {
+    sketch = await import('/sketch/sketch.mjs');
+  } catch (error) {
+    editor.remove();
+    throw error;
+  }
+  editor.addEventListener('contour-accepted', () => {
+    if (mobile.matches) showStep('measure');
   });
 }
+
+function desktopOrMobile() {
+  $('visit-options').open = !mobile.matches;
+  if (!identity) return;
+  if (sketch) $('wall-list').open = !mobile.matches;
+  showStep(step, false);
+}
+mobile.addEventListener('change', desktopOrMobile);
+desktopOrMobile();
 
 function describe(data, room) {
   return room === 'P2' ? 'Hauteur de pose ' + format(data.poseMm / 1000) + ' m' :
@@ -132,7 +172,10 @@ async function calculate(data, room = activeRoom) {
   }
 }
 async function select(room) {
+  const previous = activeRoom;
   activeRoom = room;
+  if (room === 'P1') await loadEditor();
+  if (!identity) return;
   const stored = snapshot.rooms.find(item => item.id === room);
   let data = decodePlan(room, stored.plan);
   if (!data && room === 'P2') {
@@ -141,24 +184,35 @@ async function select(room) {
   }
   form.reset();
   form.hidden = false;
-  frame.hidden = $('bath').hidden = true;
+  sketchHost.hidden = $('bath').hidden = $('review-metrics').hidden = true;
+  $('modify-sketch').hidden = room !== 'P1';
   $('P1').setAttribute('aria-pressed', String(room === 'P1'));
   $('P2').setAttribute('aria-pressed', String(room === 'P2'));
   quantities({});
   const fields = room === 'P1' ? ['ceilingMm'] : bathFields;
   for (const field of fields) form.elements[field].value = data?.[field] ?? 2500;
   if (room === 'P1') {
-    frame.hidden = false;
-    openFrame(data?.sketch);
+    sketchHost.hidden = false;
+    $('wall-list').open = !mobile.matches;
+    if (previous !== 'P1' || stored.plan) sketch.loadSketch(data?.sketch);
   } else $('bath').hidden = false;
-  if (stored.plan) await calculate(data, room);
+  $('review-quotes').hidden = room !== 'P2';
+  const stage = room === 'P1' && mobile.matches && !sketch.readSketch() ? 'outline' : 'measure';
+  showStep(stage);
+  if (!mobile.matches && stored.plan) {
+    $('review-metrics').hidden = false;
+    await calculate(data, room);
+  }
 }
 async function readPlan() {
   const room = activeRoom;
   if (!form.reportValidity()) throw localError('invalid-plan');
   const data = Object.fromEntries((room === 'P1' ? ['ceilingMm'] : bathFields)
     .map(field => [field, form.elements[field].valueAsNumber]));
-  if (room === 'P1') data.sketch = await readSketch();
+  if (room === 'P1') {
+    data.sketch = sketch?.readSketch();
+    if (!data.sketch) throw localError('no-sketch');
+  }
   const raw = JSON.stringify(data);
   if (!decodePlan(room, raw)) throw localError('invalid-plan');
   return { data, raw, room };
@@ -167,7 +221,9 @@ async function readPlan() {
 async function refresh() {
   snapshot = await local.snapshot();
   $('pieces').hidden = snapshot.rooms.length === 0;
-  $('pending').textContent = snapshot.journalCount + ' modification' + (snapshot.journalCount === 1 ? '' : 's') + ' à synchroniser';
+  const pendingText = snapshot.journalCount + ' modification' + (snapshot.journalCount === 1 ? '' : 's') + ' à synchroniser';
+  $('pending').textContent = pendingText;
+  $('review-pending').textContent = pendingText;
   $('conflict').hidden = !snapshot.blocked.length;
   if (!snapshot.blocked.length) clearComparison();
   controls();
@@ -183,6 +239,7 @@ async function synchronize() {
   await replay({ store: local, current, send: command => request('rooms', command, session) });
   if (!current()) return;
   await refresh();
+  if (snapshot.blocked.length && mobile.matches) showStep('visit');
   show(snapshot.blocked.length ? 'Conflit de version. Ton relevé local est conservé.' :
     snapshot.journalCount ? 'Des modifications restent à synchroniser.' : 'Visite synchronisée.');
   await loadQuotes();
@@ -263,6 +320,8 @@ $('login').onsubmit = event => {
     deadline = setTimeout(() => lock(errors.session), Math.max(0, login.expiresAt - Date.now()));
     $('login').hidden = true;
     $('logout').hidden = $('visit').hidden = false;
+    $('open-quotes').hidden = false;
+    showStep('visit');
     await refresh();
     await loadQuotes();
     show('Compte A connecté.');
@@ -278,28 +337,49 @@ $('prepare').onclick = () => void perform(async () => {
   const storage = await inspectStorage();
   $('storage').textContent = storage.persisted ? 'Persistance accordée par le navigateur.' : 'Stockage local soumis à la rétention du navigateur.';
   await refresh();
-  await select('P1');
+  if (!mobile.matches) await select('P1');
   show('P1 et P2 sont disponibles sur cet appareil.');
 });
 $('p3').onclick = () => void perform(async () => {
   const { room } = await request('p3');
   show('P3 en lecture en ligne · ' + room.mm + ' mm.');
 });
-$('sync').onclick = () => void perform(synchronize);
+$('sync').onclick = $('review-sync').onclick = () => void perform(synchronize);
 for (const room of ['P1', 'P2']) $(room).onclick = () => void perform(() => select(room));
+$('modify-sketch').onclick = () => {
+  editingAcceptedOutline = true;
+  sketch.openOutline();
+  showStep('outline');
+};
+$('back-step').onclick = () => {
+  if (editingAcceptedOutline) {
+    sketch.discardOutline();
+    showStep('measure');
+  } else if (step === 'review') showStep('measure');
+  else showStep('visit');
+};
+for (const id of ['open-quotes', 'review-quotes']) $(id).onclick = () => void perform(async () => {
+  await loadQuotes();
+  showStep('quotes');
+});
 $('calculate').onclick = () => void perform(async () => {
   const { data, room } = await readPlan();
+  $('review-metrics').hidden = false;
+  if (mobile.matches) showStep('review');
   if (await calculate(data, room)) show('Métrés calculés.');
 });
+async function savePlan() {
+  const { data, raw, room } = await readPlan();
+  await local.save(room, 'plan', raw);
+  await refresh();
+  $('review-metrics').hidden = false;
+  const available = await calculate(data, room);
+  show('Enregistré sur cet appareil. À synchroniser.' + (available ? '' : ' Vérifiez la géométrie ou les dimensions pour calculer.'));
+}
+$('review-save').onclick = () => void perform(savePlan);
 form.onsubmit = event => {
   event.preventDefault();
-  void perform(async () => {
-    const { data, raw, room } = await readPlan();
-    await local.save(room, 'plan', raw);
-    await refresh();
-    const available = await calculate(data, room);
-    show('Enregistré sur cet appareil. À synchroniser.' + (available ? '' : ' Vérifiez la géométrie ou les dimensions pour calculer.'));
-  });
+  void perform(savePlan);
 };
 $('compare').onclick = () => void perform(async () => {
   const room = snapshot.blocked[0].roomId;

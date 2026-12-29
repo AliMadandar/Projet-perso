@@ -93,7 +93,7 @@ Depuis la racine du dépôt sous PowerShell, lancer le démonstrateur avec les d
 npx.cmd --yes --package=node@24 -- node docs/features/plans-metres/proof-of-concept/scripts/serve-poc.mjs --port 3401 --vertical
 ```
 
-Ouvrir la visite, se connecter avec **A / test-A** et préparer P1 et P2. Le parcours réunit le croquis, le calcul, le relevé hors ligne, le conflit et le report de la faïence. [Visite et devis d’essai](http://127.0.0.1:3401/essai/) · [Recette iPhone et HTTPS](evidence/EXP-015/iphone.md) · [Résultats Chromium](evidence/EXP-015/results.md)
+Ouvrir la visite, se connecter avec **A / test-A** et préparer P1 et P2. Le parcours réunit le croquis, le calcul, le relevé hors ligne, le conflit et le report de la faïence. [Visite et devis d’essai](http://127.0.0.1:3401/essai/) · [Recette iPhone et HTTPS](evidence/EXP-015/iphone.md) · [Ergonomie du parcours mobile](evidence/EXP-015/refonte-mobile.md) · [Résultats Chromium](evidence/EXP-015/results.md)
 
 ## Audit C · Passage à l’implémentation
 

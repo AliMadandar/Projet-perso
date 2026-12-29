@@ -1,7 +1,6 @@
 import { wallAcquisition } from '../src/acquisition-contract.mjs';
 import { parseDistance, MeterError } from '../src/units.mjs';
 
-const $ = id => document.getElementById(id);
 const decimal = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 3 });
 
 export const displayLength = mm => decimal.format(mm / 1000) + ' m';
@@ -9,7 +8,7 @@ export const describeMeasure = measure => displayLength(measure.mm) + ' · ' + {
   simulated: 'tir simulé', keyboard: 'saisie clavier confirmée', manual: 'saisie manuelle'
 }[measure.source];
 
-export function setupCapture({ onCommit, onSelect, onRestore, walls }) {
+export function setupCapture({ lookup: $, onCommit, onSelect, onRestore, walls }) {
   const panel = $('capture-panel'), form = $('capture-form');
   const input = form.elements.distance, unit = form.elements.unit;
   const keyboardInput = $('keyboard-distance'), profile = $('capture-profile');

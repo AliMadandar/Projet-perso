@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Visite et devis · Rivqo</title>
   <link rel="stylesheet" href="/sketch/sketch.css">
   <link rel="stylesheet" href="/essai/essai.css">
@@ -10,9 +10,13 @@
 </head>
 <body>
   <main>
-    <h1>Visite et devis d’essai</h1>
+    <h1 id="page-title">Visite et devis d’essai</h1>
+    <header id="stage-nav" hidden>
+      <button type="button" id="back-step" aria-label="Retour">‹</button>
+      <h1 id="stage-title" tabindex="-1">Visite V1</h1>
+    </header>
     <p id="network" role="status"></p>
-    <section class="panel">
+    <section class="panel" id="account">
       <form id="login">
         <div class="fields">
           <div><label for="account-select">Compte</label><select name="account" id="account-select"><option>A</option><option>B</option></select></div>
@@ -21,19 +25,25 @@
         <button class="primary">Se connecter</button>
       </form>
       <button type="button" id="logout" hidden>Se déconnecter</button>
-      <p id="message" role="status"></p>
     </section>
+    <p id="message" role="status"></p>
     <div id="visit" hidden>
-      <section class="panel">
+      <section class="panel" id="visit-actions">
         <h2>Visite V1</h2>
         <div class="tools">
           <button type="button" id="prepare">Préparer P1 et P2</button>
           <button type="button" id="sync">Synchroniser</button>
-          <button type="button" id="p3">Consulter P3 en ligne</button>
-          <button type="button" disabled>Créer une pièce P4</button>
+          <button type="button" id="open-quotes" class="mobile-terrain" hidden>Ouvrir les devis</button>
         </div>
         <p id="pending" role="status"></p>
-        <p id="storage"></p>
+        <details id="visit-options" open>
+          <summary>Autres actions</summary>
+          <div class="tools">
+            <button type="button" id="p3">Consulter P3 en ligne</button>
+            <button type="button" disabled>Créer une pièce P4</button>
+          </div>
+          <p id="storage"></p>
+        </details>
         <div id="conflict" hidden>
           <p>Cette pièce a changé au bureau. La version locale est conservée.</p>
           <button type="button" id="compare">Comparer les relevés</button>
@@ -43,15 +53,16 @@
         </div>
       </section>
       <section id="pieces" class="panel" hidden>
-        <div class="tools" aria-label="Pièces préparées">
+        <div class="tools" id="room-picker" aria-label="Pièces préparées">
           <button type="button" id="P1" aria-pressed="false">P1 · Pièce en L</button>
           <button type="button" id="P2" aria-pressed="false">P2 · Bain</button>
         </div>
+        <button type="button" id="modify-sketch" class="mobile-terrain" hidden>Modifier le tracé</button>
+        <div id="sketch" hidden></div>
         <form id="piece" hidden>
           <div class="fields">
             <label>Hauteur sous plafond (mm) <input name="ceilingMm" type="number" min="1" max="200000" required></label>
           </div>
-          <iframe id="sketch" title="Croquis manuel de la pièce en L" hidden></iframe>
           <div id="bath" hidden>
             <div class="fields">
               <label>Mur 1 (mm) <input name="leftMm" type="number" min="1" max="200000"></label>
@@ -68,10 +79,19 @@
               </div>
             </details>
           </div>
-          <div class="tools"><button type="button" id="calculate">Calculer les métrés</button>
+          <div class="tools"><button type="button" id="calculate">Voir les métrés</button>
             <button type="submit" class="primary" id="save">Enregistrer sur cet appareil</button></div>
-          <dl id="quantities" aria-live="polite"></dl>
         </form>
+        <section id="review-metrics" aria-labelledby="metrics-title" hidden>
+          <h2 id="metrics-title">Métrés</h2>
+          <dl id="quantities" aria-live="polite"></dl>
+          <p id="review-pending" role="status"></p>
+          <div class="tools mobile-terrain" id="review-actions">
+            <button type="button" id="review-save" class="primary">Enregistrer sur cet appareil</button>
+            <button type="button" id="review-sync">Synchroniser</button>
+            <button type="button" id="review-quotes" hidden>Ouvrir les devis</button>
+          </div>
+        </section>
       </section>
       <section class="panel" id="commercial">
         <h2>Report au devis</h2>

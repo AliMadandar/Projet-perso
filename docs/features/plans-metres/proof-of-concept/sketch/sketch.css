@@ -177,3 +177,21 @@ dialog .fields { margin-block-start: .75rem }
 .capture-panel details .fields { margin-block-start: .55rem }
 .capture-panel summary { cursor: pointer; min-height: 44px; align-content: center }
 [data-manual] :is(#arm-capture, #start-guide, #capture-form details) { display: none }
+
+#canvas-wrap { touch-action: none; overscroll-behavior: contain }
+#surface { -webkit-user-select: none; -webkit-touch-callout: none }
+.mobile-sketch, #wall-list > summary, #remove-on-plan { display: none }
+.corner.selected-corner { fill: var(--selected); stroke: var(--paper); stroke-width: 2 }
+#remove-on-plan {
+  position: absolute;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-color: var(--selected);
+  background: var(--paper);
+  color: var(--selected);
+  border-radius: 50%;
+  font-size: 1.55rem;
+  line-height: 1;
+}

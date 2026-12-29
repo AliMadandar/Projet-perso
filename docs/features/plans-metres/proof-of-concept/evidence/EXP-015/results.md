@@ -24,14 +24,23 @@ Le passage du pilote manuel demande une démonstration physique sur iPhone, le c
 | Exploitation | Seuil de charge et restauration vérifiés sur les copies EXP-013 et EXP-014 |
 | Matériel | Simulation EXP-010 validée. Qualification physique EXP-011 et EXP-012 en attente |
 
+## Refonte mobile
+
+Playwright a exécuté un tracé à main levée avec événements tactiles Chromium à 390 × 844. La page est restée en place. Le scénario vérifie la suppression d’un sommet, son annulation, le passage aux cotes après validation et l’isolation des écrans de métrés et de devis. Le parcours s’achève avec les mêmes quantités, conflits et compteurs SQLite que le scénario initial.
+
+Sous Chromium et WebKit, le tracé coin par coin, la validation et la modification ont été vérifiés à 320 × 568 puis en paysage à 667 × 375 et 932 × 430. À 390 × 844, le banc WebKit Linux a utilisé la souris pour le trait à main levée, puis des touches pour sélectionner et retirer un sommet. La recette tactile sur un iPhone physique reste à faire.
+
+[Tracé](../../results/EXP-015/mobile-v2/01-trace.png) · [Cotes](../../results/EXP-015/mobile-v2/02-cotes.png) · [Métrés](../../results/EXP-015/mobile-v2/03-metres.png) · [Bilan Chromium](../../results/EXP-015/mobile-v2/chromium.json) · [Bilan WebKit](../../results/EXP-015/mobile-v2/webkit.json) · [Compteurs SQLite](../../results/EXP-015/mobile-v2/DB-counts.json) · [Choix ergonomiques](refonte-mobile.md)
+
 ## Rejouer
 
-Depuis le dossier du PoC, avec Node 24, Git et tar. Les tests navigateur utilisent Playwright Python et Chromium.
+Depuis le dossier du PoC, avec Node 24, Git et tar. Les tests navigateur utilisent Playwright Python. Le contrôle WebKit demande son installation via `python3 -m playwright install webkit`.
 
 ```sh
 node --test tests/exp-015.test.mjs
 python3 scripts/check-vertical-browser.py ./rejeu-exp-015 /usr/bin/chromium
 python3 scripts/check-sketch-browser.py ./rejeu-exp-015-croquis /usr/bin/chromium
+python3 scripts/check-vertical-browser.py ./rejeu-exp-015-webkit --webkit
 ```
 
 [Fiche EXP-015](../../experiments/EXP-015.md)

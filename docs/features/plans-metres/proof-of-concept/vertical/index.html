@@ -15,17 +15,18 @@
       <span class="brand">Rivqo</span>
       <h1 id="page-title">Visite et devis d’essai</h1>
       <svg class="entry-plan" viewBox="0 0 170 142" aria-hidden="true" focusable="false">
-        <g transform="translate(24 9) rotate(12 60 60)" fill="none" stroke="currentColor">
-          <path d="M25 14h80v94H4V54h21z" stroke-width="3" fill="currentColor" fill-opacity=".08"/>
-          <path d="M29 18h72v86H8V58h21z" stroke-width="1"/>
-          <path d="M0 119h109m-105-5v10m101-10v10M117 10v102m-5-98h10m-10 94h10" opacity=".6"/>
-          <path d="M4 54h21V14" stroke="#ffba91" stroke-width="4"/>
+        <g fill="none" stroke-linejoin="round">
+          <path d="m74 76 57 21-45 27-76-28 30-18 19 7z" stroke="#a4edf0" stroke-opacity=".65"/>
+          <path d="M74 43v33m57-12v33M86 91v33M10 63v33m30-51v33m19-26v33" stroke="#a4edf0" stroke-opacity=".55"/>
+          <path d="m74 43 57 21-45 27-76-28 30-18 19 7z" stroke="#ccfaff" stroke-width="2" fill="#a4edf0" fill-opacity=".09"/>
+          <path d="m10 63 30-18 19 7" stroke="#ffd099" stroke-width="3"/>
         </g>
       </svg>
     </div>
     <header id="stage-nav" hidden>
       <button type="button" id="back-step" aria-label="Retour">‹</button>
       <h1 id="stage-title" tabindex="-1">Visite V1</h1>
+      <button type="button" id="modify-sketch" class="mobile-terrain" aria-label="Modifier le tracé" hidden>Tracé</button>
     </header>
     <p id="network" role="status"></p>
     <section class="panel" id="account">
@@ -36,13 +37,12 @@
         </div>
         <button class="primary">Se connecter</button>
       </form>
-      <button type="button" id="logout" hidden>Se déconnecter</button>
     </section>
     <p id="message" role="status"></p>
     <div id="visit" hidden>
       <section class="panel" id="visit-actions">
         <h2>Visite V1</h2>
-        <div class="tools">
+        <div class="tools" id="visit-primary">
           <button type="button" id="prepare">Préparer P1 et P2</button>
           <button type="button" id="sync">Synchroniser</button>
           <button type="button" id="open-quotes" class="mobile-terrain" hidden>Ouvrir les devis</button>
@@ -50,7 +50,8 @@
         <p id="pending" role="status"></p>
         <details id="visit-options" open>
           <summary>Autres actions</summary>
-          <div class="tools">
+          <div class="tools" id="visit-secondary">
+            <button type="button" id="logout" hidden>Se déconnecter</button>
             <button type="button" id="p3">Consulter P3 en ligne</button>
             <button type="button" disabled>Créer une pièce P4</button>
           </div>
@@ -69,7 +70,6 @@
           <button type="button" id="P1" aria-pressed="false"><svg class="room-profile" viewBox="0 0 52 38" aria-hidden="true"><path d="M16 5h31v28H5V16h11Z"/></svg><span>P1 · Pièce en L</span></button>
           <button type="button" id="P2" aria-pressed="false"><svg class="room-profile" viewBox="0 0 52 38" aria-hidden="true"><path d="M6 4v29h41" fill="none"/><path d="M6 25h8v8" fill="none" stroke-width="1"/></svg><span>P2 · Bain</span></button>
         </div>
-        <button type="button" id="modify-sketch" class="mobile-terrain" hidden>Modifier le tracé</button>
         <div id="sketch" hidden></div>
         <form id="piece" hidden>
           <div class="fields">

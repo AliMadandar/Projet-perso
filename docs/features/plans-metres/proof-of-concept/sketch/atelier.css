@@ -123,45 +123,141 @@ main:has(#stage-nav:not([hidden])) > #entry-heading { display: none }
 #quantities > :nth-last-child(-n+2) { border: 0 }
 #drafts article { border-inline-start: .25rem solid var(--accent); border-radius: .65rem }
 #drafts article h3 { letter-spacing: -.035em }
+/* Le repère utilise toujours la couleur du segment sélectionné. */
+.wall-readout {
+  fill: #36281e; font: 650 13px/1 system-ui, sans-serif;
+}
+.wall-readout-bg { fill: #ffd099 }
+#account:has(#login[hidden]) { display: none }
 @media (max-width: 53rem), (pointer: coarse) and (hover: none) {
   #login button { width: 100% }
-  #room-picker { gap: .6rem }
+  body { background: var(--bg) }
+  #stage-nav {
+    border: 0; background: transparent; padding: 0 0 .45rem;
+    margin-block-end: .3rem; gap: .75rem;
+  }
+  #stage-title { font-size: clamp(1.45rem, 5.7vw, 2rem); line-height: 1.15 }
+  #back-step { background: transparent; border-color: var(--line); box-shadow: none }
+  #stage-nav::after { margin-inline-end: .2rem }
+  body[data-step="measure"] #stage-nav:has(#modify-sketch:not([hidden]))::after { display: none }
+  #modify-sketch { border-radius: 2rem; padding-inline: .85rem; box-shadow: none }
+  #modify-sketch::before {
+    content: ""; display: inline-block; vertical-align: middle; margin-inline-end: .4rem;
+    width: .75rem; height: .2rem; border-inline-end: 2px solid var(--paper);
+    background: currentColor; transform: rotate(-45deg);
+  }
+  #room-picker { grid-template-columns: 1fr; gap: 0 }
+  #room-picker button {
+    display: flex; align-items: center; gap: 1rem; text-align: start;
+    min-height: 68px; padding: .6rem .25rem; border: 0; border-bottom: 1px solid var(--line);
+    border-radius: 0; box-shadow: none; background: transparent; color: var(--ink);
+  }
+  #room-picker button::after {
+    content: ""; width: .45rem; height: .45rem; margin-inline: auto .65rem;
+    border-block-start: 2px solid currentColor; border-inline-end: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .room-profile { width: 3rem; color: var(--accent) }
   body[data-step="visit"] #pieces, body[data-step="measure"] #pieces,
   body[data-step="outline"] :is(#pieces, .board) { border: 0; box-shadow: none; background: transparent }
   body[data-step="visit"] #pieces { padding: 0 }
+  #visit-actions[data-pending="false"] :is(#sync, #pending) { display: none }
+  #visit-options #prepare { background: var(--paper); color: var(--ink); border-color: var(--line); box-shadow: none }
+  #visit-actions, #commercial, body[data-step="review"] #pieces {
+    background: transparent; box-shadow: none; border: 0; padding: .7rem .15rem;
+  }
+  #quantities dt { align-content: center }
+  #quantities dd { font-size: 1.38rem }
   #review-actions > .primary { flex-basis: 100% }
   #pieces #piece > .fields { padding-block: .6rem }
-  body[data-step="outline"] #sketch .plan-modes { gap: 0 }
-  .plan-modes button:first-child { border-start-end-radius: 0; border-end-end-radius: 0 }
-  .plan-modes button:last-child { border-start-start-radius: 0; border-end-start-radius: 0 }
-  #stage-nav, #sketch .capture-panel {
-    background: var(--glass);
-    border: 1px solid var(--line);
-    box-shadow: inset 0 1px var(--shine), 0 3px 8px var(--shade);
-    border-radius: 1rem; padding: .35rem;
+  body[data-step="measure"] #sketch .board {
+    padding: 0; border: 0; background: none; box-shadow: none;
   }
-  #stage-nav { margin-block-end: .45rem; padding-inline: .4rem .8rem }
-  #stage-nav:has(#back-step[hidden]) { padding-inline-start: .85rem }
-  #sketch .capture-panel { padding: .8rem }
-  #sketch .capture-panel h3 { font-size: 1.18rem; letter-spacing: -.035em }
+  body[data-step="measure"] #sketch #surface { border-radius: 1rem 1rem 0 0 }
+  body[data-step="measure"] #sketch .outline-decisions { display: none }
+  body[data-step="measure"] #capture-panel {
+    border-radius: 0 0 1rem 1rem; border-top: 0; padding: .85rem;
+    background: var(--paper); box-shadow: none;
+  }
+  .capture-heading { flex-wrap: nowrap; gap: .4rem }
+  .capture-heading h3 { font-size: 1.2rem; letter-spacing: -.035em }
+  body[data-step="measure"] #sketch .wall-navigation { margin: 0; gap: .3rem }
+  #sketch .wall-navigation button { border-radius: 50%; padding: 0; font-size: 1.5rem; flex: 0 0 44px }
+  .wall-navigation { flex: 0 0 auto }
+  .capture-fields input { font-size: 1.45rem; font-weight: 580; letter-spacing: -.035em }
   #manual-capture { width: 100% }
+  #capture-form .tools { margin-block-end: 0 }
+  body[data-step="measure"] #sketch .inspector { padding-block: .25rem; box-shadow: none }
+  body[data-step="measure"] #measured-overview { font-weight: 550; padding-inline: .3rem }
+
+  /* Outils, consigne et validation occupent leur propre espace, en dehors du geste. */
+  body[data-step="outline"] {
+    --ink: #eaf3fd; --muted: #b2c5d8; --line: #466178; --paper: #1b3042;
+    --accent: #a4edf0; --accent-text: #0c3036; --action-light: #d6f9fa;
+    --shine: #ffffff25; --glass: #e6f4ff12; --focus: #ffd298;
+    background: #102031; color: var(--ink); color-scheme: dark;
+  }
+  body[data-step="outline"] #stage-nav { margin: 0; padding-block-end: .35rem; min-height: 44px }
+  body[data-step="outline"] #sketch .board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) repeat(5, auto);
+    grid-template-areas: "plan plan" "hint hint" "status status" "review review" "modes undo" "action action";
+  }
+  body[data-step="outline"] #canvas-wrap { grid-area: plan; min-width: 0 }
+  body[data-step="outline"] #surface, body[data-step="measure"] #surface {
+    --wall: #cbf8ff; --selected: #ffd099;
+    background-color: #15293b; border-color: #395265;
+    background-image: linear-gradient(#c0ddf509 1px, transparent 1px),
+      linear-gradient(90deg, #c0ddf509 1px, transparent 1px), radial-gradient(#bddfff40 .85px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 16px 16px; box-shadow: none;
+  }
+  .room-interior { fill: #86dfe31a }
+  body[data-step="outline"] #sketch .plan-modes {
+    grid-area: modes; align-self: end; justify-self: start;
+    margin: .4rem 0 0; padding: 2px; gap: 0; border-radius: 2rem;
+    border: 1px solid #496176; background: linear-gradient(160deg, #31475b, #1d3142);
+  }
+  body[data-step="outline"] #sketch .plan-modes button {
+    padding-inline: clamp(.55rem, 2.4vw, 1rem); border: 0; border-radius: 2rem;
+    box-shadow: none; font-size: .85rem;
+  }
+  .plan-modes button[aria-pressed="false"] { background: transparent }
+  body[data-step="outline"] #sketch .board > .panel-head {
+    position: static; grid-area: undo; align-self: end; min-height: 48px;
+  }
+  body[data-step="outline"] #undo {
+    border: 0; box-shadow: none; background: transparent; color: var(--ink);
+  }
+  body[data-step="outline"] #instructions { grid-area: hint; margin: .45rem 0 0 }
+  body[data-step="outline"] #status { grid-area: status; color: #d1e2ed }
+  #review-label { grid-area: review }
+  .outline-decisions { grid-area: action }
+  body[data-step="outline"] #accept { min-height: 48px; border-radius: .9rem }
+  body[data-step="outline"] #sketch #outline-options {
+    position: absolute; inset: .5rem .5rem auto auto; z-index: 3;
+  }
+  #outline-options summary {
+    display: grid; place-items: center; min-width: 44px; border: 1px solid #56718a;
+    border-radius: 50%; background: #1b3042ed; color: #e4f6ff;
+  }
+  #outline-options summary::-webkit-details-marker { display: none }
+  #outline-options summary span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  #outline-options summary::before {
+    content: ""; width: 19px; height: 5px;
+    background: radial-gradient(circle closest-side, currentColor 85%, transparent) 0 center / 7px 5px repeat-x;
+  }
+  #outline-options > div { inset-inline: auto 0; margin-top: .25rem; max-width: calc(100vw - 3rem) }
+  #outline-options > #outline-corners { max-height: min(13rem, 25dvh) }
   @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
-    #stage-nav, #remove-on-plan, #back-step, #undo, #modify-sketch,
-    .wall-navigation button, .plan-modes button[aria-pressed="false"] {
-      -webkit-backdrop-filter: saturate(135%) blur(10px);
-      backdrop-filter: saturate(135%) blur(10px);
+    #outline-options summary, #remove-on-plan {
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     }
-    #back-step, #undo, #modify-sketch, .wall-navigation button, .plan-modes button[aria-pressed="false"] {
-      background: linear-gradient(155deg, var(--shine), transparent 68%),
-        color-mix(in srgb, var(--paper) 60%, transparent);
-    }
-    #remove-on-plan { background: #ffe4c8e8 }
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  #stage-nav, #sketch .capture-panel { background: var(--paper) }
-  #stage-nav, #remove-on-plan, #back-step, #undo, #modify-sketch,
-  .wall-navigation button, .plan-modes button[aria-pressed="false"] {
-    -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--paper);
-  }
+  #outline-options summary, #remove-on-plan { -webkit-backdrop-filter: none; backdrop-filter: none }
+  #outline-options summary { background: #1b3042 }
 }

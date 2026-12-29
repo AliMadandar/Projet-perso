@@ -50,6 +50,8 @@ def drawn_l(page, context):
     assert not page.evaluate("document.documentElement.scrollHeight > innerHeight + 1")
     box = shape.bounding_box()
     assert box["height"] > page.viewport_size["height"] * 0.6
+    assert frame.locator("#draw").bounding_box()["y"] >= box["y"] + box["height"] - 1
+    expect(frame.get_by_label("Options du tracé", exact=True)).to_be_in_viewport(ratio=1)
     before = page.evaluate("window.scrollY")
     coords = [(0.23, .15), (.84, .15), (.84, .75), (.09, .75), (.09, .45), (.23, .45), (.23, .15)]
     cdp = context.new_cdp_session(page)
@@ -89,6 +91,7 @@ def drawn_l(page, context):
         expect(frame.locator("#capture-title")).to_contain_text(str(number + 1))
         frame.get_by_label("Distance", exact=True).fill(str(value))
         frame.locator("#manual-capture").tap()
+        expect(shape.locator(".wall-readout")).to_contain_text(f"Mur {number + 1} ·")
     expect(frame.locator("#measured-overview")).to_contain_text("11 m² · périmètre 14 m")
     frame.locator("#wall-list summary").tap()
     frame.locator("#walls button").first.tap()
@@ -226,7 +229,7 @@ def run(playwright, browser, origin):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(origin)
-    page.evaluate("caches.open('rivqo-exp015-shell-2').then(() => undefined)")
+    page.evaluate("caches.open('rivqo-exp015-shell-3').then(() => undefined)")
     page.goto(origin + "/essai/")
     login(page, "A")
     page.locator("#prepare").click()
@@ -308,7 +311,7 @@ def run(playwright, browser, origin):
     cached = page.evaluate("""async () => (await Promise.all((await caches.keys()).map(async key =>
         (await (await caches.open(key)).keys()).map(entry => new URL(entry.url).pathname)))).flat()""")
     assert not any(path in ["/essai/temoin"] or "/api/" in path for path in cached)
-    assert page.evaluate("caches.keys()") == ["rivqo-exp015-shell-3"]
+    assert page.evaluate("caches.keys()") == ["rivqo-exp015-shell-4"]
     assert not errors, errors
     assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
     admin, header = editor(playwright, origin, "A")

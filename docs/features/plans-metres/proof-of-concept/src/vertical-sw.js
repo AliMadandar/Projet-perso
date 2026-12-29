@@ -6,7 +6,7 @@ const shell = new Set([
   '/src/quantities.mjs', '/src/fractions.mjs', '/datasets/DS-02.json', '/datasets/DS-04.json', '/datasets/DS-05.json'
 ]);
 const prefix = 'rivqo-exp015-shell-';
-const name = prefix + '3';
+const name = prefix + '4';
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(name);
   await cache.addAll([...shell].map(path => new Request(path, { cache: 'reload', credentials: 'omit' })));

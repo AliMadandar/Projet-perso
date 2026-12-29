@@ -19,7 +19,7 @@ Pour le compte d’essai, utiliser **A** et le code **test-A**.
 ## Redessiner et coter le L
 
 1. Choisir **Préparer P1 et P2**, puis **P1 · Pièce en L**. Garder l’iPhone en portrait et tracer un L à main levée, sans relever le doigt. Revenir dans le cercle de départ. Le trait doit suivre le doigt et la page doit rester en place, même lors d’un geste vertical.
-2. Sur le contour proposé, toucher un sommet. La croix doit apparaître à côté. La toucher pour retirer le sommet, puis choisir **Annuler** pour le retrouver. Choisir **Utiliser ce contour**. Les cotes doivent apparaître sur l’écran suivant. **Options du tracé → Exemple en L** permet de repartir du tracé de référence. **Coin par coin** permet de placer les sommets par touches successives.
+2. Sur le contour proposé, toucher un sommet. La croix doit apparaître à côté. La toucher pour retirer le sommet, puis choisir **Annuler** pour le retrouver. Choisir **Utiliser ce contour**. Les cotes doivent apparaître sur l’écran suivant. Le bouton **…** en haut à droite du plan, puis **Exemple en L**, permet de repartir du tracé de référence. **Coin par coin** permet de placer les sommets par touches successives.
 3. Pour l’exemple en L, inscrire **3000, 3000, 4000, 2000, 1000, 1000 mm** sur les murs 1 à 6 avec **Enregistrer à la main** et **Mur suivant**. Garder le plafond à **2500 mm** et ajouter une porte de **830 × 2040 mm** sur le premier mur. Ouvrir puis fermer la fiche Porte et vérifier que les dimensions s’affichent dans la fiche.
 4. Choisir **Voir les métrés**. Attendre **11,00 m²**, **14 ml** et **12,10 m²** d’achat du sol avec 10 %. Choisir **Enregistrer sur cet appareil**, puis **Synchroniser**.
 

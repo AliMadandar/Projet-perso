@@ -155,6 +155,26 @@ function paint() {
       }
     }
   }
+  // L’étiquette appartient au plan et laisse les gestes atteindre le mur en dessous.
+  const activeIndex = ids.indexOf(selected);
+  if (integrated && compact.matches && !draft && mode === 'inspect' && activeIndex >= 0) {
+    const [ax, ay] = screen(preview[activeIndex]);
+    const [bx, by] = screen(preview[(activeIndex + 1) % preview.length]);
+    const measure = plan.measurements[selected];
+    const label = svgNode('text', { class: 'wall-readout', 'text-anchor': 'middle',
+      'pointer-events': 'none', 'aria-hidden': 'true' });
+    label.textContent = 'Mur ' + (activeIndex + 1) + (measure ? ' · ' + displayLength(measure.mm) : '');
+    const halfWidth = label.textContent.length * 4 + 8;
+    const x = Math.max(halfWidth, Math.min(svg.clientWidth - halfWidth, (ax + bx) / 2));
+    const midpoint = (ay + by) / 2;
+    const y = Math.max(13, Math.min(svg.clientHeight - 13, midpoint < 32 ? midpoint + 19 : midpoint - 17));
+    const tag = svgNode('g', { transform: 'translate(' + x + ' ' + y + ')',
+      'pointer-events': 'none', 'aria-hidden': 'true' });
+    label.setAttribute('y', '4');
+    tag.append(svgNode('rect', { x: -halfWidth, y: -11, width: 2 * halfWidth, height: 22,
+      rx: 6, class: 'wall-readout-bg' }), label);
+    nodes.push(tag);
+  }
   const hint = $('gesture-hint');
   hint.hidden = true;
   if (trace?.length) {

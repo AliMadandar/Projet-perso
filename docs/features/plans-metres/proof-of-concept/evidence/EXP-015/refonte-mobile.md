@@ -20,6 +20,8 @@ Cette évolution cible la visite mobile de l’EXP-015. Le [protocole iPhone](ip
 
 ## Style de la visite et du croquis
 
-Le fond bleu nuit du plan reste identique dans les deux apparences. Le trait clair et le remplissage léger rendent la pièce lisible. Pendant la cotation, le trait ambre plus épais indique le mur sélectionné. Les commandes de navigation et de dessin utilisent du verre dépoli. Les champs et les résultats utilisent des fonds uniformes et des chiffres de largeur constante. Les préférences système règlent l’apparence de la visite. [Skill frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
+Sur téléphone, le tracé occupe un écran bleu nuit. Les modes de dessin, l’annulation et la validation se trouvent sous le plan. Le menu **…** regroupe les réglages et l’exemple en L. Sur l’écran des cotes, toucher un segment affiche son numéro, puis sa longueur dès qu’elle est enregistrée. Les flèches à côté de la saisie permettent de changer de mur. Le cartouche ambre laisse passer les touches vers le plan.
 
-[Connexion](../../results/EXP-015/atelier/connexion.png) · [Tracé clair](../../results/EXP-015/atelier/trace-clair.png) · [Tracé sombre](../../results/EXP-015/atelier/trace-sombre.png)
+Après préparation, la visite affiche les pièces disponibles. La préparation reste accessible dans **Autres actions** et la synchronisation apparaît quand une modification est en attente. L’apparence claire ou sombre du système s’applique aux écrans de visite, de saisie et de résultats. [Skill frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
+
+[Connexion](../../results/EXP-015/atelier/connexion.png) · [Tracé avec un sommet sélectionné](../../results/EXP-015/atelier/trace-clair.png) · [Tracé de référence](../../results/EXP-015/atelier/trace-sombre.png) · [Cote du mur sélectionné](../../results/EXP-015/atelier/cotes.png)

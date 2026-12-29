@@ -32,7 +32,7 @@
           <button type="button" id="corner-mode" aria-pressed="false">Coin par coin</button>
         </div>
         <details id="outline-options" class="mobile-sketch">
-          <summary>Options du tracé</summary>
+          <summary aria-label="Options du tracé"><span>Options du tracé</span></summary>
           <div class="tools">
             <button type="button" id="outline-example">Exemple en L</button>
             <button type="button" id="outline-fit">Recentrer</button>
@@ -49,7 +49,7 @@
         </div>
         <p id="status" role="status" aria-live="polite"></p>
         <label id="review-label" hidden><input type="checkbox" id="review"> J’ai vérifié le tracé et le décroché.</label>
-        <div class="tools">
+        <div class="tools outline-decisions">
           <button type="button" class="primary" id="accept" hidden>Utiliser ce contour</button>
           <button type="button" id="close-stroke" class="primary" hidden>Relier le dernier point au départ</button>
           <button type="button" id="finish-corners" class="primary" hidden>Fermer le contour</button>
@@ -57,12 +57,14 @@
           <button type="button" id="restore-detail" hidden>Reprendre les détails du trait</button>
           <button type="button" id="cancel-draft" hidden>Abandonner la proposition</button>
         </div>
-        <div class="tools wall-navigation mobile-sketch" aria-label="Choisir le mur à coter">
-          <button type="button" id="previous-wall">Mur précédent</button>
-          <button type="button" id="next-wall">Mur suivant</button>
-        </div>
         <section id="capture-panel" class="capture-panel" aria-labelledby="capture-title" hidden>
-          <div class="panel-head"><h3 id="capture-title"></h3><span id="capture-current"></span></div>
+          <div class="panel-head capture-heading">
+            <div><h3 id="capture-title"></h3><span id="capture-current"></span></div>
+            <div class="wall-navigation mobile-sketch" role="group" aria-label="Choisir le mur à coter">
+              <button type="button" id="previous-wall" aria-label="Mur précédent">‹</button>
+              <button type="button" id="next-wall" aria-label="Mur suivant">›</button>
+            </div>
+          </div>
           <form id="capture-form" novalidate>
             <div class="fields capture-fields">
               <label>Distance <input name="distance" type="text" inputmode="decimal" maxlength="20"></label>

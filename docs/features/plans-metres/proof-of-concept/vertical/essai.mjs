@@ -133,7 +133,13 @@ async function loadEditor() {
   });
 }
 
+function placePreparation() {
+  const parent = $(mobile.matches && snapshot?.rooms.length ? 'visit-secondary' : 'visit-primary');
+  if ($('prepare').parentElement !== parent) parent.prepend($('prepare'));
+}
+
 function desktopOrMobile() {
+  placePreparation();
   $('visit-options').open = !mobile.matches;
   if (!identity) return;
   if (sketch) $('wall-list').open = !mobile.matches;
@@ -221,6 +227,8 @@ async function readPlan() {
 async function refresh() {
   snapshot = await local.snapshot();
   $('pieces').hidden = snapshot.rooms.length === 0;
+  placePreparation();
+  $('visit-actions').dataset.pending = String(snapshot.journalCount > 0);
   const pendingText = snapshot.journalCount + ' modification' + (snapshot.journalCount === 1 ? '' : 's') + ' à synchroniser';
   $('pending').textContent = pendingText;
   $('review-pending').textContent = pendingText;
@@ -338,6 +346,7 @@ $('prepare').onclick = () => void perform(async () => {
   $('storage').textContent = storage.persisted ? 'Persistance accordée par le navigateur.' : 'Stockage local soumis à la rétention du navigateur.';
   await refresh();
   if (!mobile.matches) await select('P1');
+  else $('P1').focus({ preventScroll: true });
   show('P1 et P2 sont disponibles sur cet appareil.');
 });
 $('p3').onclick = () => void perform(async () => {

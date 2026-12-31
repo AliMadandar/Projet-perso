@@ -21,7 +21,8 @@ Pour le compte d’essai, utiliser **A** et le code **test-A**.
 1. Choisir **Préparer P1 et P2**, puis **P1 · Pièce en L**. Garder l’iPhone en portrait et tracer un L à main levée, sans relever le doigt. Revenir dans le cercle de départ. Le trait doit suivre le doigt et la page doit rester en place, même lors d’un geste vertical.
 2. Sur le contour proposé, toucher un sommet. La croix doit apparaître à côté. La toucher pour retirer le sommet, puis choisir **Annuler** pour le retrouver. Choisir **Utiliser ce contour**. Les cotes doivent apparaître sur l’écran suivant. Le bouton **…** en haut à droite du plan, puis **Exemple en L**, permet de repartir du tracé de référence. **Coin par coin** permet de placer les sommets par touches successives.
 3. Pour l’exemple en L, inscrire **3000, 3000, 4000, 2000, 1000, 1000 mm** sur les murs 1 à 6 avec **Enregistrer à la main** et **Mur suivant**. Garder le plafond à **2500 mm** et ajouter une porte de **830 × 2040 mm** sur le premier mur. Ouvrir puis fermer la fiche Porte et vérifier que les dimensions s’affichent dans la fiche.
-4. Choisir **Voir les métrés**. Attendre **11,00 m²**, **14 ml** et **12,10 m²** d’achat du sol avec 10 %. Choisir **Enregistrer sur cet appareil**, puis **Synchroniser**.
+4. Choisir **Voir les métrés**. Vérifier le sol à **11,00 m²**, le périmètre à **14 ml**, les murs nets de la porte à **33,31 m²** et l’achat du sol à **12,10 m²** avec 10 %. La porte se déduit des murs. Le calcul est de 14 × 2,50 − 0,83 × 2,04, arrondi au centième.
+5. Avec une file de synchronisation vide au départ, choisir **Enregistrer sur cet appareil**. Vérifier **1 modification à synchroniser**, puis choisir **Synchroniser**. Attendre **0 modification à synchroniser**.
 
 ## Vérifier le Bain, la coupure et les devis
 

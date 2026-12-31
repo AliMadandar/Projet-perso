@@ -232,7 +232,7 @@ def run(playwright, browser, origin):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(origin)
-    page.evaluate("caches.open('rivqo-exp015-shell-3').then(() => undefined)")
+    page.evaluate("caches.open('rivqo-exp015-shell-4').then(() => undefined)")
     page.goto(origin + "/essai/")
     login(page, "A")
     page.locator("#prepare").click()
@@ -314,7 +314,9 @@ def run(playwright, browser, origin):
     cached = page.evaluate("""async () => (await Promise.all((await caches.keys()).map(async key =>
         (await (await caches.open(key)).keys()).map(entry => new URL(entry.url).pathname)))).flat()""")
     assert not any(path in ["/essai/temoin"] or "/api/" in path for path in cached)
-    assert page.evaluate("caches.keys()") == ["rivqo-exp015-shell-4"]
+    names = page.evaluate("caches.keys()")
+    assert len(names) == 1 and re.fullmatch(r"rivqo-exp015-shell-\d+", names[0]), names
+    assert names[0] != "rivqo-exp015-shell-4" and "/essai/" in cached, (names, cached)
     assert not errors, errors
     assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
     admin, header = editor(playwright, origin, "A")

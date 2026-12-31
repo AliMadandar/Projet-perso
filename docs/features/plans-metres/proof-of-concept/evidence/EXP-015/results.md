@@ -32,6 +32,12 @@ Sous Chromium et WebKit, le tracé coin par coin, la validation et la modificati
 
 [Tracé](../../results/EXP-015/mobile-v2/01-trace.png) · [Cotes](../../results/EXP-015/mobile-v2/02-cotes.png) · [Métrés](../../results/EXP-015/mobile-v2/03-metres.png) · [Bilan Chromium](../../results/EXP-015/mobile-v2/chromium.json) · [Bilan WebKit](../../results/EXP-015/mobile-v2/webkit.json) · [Compteurs SQLite](../../results/EXP-015/mobile-v2/DB-counts.json) · [Choix ergonomiques](refonte-mobile.md)
 
+## Première observation sur iPhone
+
+Dans la vidéo de recette, le tracé en L atteint l’écran de mesure. Sept murs sont cotés et le contrôle signale un écart de fermeture de 200 mm. La saisie manuelle redemande une confirmation pour une valeur identique. Le commit `40a065b` traite la ressaisie identique et le cas reproductible d’un geste commencé au milieu d’un mur. Le modèle d’iPhone et la version d’iOS restent à renseigner.
+
+Le prochain contrôle sur l’appareil couvre le passage du contour de référence aux métrés, puis l’enregistrement local et la synchronisation de P1. Les valeurs et les gestes figurent dans la [recette iPhone](iphone.md#redessiner-et-coter-le-l).
+
 ## Rejouer
 
 Depuis le dossier du PoC, avec Node 24, Git et tar. Les tests navigateur utilisent Playwright Python. Le contrôle WebKit demande son installation via `python3 -m playwright install webkit`.

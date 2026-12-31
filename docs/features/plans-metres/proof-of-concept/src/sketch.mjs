@@ -148,10 +148,10 @@ export function projectCorners(corners, tolerance = 15, { mergeStraight = false 
   const projectedIssue = shapeIssue(aligned);
   if (projectedIssue) return invalid(projectedIssue);
   const points = aligned.map(point => rotate(point, angle).map(round));
-  // Garder le point de départ. Le tracé horaire fixe ensuite l’ordre des murs.
+  // En main levée, le geste peut commencer au milieu d’un mur.
   const reversed = area2(aligned) < 0;
   const order = points.map((_, i) => i).filter(i =>
-    !mergeStraight || i === 0 || supports[i - 1].direction !== supports[i].direction);
+    !mergeStraight || supports[(i + supports.length - 1) % supports.length].direction !== supports[i].direction);
   if (reversed) order.splice(1, order.length - 1, ...order.slice(1).reverse());
   return {
     status: 'proposal', points: order.map(i => points[i]), order,

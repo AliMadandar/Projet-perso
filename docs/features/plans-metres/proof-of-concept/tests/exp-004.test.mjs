@@ -17,6 +17,18 @@ test('le L de référence est horaire et garde six murs et un angle rentrant', (
   }
 });
 
+test('commencer au milieu d’un mur du L conserve six murs dans les deux sens', () => {
+  const start = l[0].map((value, axis) => (value + l[1][axis]) / 2);
+  const stroke = [start, ...l.slice(1), start];
+  for (const path of [stroke, [...stroke].reverse()]) {
+    const result = analyseStroke(path);
+    assert.equal(result.status, 'proposal');
+    assert.equal(result.points.length, 6);
+    assert.equal(result.reflexCorners, 1);
+    for (const corner of l.slice(0, -1)) assert.ok(result.points.some(p => p[0] === corner[0] && p[1] === corner[1]));
+  }
+});
+
 test('la boucle croisée et le contour trop ouvert suspendent la proposition', () => {
   const crossed = analyseStroke(points('U-loop'));
   assert.equal(crossed.reason, 'crossing');

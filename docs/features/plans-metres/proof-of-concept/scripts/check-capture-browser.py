@@ -60,6 +60,12 @@ def run(browser, url):
     page.screenshot(path=str(OUT / "mesures-simulees.png"), full_page=True)
 
     select_segment(page, 2)
+    page.get_by_label("Distance", exact=True).fill("3")
+    page.get_by_label("Unité", exact=True).select_option("m")
+    page.locator("#manual-capture").click()
+    expect(page.locator("#confirm-capture")).to_be_hidden()
+    expect(page.locator("#capture-feedback")).to_contain_text("Cote déjà enregistrée")
+    expect(page.locator("#capture-current")).to_have_text("3 m · tir simulé")
     page.get_by_label("Distance", exact=True).fill("3,100")
     page.get_by_label("Unité", exact=True).select_option("m")
     page.locator("#manual-capture").click()

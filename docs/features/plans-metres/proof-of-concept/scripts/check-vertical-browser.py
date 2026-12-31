@@ -168,7 +168,8 @@ def check_webkit_outline(browser, origin):
     shape = page.locator("#surface")
     expect(shape).to_be_visible()
     box = shape.bounding_box()
-    coords = [(0.23, .15), (.84, .15), (.84, .75), (.09, .75), (.09, .45), (.23, .45), (.23, .15)]
+    # Le doigt ferme le L au milieu du premier mur.
+    coords = [(.5, .15), (.84, .15), (.84, .75), (.09, .75), (.09, .45), (.23, .45), (.23, .15), (.5, .15)]
     for i, (x, y) in enumerate(coords):
         page.mouse.move(box["x"] + x * box["width"], box["y"] + y * box["height"])
         if not i:
@@ -182,6 +183,8 @@ def check_webkit_outline(browser, origin):
     page.locator("#remove-on-plan").tap()
     expect(page.locator("#walls button")).to_have_count(5)
     page.locator("#undo").tap()
+    if page.locator("#review").is_visible():
+        page.locator("#review").check()
     page.locator("#accept").tap()
     step(page, "measure")
     expect(page.locator("#capture-title")).to_contain_text("mur 1")

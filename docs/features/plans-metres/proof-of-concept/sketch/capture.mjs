@@ -153,7 +153,12 @@ export function setupCapture({ lookup: $, onCommit, onSelect, onRestore, walls }
     event.preventDefault();
     if (!context || acquisition.armed || proposal) return;
     const value = candidate();
-    if (value) apply({ target: context.id, measure: { ...value, source: 'manual' } });
+    if (!value) return;
+    if (context.measure?.mm === value.mm) {
+      status('Cote déjà enregistrée pour le mur ' + context.index + ' · ' + displayLength(value.mm) + '.');
+      return;
+    }
+    apply({ target: context.id, measure: { ...value, source: 'manual' } });
   };
 
   $('example-distance').onclick = () => {
